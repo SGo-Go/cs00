@@ -1,6 +1,7 @@
 # Copyright (C) 2026 SGo-Go. All rights reserved.
 
 name: Publish site
+run-name: Publish site from ${{ github.ref_name }}
 
 on:
   push:
@@ -28,6 +29,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
       - uses: quarto-dev/quarto-actions/setup@v2
       - uses: astral-sh/setup-uv@v7
       # Manim builds native dependencies, and Quarto needs unzip to install Chrome.
