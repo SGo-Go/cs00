@@ -10,7 +10,7 @@ help:
 install:
 	sudo apt-get update
 	sudo apt-get install -y --no-install-recommends libcairo2-dev libpango1.0-dev pkg-config unzip
-	uv sync --group docs --group visuals
+	uv sync --group docs --group visuals --group qc
 
 render: render-videos
 	cd docs/quarto && quarto render

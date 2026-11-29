@@ -523,6 +523,64 @@ print(numpy.uint16(0xFF).astype(numpy.uint8))
 print(numpy.uint16(0xFF).astype(numpy.int8))
 ```
 
+## Інші дійсні числа
+
+### Дробові числа з рухомою комою
+
+База: **науковий формат** запису чисел
+
+$$x=(-1)^s\left(1+\frac{F}{2^{23}}\right)2^{E-127}$$
+
+```{mermaid}
+packet-beta
+0-0: "Знак s"
+1-8: "Порядок E"
+9-31: "Дробова частина F"
+```
+
+```{python}
+# echo: true
+print(0.1 + 0.2)
+```
+
+## Інші дійсні числа
+
+### Ірраціональні числа, точні дроби та символьна арифметика
+
+```{python}
+#| echo: true
+import sympy as sp
+
+root = sp.sqrt(2)
+print(root**2 - 2, root.evalf() ** 2 - 2)
+print(root, root.evalf())
+print(0.1 + 0.2)
+s = sp.Rational("0.1") + sp.Rational("0.2")
+print(s, s.evalf())
+```
+
+## Самоперевірка: межа Unix-часу
+
+::: {.callout-note title="Вправа: чи може Y2K повторитися?"}
+Чи може історія Y2K повторитися через обмеження розрядності в осяжному майбутньому?
+Розгляньте Unix-час у 32-бітному знаковому цілому.
+
+::: {.callout-tip title="Підказка"}
+Найкоротший григоріанський рік має $365$ днів:
+
+$$365 \cdot 24 \cdot 60 \cdot 60 = 31\,536\,000 > \frac{15}{16} \cdot 2^{25}\text{ секунд}.$$
+:::
+:::
+
+::: {.callout-tip title="Відповідь" collapse="true"}
+::: {.incremental}
+
+- $$2^{31}-1 < 69 \cdot 31\,536\,000\text{ секунд}.$$
+- Переповнення відбувається 19 січня 2038 року о 03:14:07 UTC.
+- 64-бітні Unix-мітки мають значно ширший діапазон.
+:::
+:::
+
 # Текст — теж послідовність чисел
 
 <!-- ## ASCII, Unicode та UTF-8 -->
@@ -639,6 +697,56 @@ flowchart LR
     loading="lazy"
     style="border: 1px solid #cbd5e1; border-radius: 6px;">
 </iframe>
+
+# Спеціальні дані
+
+## Дата й час
+
+::: {.columns}
+::: {.column width="50%"}
+**ISO 8601**
+
+`YYYY-MM-DDThh:mm:ss±HH:MM`
+
+- Дата, `T`, час і зсув від UTC.
+- `Z` означає UTC (`+00:00`).
+- `2026-11-21T13:30:00Z` і `2026-11-21T15:30:00+02:00` — той самий момент.
+:::
+::: {.column width="50%"}
+**Unix timestamp**
+
+- Кількість секунд від `1970-01-01 00:00:00 UTC`.
+- не містить часового поясу.
+- Деякі системи зберігають мілісекунди.
+:::
+:::
+
+## Дата й час: Python
+
+```{python}
+#| echo: true
+import datetime
+
+moment = datetime.datetime.fromisoformat("2026-11-21T13:30:00+00:00")
+timestamp = moment.timestamp()
+print(timestamp)
+print(datetime.datetime.fromtimestamp(timestamp, tz=datetime.timezone.utc).isoformat())
+```
+
+## Дата й час: Y2K
+
+::: {.columns}
+::: {.column width="45%"}
+![Портативний комп'ютер Radio Shack TRS-80 Model 100](https://upload.wikimedia.org/wikipedia/commons/e/e9/Radio_Shack_TRS-80_Model_100.jpg){width=100%}
+:::
+::: {.column width="55%"}
+::: {.callout-note title="Проблема 2000 року (Y2K)"}
+
+- `99` означало 1999, а `00` могли сплутати з 1900 ([Y2K](https://uk.wikipedia.org/wiki/Проблема_2000_року)).
+- Критичні системи оновили завчасно, тож більшості серйозних збоїв уникнули.
+:::
+:::
+:::
 
 # Файл: як тлумачити?
 
