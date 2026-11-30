@@ -1,0 +1,100 @@
+# Copyright (C) 2026 SGo-Go. All rights reserved.
+# Books, courses, and tools for programming languages and Python.
+
+references:
+  - id: downey-2024-think-python
+    type: book
+    title: "Think Python: How to Think Like a Computer Scientist"
+    language: en
+    author:
+      - family: Downey
+        given: Allen B.
+    edition: "3"
+    publisher: "O'Reilly Media"
+    issued: 2024
+    ISBN: "9781098155438"
+    abstract: "A gentle, free-to-read introduction to programming with Python for complete beginners."
+    URL: "https://allendowney.github.io/ThinkPython/"
+
+  - id: ramalho-2022-fluent-python
+    type: book
+    title: "Fluent Python: Clear, Concise, and Effective Programming"
+    language: en
+    author:
+      - family: Ramalho
+        given: Luciano
+    edition: "2"
+    publisher: "O'Reilly Media"
+    issued: 2022
+    ISBN: "9781492056355"
+    abstract: "An in-depth guide to the data model, iterators, generators, and idiomatic Python."
+    URL: "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/"
+
+  - id: nystrom-2021-crafting-interpreters
+    type: book
+    title: "Crafting Interpreters"
+    language: en
+    author:
+      - family: Nystrom
+        given: Robert
+    publisher: Genever Benning
+    issued: 2021
+    ISBN: "9780990582939"
+    abstract: "Builds two interpreters from scratch and shows how source text becomes a running program."
+    URL: "https://craftinginterpreters.com/"
+
+  - id: python-tutorial
+    type: webpage
+    title: "The Python Tutorial"
+    publisher: Python Software Foundation
+    genre: Documentation
+    abstract: "The official step-by-step tutorial for the Python language and its standard library."
+    URL: "https://docs.python.org/3/tutorial/"
+
+  - id: python-tutor
+    type: webpage
+    title: "Python Tutor: Visualize code execution"
+    genre: Online tool
+    abstract: "Shows variables, objects, and the call stack after each executed line."
+    URL: "https://pythontutor.com/"
+
+  - id: cs50p-2022
+    type: webpage
+    title: "CS50's Introduction to Programming with Python"
+    publisher: Harvard University
+    genre: Course website
+    abstract: "A free university course with lectures, notes, and problem sets on Python programming."
+    URL: "https://cs50.harvard.edu/python/"
+
+  - id: mit-6-0001-2016
+    type: webpage
+    title: "6.0001 Introduction to Computer Science and Programming in Python"
+    publisher: "MIT OpenCourseWare"
+    issued: 2016
+    genre: Course website
+    abstract: "Free lectures and assignments on computation, Python, and problem solving."
+    URL: "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+
+  - id: python-time-complexity
+    type: webpage
+    title: "TimeComplexity: Python Wiki"
+    publisher: Python Software Foundation
+    genre: Reference
+    abstract: "Typical costs of operations on built-in lists, dictionaries, sets, and other data structures in CPython."
+    URL: "https://wiki.python.org/moin/TimeComplexity"
+
+  - id: python-3-14-whatsnew
+    type: webpage
+    title: "What's New In Python 3.14"
+    publisher: Python Software Foundation
+    genre: Documentation
+    abstract: "Release notes that include the officially supported free-threaded build of CPython."
+    URL: "https://docs.python.org/3/whatsnew/3.14.html"
+
+  - id: python-dis-module
+    type: webpage
+    title: "dis: Disassembler for Python bytecode"
+    publisher: Python Software Foundation
+    genre: Documentation
+    abstract: "Reference for inspecting the bytecode instructions that CPython executes."
+    URL: "https://docs.python.org/3/library/dis.html"

@@ -16,8 +16,8 @@ title: "Розклад"
 | Тиждень | Дата | Тема | Слайди | Матеріали | Завдання |
 | --------- | ------ | ------ | -------- | ----------- | ---------- |
 | 1 | `2026-11-21`, `2026-11-28` | «Так» і «Ні»: як комп'ютери розуміють дані | [Відкрити](slides/01-data-encoding.html) | [Конспект](lectures/01-data-encoding.qmd), [PDF](lectures/01-data-encoding.pdf) | [Завдання 1](assignments/01-data-encoding-hw.qmd) |
-| 2 | TBD | Від апаратури до інструкцій: як працює комп'ютер | — | [Конспект](lectures/02-hardware.qmd), [PDF](lectures/02-hardware.pdf) | — |
-| 3 | TBD | Мови програмування та перші кроки з Python | — | [Конспект](lectures/03-programming-languages.qmd), [PDF](lectures/03-programming-languages.pdf) | — |
+| 2 | TBD | Від апаратури до інструкцій: як працює комп'ютер | — | [Конспект](lectures/02-hardware.qmd), [PDF](lectures/02-hardware.pdf), [Шпаргалка](cheatsheets/02-hardware-sheet.qmd) | — |
+| 3 | TBD | Мови програмування та перші кроки з Python | [Відкрити](slides/03-programming-languages.html) | [Конспект](lectures/03-programming-languages.qmd), [PDF](lectures/03-programming-languages.pdf), [Шпаргалка](cheatsheets/03-programming-languages-sheet.qmd) | — |
 | 4 | TBD | Програми = алгоритми + структури даних | — | [Конспект](lectures/04-algorithms-data-structures.qmd), [PDF](lectures/04-algorithms-data-structures.pdf) | — |
 | 5 | TBD | Від ідеї до пакунка: пакування та дизайн | — | [Конспект](lectures/05-packaging-design.qmd), [PDF](lectures/05-packaging-design.pdf) | — |
 | 6 | TBD | Від Software 1.0 до 2.0: програмування в епоху ШІ | — | [Конспект](lectures/06-software-ai.qmd), [PDF](lectures/06-software-ai.pdf) | — |

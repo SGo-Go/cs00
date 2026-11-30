@@ -1,0 +1,703 @@
+---
+title: "Мови програмування"
+subtitle: "Перші кроки з Python"
+author: "CS00 · Лекція 3"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    progress: true
+    controls: true
+    transition: slide
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    footer: "CS00 · Лекція 3"
+    code-copy: true
+execute:
+  freeze: auto
+---
+
+<!-- Reveal.js repeats top-level and section headings; Quarto's slide dividers also resemble Markdown tables. -->
+<!-- markdownlint-disable-file MD024 MD025 MD055 MD056 -->
+
+```{=html}
+<style>
+.reveal {
+  color: #233238;
+  font-family: "Aptos", "DejaVu Sans", sans-serif;
+}
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #174e67;
+  font-family: "Aptos Display", "DejaVu Sans", sans-serif;
+  text-transform: none;
+}
+.reveal h2 {
+  border-bottom: 3px solid #e6a23c;
+  padding-bottom: .18em;
+}
+.reveal strong { color: #a64b34; }
+.reveal .slide-number { color: #174e67; }
+.reveal .small { font-size: .68em; }
+.reveal table { font-size: .72em; }
+.reveal img { max-height: 480px; object-fit: contain; }
+.reveal pre code { max-height: none; font-size: .72em; line-height: 1.25; }
+</style>
+```
+
+## Про що лекція
+
+- Рівні абстракції й **як порівнювати мови**.
+- Змінні, типи, оператори.
+- Список, кортеж, словник, множина.
+- Умови, цикли, `match`, винятки.
+- Функції, модулі, бібліотеки.
+- Ліниві обчислення.
+
+## Від процесора до задачі
+
+```{mermaid}
+%%| label: fig-language-levels
+%%| fig-alt: "Машинний код перекладається в асемблерний запис, а мови високого рівня додають абстракції над деталями інструкцій."
+flowchart LR
+    M["Машинний код"] --> A["Асемблер"] --> H["Мова високого рівня<br/>Python, C"] --> D["Мова предметної області<br/>SQL, запити"]
+    classDef high fill:#e7f2ec,stroke:#367c4b,color:#173e25
+    class H,D high
+```
+
+Вище рівень — менше деталей і більше зосередженості на меті.
+
+## Одна мета, різна кількість деталей
+
+::: {.columns}
+::: {.column width="50%"}
+**Python**
+
+```python
+total = sum(prices)
+```
+
+:::
+::: {.column width="50%"}
+**Процесор**
+
+- завантажити число;
+- додати до суми;
+- перейти до наступного;
+- повторити, доки не кінець.
+:::
+:::
+
+Докладніше про рівні — у [лекції 2](../lectures/02-hardware.qmd).
+
+## Як порівнювати мови?
+
+| Ознака | Варіанти |
+| ------ | -------- |
+| Виконання | компіляція, інтерпретація, байткод, JIT |
+| Типізація | статична чи динамічна |
+| Сила типів | сувора чи м'яка |
+| Пам'ять | вручну, збирач сміття, володіння |
+| Парадигма | процедурна, ООП, функціональна |
+
+Жодна ознака не робить мову «найкращою» взагалі.
+
+## Приклади мов
+
+| Мова | Виконання | Типи | Пам'ять |
+| ---- | --------- | ---- | ------- |
+| C | машинний код | статичні | вручну |
+| Rust | машинний код | статичні | володіння |
+| Java | байткод + JIT | статичні | збирач сміття |
+| **Python** | байткод + VM | динамічні | лічильник посилань |
+| JavaScript | JIT | динамічні | збирач сміття |
+| SQL | план запиту | типи стовпців | керує СУБД |
+
+## Python: динамічні й суворі типи
+
+Тип належить **значенню**, а не імені.
+
+```{python}
+#| echo: true
+value = 7
+print(type(value).__name__)
+value = "сім"
+print(type(value).__name__)
+
+try:
+    1 + "2"
+except TypeError as error:
+    print("TypeError:", error)
+```
+
+## Як запускати Python
+
+| Спосіб | Як | Коли |
+| ------ | -- | ---- |
+| REPL | `python` | швидко перевірити вираз |
+| Скрипт | `python script.py` | програма на повторний запуск |
+| Зошит | Jupyter, Marimo, Quarto | дані, навчання, звіти |
+
+Крок за кроком дивитися виконання: [Python Tutor](https://pythontutor.com/).
+
+## Змінна — ім'я, що веде до об'єкта
+
+```{python}
+#| echo: true
+age = 19
+temperature = 21.5
+name = "Олена"
+is_registered = True
+
+print(name, "має вік", age)
+```
+
+| Тип | Приклад |
+| --- | ------- |
+| `int` | `19` |
+| `float` | `21.5` |
+| `str` | `"Олена"` |
+| `bool` | `True` |
+| `NoneType` | `None` |
+
+## Числа: привіт, лекціє 1
+
+```{python}
+#| echo: true
+print(2**100)
+print((2**100).bit_length(), "біт")
+print(0.1 + 0.2 == 0.3)
+print(bin(2026), hex(2026), int("7EA", 16))
+```
+
+- `int` не переповнюється — довільна точність.
+- `float` зберігає наближене значення.
+
+## Оператори
+
+| Група | Приклади |
+| ----- | -------- |
+| Арифметичні | `+ - * / // % **` |
+| Порівняння | `== != < <= > >=` |
+| Логічні | `and or not` |
+| Побітові | `& ^ ~ << >>` |
+| Належність | `in`, `is` |
+
+## `//` і `%` для від'ємних чисел
+
+```{python}
+#| echo: true
+print(7 // 2, -7 // 2)
+print(7 % 3, -7 % 3)
+print(divmod(-7, 2))
+```
+
+Остача від ділення на додатне число завжди невід'ємна — як у модульній арифметиці з [лекції 1](../lectures/01-data-encoding.qmd).
+
+## Самоперевірка
+
+::: {.callout-warning title="Запитання"}
+Що означають `count = 3` і `count == 3`?
+:::
+
+::: {.callout-tip title="Відповідь" .fragment}
+`=` присвоює значення, `==` порівнює й дає `True` або `False`.
+:::
+
+## Вправа
+
+Обчисліть без запуску: `2 + 3 * 4 ** 2 // 5`
+
+::: {.incremental}
+
+- спочатку $4^2 = 16$;
+- потім зліва направо: $3 \cdot 16 = 48$ і $48 \,//\, 5 = 9$;
+- нарешті $2 + 9 = 11$.
+:::
+
+## Рядки — це символи Unicode
+
+```{python}
+#| echo: true
+text = "Привіт"
+print(len(text), "символів,", len(text.encode("utf-8")), "байтів")
+print(text.upper(), text[1:4], text[::-1])
+print(f"{3.14159:.2f} | {1234567:,} | {255:#x} | {255:08b}")
+```
+
+- Зріз `[1:4]` не включає правий край.
+- Рядки **незмінні**: `upper()` повертає новий рядок.
+
+## Складені типи
+
+| Тип | Приклад | Властивості |
+| --- | ------- | ----------- |
+| `list` | `["чай", "кава"]` | порядок, змінюваний |
+| `tuple` | `(48.4, 35.0)` | порядок, незмінний |
+| `dict` | `{"місто": "Львів"}` | ключ → значення |
+| `set` | `{"чай", "кава"}` | унікальні, без порядку |
+
+`set()` — порожня множина, `{}` — порожній словник.
+
+## Список, словник, множина
+
+```{python}
+#| echo: true
+courses = ["математика", "інформатика", "історія"]
+student = {"name": "Олена", "year": 1}
+unique_letters = {"а", "б", "а"}
+
+courses.append("фізика")
+student["year"] = 2
+
+print(courses[0], courses[-1], courses[1:3])
+print(student["name"], student.get("age", "невідомо"))
+print(sorted(unique_letters))
+```
+
+## Включення — колекція одним виразом
+
+```{python}
+#| echo: true
+squares = [n * n for n in range(6)]
+even_squares = [n * n for n in range(6) if n % 2 == 0]
+index = {name: len(name) for name in ["Ада", "Грейс", "Лінус"]}
+print(squares, even_squares, index)
+```
+
+## Небезпека: спільне посилання
+
+```{python}
+#| echo: true
+a = [1, 2, 3]
+b = a
+c = a.copy()
+
+b.append(4)
+c.append(5)
+print("a =", a)
+print("b =", b)
+print("c =", c)
+print("a is b:", a is b, "| a is c:", a is c)
+```
+
+`b = a` не копіює список, а додає друге ім'я.
+
+## Список чи множина?
+
+| Операція | `list` | `set` / `dict` |
+| -------- | ------ | -------------- |
+| `x in c` | переглядає всі | майже миттєво |
+| додати | швидко | швидко |
+| за індексом | швидко | — |
+
+::: {.fragment}
+
+```{python}
+#| echo: true
+import sys
+
+numbers = list(range(1_000_000))
+print(f"Список: {(sys.getsizeof(numbers) + sum(sys.getsizeof(n) for n in numbers)) / 1e6:.0f} МБ")
+print(f"NumPy:  {1_000_000 * 8 / 1e6:.0f} МБ")
+```
+
+:::
+
+## Самоперевірка
+
+::: {.callout-warning title="Запитання"}
+Чи можна використати **список** як ключ словника? А **кортеж**?
+:::
+
+::: {.callout-tip title="Відповідь" .fragment}
+Ключі мають бути незмінними (хешованими).
+`{[1, 2]: "a"}` — `TypeError`, а `{(1, 2): "a"}` працює.
+:::
+
+## Умови
+
+```{python}
+#| echo: true
+score = 87
+
+if score >= 90:
+    result = "відмінно"
+elif score >= 70:
+    result = "добре"
+else:
+    result = "потрібно повторити матеріал"
+
+print(result)
+```
+
+Блок визначають **відступи**.
+
+## Цикли
+
+```{python}
+#| echo: true
+scores = [87, 92, 68]
+total_score = 0
+
+for score in scores:
+    total_score += score
+
+print(round(total_score / len(scores), 2))
+
+remaining = 3
+while remaining > 0:
+    print("Спроб залишилося:", remaining)
+    remaining -= 1
+```
+
+## `enumerate`, `zip`, `break` і `else`
+
+```{python}
+#| echo: true
+for position, letter in enumerate("абв", start=1):
+    print(position, letter, end="; ")
+print()
+print(list(zip("абв", [1, 2, 3])))
+
+for candidate in range(2, 20):
+    for divisor in range(2, candidate):
+        if candidate % divisor == 0:
+            break
+    else:
+        print(candidate, end=" ")
+print()
+```
+
+`else` циклу виконується, якщо `break` не було.
+
+## `match` — вибір за зразком
+
+```{python}
+#| echo: true
+def describe(value: object) -> str:
+    """Описує значення за його формою."""
+    match value:
+        case 0:
+            return "нуль"
+        case int(number) if number < 0:
+            return "від'ємне ціле"
+        case [x, y]:
+            return f"пара {x} і {y}"
+        case {"name": name}:
+            return f"словник з ім'ям {name}"
+        case _:
+            return "щось інше"
+
+
+for item in (0, -5, [1, 2], {"name": "Ада"}, 3.5):
+    print(describe(item))
+```
+
+## Вправа (*): гіпотеза Коллатца
+
+Для $n$: якщо парне — поділіть на 2, інакше — замініть на $3n + 1$.
+Повторюйте, доки не отримаєте 1.
+
+::: {.callout-warning title="Завдання"}
+Яке число від 1 до 29 потребує найбільше кроків?
+:::
+
+::: {.callout-tip title="Підказка" .fragment}
+`while n != 1`, `if n % 2 == 0` і `max(range(1, 30), key=...)`.
+:::
+
+## Вправа (*): відповідь
+
+```{python}
+#| echo: true
+def collatz_steps(n: int) -> int:
+    """Повертає кількість кроків послідовності Коллатца до 1."""
+    steps = 0
+    while n != 1:
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+        steps += 1
+    return steps
+
+
+best = max(range(1, 30), key=collatz_steps)
+print(best, collatz_steps(best))
+```
+
+Чи завершується послідовність для всіх $n$ — досі невідомо.
+
+## Винятки
+
+| Виняток | Причина |
+| ------- | ------- |
+| `ValueError` | `int("x")` |
+| `TypeError` | `"4" + 2` |
+| `IndexError` | індекс за межами |
+| `KeyError` | немає ключа |
+| `ZeroDivisionError` | ділення на 0 |
+
+## `try`, `except`, `else`, `finally`
+
+```{python}
+#| echo: true
+text = "дванадцять"
+
+try:
+    quantity = int(text)
+except ValueError:
+    print("Введіть ціле число, наприклад 12")
+else:
+    print("Кількість:", quantity)
+finally:
+    print("Перевірку завершено")
+```
+
+Не перехоплюйте всі помилки без розбору.
+
+## Власні винятки: `raise`
+
+```{python}
+#| echo: true
+class NegativeAgeError(ValueError):
+    """Вік не може бути від'ємним."""
+
+
+def check_age(age: int) -> int:
+    """Повертає вік, якщо він коректний."""
+    if age < 0:
+        raise NegativeAgeError(f"вік не може бути від'ємним: {age}")
+    return age
+
+
+try:
+    check_age(-3)
+except ValueError as error:
+    print(type(error).__name__ + ":", error)
+```
+
+## Функції
+
+```{python}
+#| echo: true
+def rectangle_area(width: float, height: float) -> float:
+    """Повертає площу прямокутника."""
+    return width * height
+
+
+print(rectangle_area(4.0, 2.5))
+```
+
+- `width`, `height` — **параметри**.
+- `4.0`, `2.5` — **аргументи**.
+- Без `return` функція повертає `None`.
+
+## Параметри
+
+```{python}
+#| echo: true
+def power(base: float, exponent: float = 2, *, verbose: bool = False) -> float:
+    """Підносить `base` до степеня `exponent`."""
+    result = base**exponent
+    if verbose:
+        print(f"{base} у степені {exponent} дорівнює {result}")
+    return result
+
+
+print(power(3), power(2, 10), power(exponent=3, base=2))
+power(2, 8, verbose=True)
+```
+
+## Пастка: змінюваний параметр
+
+```{python}
+#| echo: true
+def add_item_bad(item: int, bucket: list[int] = []) -> list[int]:  # noqa: B006
+    """Хибний варіант: список створюється лише раз."""
+    bucket.append(item)
+    return bucket
+
+
+def add_item(item: int, bucket: list[int] | None = None) -> list[int]:
+    """Правильний варіант: новий список для кожного виклику."""
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+
+
+print(add_item_bad(1), add_item_bad(2))
+print(add_item(1), add_item(2))
+```
+
+## Замикання
+
+```{python}
+#| echo: true
+from collections.abc import Callable
+
+
+def make_counter() -> Callable[[], int]:
+    """Створює лічильник, який пам'ятає свій стан."""
+    count = 0
+
+    def increment() -> int:
+        nonlocal count
+        count += 1
+        return count
+
+    return increment
+
+
+counter = make_counter()
+print(counter(), counter(), counter())
+```
+
+## Рекурсія
+
+```{python}
+#| echo: true
+calls = {"plain": 0, "cached": 0}
+
+
+def fib(n: int) -> int:
+    """Число Фібоначчі за рекурсивним означенням."""
+    calls["plain"] += 1
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+
+print(fib(25), "— викликів:", calls["plain"])
+```
+
+- Потрібен **базовий випадок**: `n < 2`.
+- Кожен виклик займає місце в **стеку** — див. [лекцію 2](../lectures/02-hardware.qmd).
+
+## Кеш замість повторних обчислень
+
+```{python}
+#| echo: true
+from functools import cache
+
+
+@cache
+def fib_cached(n: int) -> int:
+    """Число Фібоначчі з запам'ятовуванням результатів."""
+    calls["cached"] += 1
+    return n if n < 2 else fib_cached(n - 1) + fib_cached(n - 2)
+
+
+print(fib_cached(25), "— викликів:", calls["cached"])
+```
+
+Обмін пам'яті на час — як у кешах процесора.
+
+## Ліниве обчислення
+
+```{python}
+#| echo: true
+scores = [12, 15, -1, 18]
+checked = []
+
+
+def is_invalid(score: int) -> bool:
+    """Запам'ятовує, які елементи було перевірено."""
+    checked.append(score)
+    return score < 0
+
+
+print(any(is_invalid(score) for score in scores))
+print("Перевірено:", checked)
+```
+
+`any` зупиняється на першому істинному результаті.
+
+## Генератор — значення на вимогу
+
+```{python}
+#| echo: true
+from collections.abc import Iterator
+from itertools import islice
+
+
+def squares() -> Iterator[int]:
+    """Нескінченний генератор квадратів натуральних чисел."""
+    n = 0
+    while True:
+        yield n * n
+        n += 1
+
+
+print(list(islice(squares(), 6)))
+print(next(value for value in range(1_000_000) if value > 100))
+```
+
+::: {.callout-tip title="Порада"}
+Список — коли потрібні всі значення. Генератор — коли достатньо обробляти по одному.
+:::
+
+## Модулі й бібліотеки
+
+```{python}
+#| echo: true
+import math
+from statistics import mean
+
+print(round(math.pi * 3**2, 2), mean([12, 15, 18]))
+```
+
+| Модуль | Для чого |
+| ------ | -------- |
+| `math`, `statistics` | математика |
+| `random`, `datetime`, `pathlib` | випадковість, час, файли |
+| `json`, `collections` | дані, контейнери |
+| `itertools`, `functools` | ітерації, функції |
+
+## Власний модуль
+
+```python
+# geometry.py
+import math
+
+
+def circle_area(radius: float) -> float:
+    """Повертає площу кола."""
+    return math.pi * radius**2
+
+
+if __name__ == "__main__":
+    print(circle_area(3))
+```
+
+`if __name__ == "__main__"` виконується лише під час прямого запуску файлу.
+
+## Сторонні бібліотеки
+
+```text
+uv venv                 # створити віртуальне середовище
+uv pip install numpy    # встановити пакет
+```
+
+```{python}
+#| echo: true
+import numpy as np
+
+array = np.array([1, 2, 3, 4])
+print(array * 2, array.sum(), array.mean())
+```
+
+Віртуальне середовище не дає проєктам заважати одне одному.
+
+## Практика
+
+1. Створіть змінні для товару: назва, ціна, кількість, наявність.
+2. Порахуйте середнє п'яти оцінок циклом і через `mean`.
+3. Напишіть FizzBuzz із `match` за парою `(n % 3, n % 5)`.
+4. Виміряйте `in` для списку й множини з 10, 1000 і 100 000 елементів.
+5. Створіть власний модуль і імпортуйте його з іншого файлу.
+
+## Що далі?
+
+- [Конспект лекції 3](../lectures/03-programming-languages.qmd) і [шпаргалка](../cheatsheets/03-programming-languages-sheet.qmd).
+- [Python Tutor](https://pythontutor.com/): виконання коду крок за кроком.
+- [Think Python](https://allendowney.github.io/ThinkPython/): безкоштовна книжка для початківців.
+- [CS50P](https://cs50.harvard.edu/python/): безкоштовний курс Гарварду з Python.

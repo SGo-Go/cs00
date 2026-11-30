@@ -1,0 +1,309 @@
+---
+title: "Мови програмування й Python: короткий довідник"
+lang: uk
+number-sections: false
+format:
+  html:
+    toc: false
+    smooth-scroll: true
+  typst:
+    papersize: a4
+    columns: 3
+    citeproc: true
+    margin:
+      x: 8mm
+      y: 7mm
+    fontsize: 8pt
+    page-numbering: false
+    include-in-header:
+      text: |
+        #set page(flipped: true)
+        #set par(justify: false, leading: 0.82em)
+        #show heading: set text(size: 9pt, weight: "bold", fill: rgb("#174e67"))
+        #set heading(numbering: none)
+execute:
+  eval: false
+---
+
+<!-- Each `.sheet` is a separate printable page and intentionally starts with a top-level heading. -->
+<!-- markdownlint-disable-file MD025 -->
+
+::: {.content-visible when-format="html"}
+{{< include _sheet-style.html >}}
+:::
+
+::: {.sheet}
+
+# 1. Мови програмування
+
+## Ознаки мови
+
+| Ознака | Варіанти |
+| --- | --- |
+| Виконання | Компіляція, інтерпретація, байткод + VM, JIT |
+| Типізація | Статична чи динамічна |
+| Сила типів | Сувора (`1 + "2"` — помилка) чи м'яка |
+| Пам'ять | Вручну, збирач сміття, правила володіння |
+| Парадигма | Процедурна, ООП, функціональна, декларативна |
+
+## Приклади
+
+| Мова | Виконання | Типи | Пам'ять |
+| --- | --- | --- | --- |
+| C | Машинний код | Статичні | Вручну |
+| Rust | Машинний код | Статичні | Володіння |
+| Java | Байткод + JIT | Статичні | Збирач сміття |
+| Python | Байткод + VM | Динамічні | Лічильник посилань |
+| JavaScript | JIT | Динамічні | Збирач сміття |
+| SQL | План запиту | Типи стовпців | СУБД |
+
+Python: динамічні **та** суворі типи.
+Анотації типів перевіряють лише зовнішні інструменти (`mypy`).
+
+## Запуск
+
+| Спосіб | Команда |
+| --- | --- |
+| REPL | `python` |
+| Скрипт | `python script.py` |
+| Модуль | `python -m package` |
+
+## Змінні й типи
+
+| Тип | Приклад | Примітка |
+| --- | --- | --- |
+| `int` | `19` | Довільна точність |
+| `float` | `21.5` | Наближений, 64 біти |
+| `str` | `"Олена"` | Незмінний, Unicode |
+| `bool` | `True` | |
+| `NoneType` | `None` | Немає значення |
+
+`0.1 + 0.2 == 0.3` — це `False`; порівнюйте через `round` або `math.isclose`.
+
+## Оператори
+
+| Група | Оператори |
+| --- | --- |
+| Арифметичні | `+ - * / // % **` |
+| Порівняння | `== != < <= > >=` |
+| Логічні | `and or not` |
+| Побітові | `& ^ ~ << >>` і вертикальна риска (побітове АБО) |
+| Належність | `in`, `not in`, `is`, `is not` |
+
+`=` присвоює, `==` порівнює.
+`//` округлює вниз: `-7 // 2 == -4`; `-7 % 3 == 2`.
+
+## Числа й біти
+
+```python
+bin(2026)          # '0b11111101010'
+hex(2026)          # '0x7ea'
+int("7EA", 16)     # 2026
+2026 & 0xF         # 10
+1 << 10            # 1024
+(2**100).bit_length()   # 101
+```
+
+## Рядки
+
+```python
+s = "Привіт"
+len(s)                 # 6 символів
+len(s.encode("utf-8")) # 12 байтів
+s[1:4], s[::-1], s.upper()
+f"{3.14159:.2f} {1234567:,} {255:#x} {255:08b}"
+```
+
+Зріз `s[a:b]` не включає `b`.
+
+:::
+
+```{=typst}
+#pagebreak()
+```
+
+::: {.sheet}
+
+# 2. Структури, потік і функції
+
+## Колекції
+
+| Тип | Запис | Властивості |
+| --- | --- | --- |
+| `list` | `[1, 2]` | Порядок, змінюваний |
+| `tuple` | `(1, 2)` | Порядок, незмінний |
+| `dict` | `{"a": 1}` | Ключ → значення |
+| `set` | `{1, 2}` | Унікальні, без порядку |
+
+`set()` — порожня множина, `{}` — порожній словник.
+Ключі словника й елементи множини мають бути незмінними.
+
+```python
+xs[0], xs[-1], xs[1:3]
+d.get("k", "?")
+{1, 2} | {2, 3}   # об'єднання
+{1, 2} & {2, 3}   # перетин
+{1, 2} - {2, 3}   # різниця
+first, *rest = [1, 2, 3]
+```
+
+## Включення
+
+```python
+[n * n for n in range(6)]
+[n for n in xs if n % 2 == 0]
+{name: len(name) for name in names}
+```
+
+## Змінюваність
+
+```python
+b = a          # те саме ім'я для того самого списку
+c = a.copy()   # нова копія
+a is b         # True
+a is c         # False
+```
+
+Вкладені структури: `copy.deepcopy`.
+
+## Швидкість операцій
+
+| Операція | `list` | `set`, `dict` |
+| --- | --- | --- |
+| `x in c` | Переглядає всі | Майже миттєво |
+| Додати | Швидко | Швидко |
+| За індексом | Швидко | — |
+
+Список з 10⁶ чисел ≈ 36 МБ, масив NumPy ≈ 8 МБ.
+
+## Умови й цикли
+
+```python
+if x >= 90:
+    ...
+elif x >= 70:
+    ...
+else:
+    ...
+
+for i, ch in enumerate("абв", start=1):
+    ...
+for a, b in zip(xs, ys):
+    ...
+while n > 0:
+    n -= 1
+```
+
+`break` виходить із циклу, `continue` переходить далі.
+`else` після циклу виконується, якщо `break` не було.
+
+## `match`
+
+```python
+match value:
+    case 0:
+        ...
+    case int(n) if n < 0:
+        ...
+    case [x, y]:
+        ...
+    case {"name": name}:
+        ...
+    case _:
+        ...
+```
+
+## Винятки
+
+| Виняток | Причина |
+| --- | --- |
+| `ValueError` | Хибний вміст: `int("x")` |
+| `TypeError` | Хибний тип: `"4" + 2` |
+| `IndexError` | Індекс за межами |
+| `KeyError` | Немає ключа |
+| `ZeroDivisionError` | Ділення на 0 |
+
+```python
+try:
+    n = int(text)
+except ValueError:
+    n = None
+else:
+    ...       # якщо винятку не було
+finally:
+    ...       # завжди
+raise ValueError("пояснення")
+```
+
+Не пишіть голий `except:`.
+
+## Функції
+
+```python
+def power(base: float, exponent: float = 2,
+          *, verbose: bool = False) -> float:
+    """Підносить до степеня."""
+    return base ** exponent
+
+def spread(*numbers: float) -> float:
+    return max(numbers) - min(numbers)
+```
+
+Без `return` функція повертає `None`.
+
+**Пастка:** `def f(x, bucket=[])` — список створюється один раз.
+Використовуйте `bucket=None` і створюйте список усередині.
+
+## Рекурсія
+
+Потрібен базовий випадок.
+Кожен виклик займає місце в стеку (ліміт ≈ 1000).
+
+```python
+from functools import cache
+
+@cache
+def fib(n: int) -> int:
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+```
+
+`fib(25)` без кешу — 242 785 викликів, з кешем — 26.
+
+## Ліниві обчислення
+
+```python
+any(x < 0 for x in xs)        # зупиняється на першому
+next(v for v in vs if v > 100)
+range(1_000_000)               # не зберігає числа
+
+def squares():
+    n = 0
+    while True:
+        yield n * n
+        n += 1
+```
+
+`and` і `or` теж зупиняються: правий операнд може не обчислюватися.
+
+## Модулі й бібліотеки
+
+```python
+import math
+from statistics import mean
+
+if __name__ == "__main__":
+    main()
+```
+
+| Модуль | Для чого |
+| --- | --- |
+| `math`, `statistics` | Математика, статистика |
+| `random` | `Random(42)` дає відтворювані числа |
+| `datetime`, `pathlib` | Дати, шляхи |
+| `json` | `dumps`, `loads` |
+| `collections` | `Counter`, `defaultdict` |
+| `itertools`, `functools` | `islice`, `cache` |
+
+Сторонні пакети (NumPy, pandas) ставлять у віртуальне середовище: `uv venv`, `uv pip install numpy`.
+
+:::

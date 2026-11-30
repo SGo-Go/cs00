@@ -14,6 +14,7 @@ bibliography:
   - references/hardware.yml
   - references/textbooks.yml
   - references/number-systems.yml
+  - references/programming.yml
   - references/problem-solving.yml
   - references/courses.yml
 
