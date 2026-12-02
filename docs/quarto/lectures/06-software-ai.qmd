@@ -109,3 +109,10 @@ def is_adult(age: int) -> bool:
 
 - [Software 2.0](https://karpathy.medium.com/software-2-0-a64152b37c35): стаття Андрея Карпаті.
 - Правила академічної доброчесності: розділ [Програма](../syllabus.qmd#академічна-доброчесність).
+- Інтерактивні візуалізації нейронних мереж:
+    - Polo Club of Data Science, Georgia Tech:
+        - [CNN Explainer: як працює згорткова нейронна мережа](https://poloclub.github.io/cnn-explainer/)
+        - [Transformer Explainer: як працює трансформер](https://poloclub.github.io/transformer-explainer/) ([код на GitHub](https://github.com/poloclub/transformer-explainer))
+        - [GAN Lab: експерименти з генеративно-змагальними мережами](https://poloclub.github.io/ganlab/)
+        - [Diffusion Explainer: інтерактивне пояснення дифузійних моделей](https://poloclub.github.io/diffusion-explainer/)
+    - [LLM Visualization: візуалізація великої мовної моделі](https://bbycroft.net/llm) для [minGPT](https://github.com/karpathy/minGPT/) ([код на GitHub](https://github.com/bbycroft/llm-viz), [@LLM Matrix Lab](https://llmmatrixlab.com/llm-visualization/))
