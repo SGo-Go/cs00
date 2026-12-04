@@ -10,6 +10,7 @@ project:
 lang: uk
 bibliography:
   - assets/courant-robbins-1941-translation-ua/bibliography.yml
+  - assets/downey-2024-think-python-uk/bibliography.yml
   - references/algorithms.yml
   - references/hardware.yml
   - references/textbooks.yml

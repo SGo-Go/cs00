@@ -34,7 +34,8 @@ references:
   #   issued: 2023
   #   ISBN: "9785041810535"
   #   original-title: "The Elements of Computing Systems: Building a Modern Computer from First Principles"
-  #   URL: "https://eksmo.ru/book/arhitektura-kompyuternykh-sistem-kak-sobrat-sovremennyy-kompyuter-po-vsem-pravilam-ITD1322188/"
+  #   URL: >-
+  # https://eksmo.ru/book/arhitektura-kompyuternykh-sistem-kak-sobrat-sovremennyy-kompyuter-po-vsem-pravilam-ITD1322188
 
   - id: bryant-ohallaron-2022-computer-systems-ru
     type: book
@@ -106,7 +107,7 @@ references:
       information and build on digital logic.
     URL: "https://openlibrary.org/isbn/9780137909100"
 
-  # # https://cmls-global.com/wp-content/uploads/2021/08/The-elements-of-computing-systems-building-a-modern-computer.pdf
+  # https://cmls-global.com/wp-content/uploads/2021/08/The-elements-of-computing-systems-building-a-modern-computer.pdf
   # - id: nisan-schocken-2021-elements-of-computing-systems
   #   type: book
   #   title: "The Elements of Computing Systems: Building a Modern Computer from First Principles"

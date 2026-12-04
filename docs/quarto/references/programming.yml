@@ -2,20 +2,6 @@
 # Books, courses, and tools for programming languages and Python.
 
 references:
-  - id: downey-2024-think-python
-    type: book
-    title: "Think Python: How to Think Like a Computer Scientist"
-    language: en
-    author:
-      - family: Downey
-        given: Allen B.
-    edition: "3"
-    publisher: "O'Reilly Media"
-    issued: 2024
-    ISBN: "9781098155438"
-    abstract: "A gentle, free-to-read introduction to programming with Python for complete beginners."
-    URL: "https://allendowney.github.io/ThinkPython/"
-
   - id: ramalho-2022-fluent-python
     type: book
     title: "Fluent Python: Clear, Concise, and Effective Programming"

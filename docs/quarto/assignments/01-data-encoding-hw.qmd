@@ -41,9 +41,7 @@ title: "Завдання 1. Кодування даних"
 ## (*) Додаткові матеріали для лекції 01
 
 - [Розділ I: *Системи числення*](../assets/courant-robbins-1941-translation-ua/courant-robbins-ch1-1941-translation-ua.qmd) [@courant-robbins-ch1-translation-ua] (переклад розділу книги «Що таке математика?» Ріхарда Куранта й Герберта Роббінса).
-- [Unicode у Вікіпедії](https://uk.wikipedia.org/wiki/Unicode)
-- [UTF-8 у Вікіпедії](https://uk.wikipedia.org/wiki/UTF-8)
-- [Unicode HOWTO у документації Python](https://docs.python.org/3/howto/unicode.html)
+- Опрацюйте інтерактивні зошити до книжки *Think Python* українською [@downey-2026-think-python-uk].
 - [Markdown Basics у документації Quarto](https://quarto.org/docs/authoring/markdown-basics.html)
 
 ### Рекомендовані відео
@@ -53,8 +51,21 @@ title: "Завдання 1. Кодування даних"
   - [Коротка історія систем числення [TED-Ed]](https://youtu.be/ZVJo0i5gM48) [@tsikava-nauka-2-history-number-systems-ted-ed].
   - [Системи счисления, ЛШЮП 2024](https://www.youtube.com/watch?v=W4nUBKxyczE) [@faifel-2024-shkola-programmistov-systems-of-numeration].
 
+- Двійкова лічба
+
+  - [Binary, Hanoi and Sierpinski, part 1](https://www.youtube.com/watch?v=2SUvWfNJSsM) [@3blue1brown-binary-hanoi-sierpinski-part-1].
+
 - Модульна арифметика
 
   - [*Times Tables, Mandelbrot and the Heart of Mathematics*](https://youtu.be/qhbuKbxJsk8) by Mathologer [@mathologer-times-tables-mandelbrot-heart-mathematics].[^modular-multiplication]
+
+- Стиснення та ентропія
+
+  - [Compression is Intelligence](https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8) [@3blue1brown-2026-compression-is-intelligence].
+  - [Huffman Codes: An Information Theory Perspective](https://www.youtube.com/watch?v=B3y0RsVCyrw) [@reducible-huffman-codes-information-theory].
+
+- Криптографія
+
+  - [How secure is 256 bit security?](https://www.youtube.com/watch?v=O5nskjZ_GoI) [@3blue1brown-256-bit-security].
 
 [^modular-multiplication]: Інтерактивна візуалізація: [Множення за модулем степеня двійки](../../../assets/lecture01/notebooks/modular_multiplication.py) — відображення $x$ у $mx \bmod 2^k$ на колі залишків ([відкрити в Molab](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/modular_multiplication.py/wasm)).

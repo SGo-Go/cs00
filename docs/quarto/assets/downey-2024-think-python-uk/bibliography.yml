@@ -1,0 +1,33 @@
+# Copyright (C) 2026 SGo-Go. All rights reserved.
+references:
+  - id: downey-2024-think-python
+    type: book
+    title: "Think Python: How to Think Like a Computer Scientist"
+    language: en
+    author:
+      - family: Downey
+        given: Allen B.
+    edition: "3"
+    publisher: "O'Reilly Media"
+    issued: 2024
+    ISBN: "9781098155438"
+    abstract: "A gentle, free-to-read introduction to programming with Python for complete beginners."
+    URL: "https://allendowney.github.io/ThinkPython/"
+
+  - id: downey-2026-think-python-uk
+    type: webpage
+    title: "Think Python українською"
+    language: uk
+    author:
+      - literal: "SGo-Go contributors"
+    publisher: SGo-Go
+    issued: 2026
+    URL: "https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html"
+    abstract: >-
+      Неофіційний український переклад і адаптація Think Python, 3-го видання, у форматі інтерактивних ноутбуків Marimo.
+    keyword:
+      - програмування
+      - Python
+      - програмування для початківців
+      - функції
+      - структури даних
