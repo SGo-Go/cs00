@@ -507,7 +507,24 @@ print(0.1 + 0.2)
 Це не помилка Python.
 Так працює запис дробових чисел у двійковій системі.
 
-Формати `float32` і `float64` складаються зі знака, порядку й дробової частини.
+::: {.callout-tip title="Похибка подання дробів"}
+
+Більшість десяткових дробів не можна точно подати скінченним двійковим дробом.
+Python `float` зазвичай зберігає числа у форматі IEEE 754 binary64 із 53 бітами точності, тож `0.1` стає найближчим можливим значенням, а не точно $1/10$.[^float-representation-error]
+
+```{python}
+#| echo: true
+from decimal import Decimal
+
+print((0.1).as_integer_ratio())
+print(Decimal.from_float(0.1))
+```
+
+:::
+
+[^float-representation-error]: [Документація Python: похибка подання дробів](https://docs.python.org/3.15/tutorial/floatingpoint.html#representation-error).
+
+Формати `float32` (IEEE 754 binary32) і `float64` (IEEE 754 binary64) складаються зі знака, порядку й дробової частини.
 
 | Поле | Бітів у `float32` | Бітів у `float64` | Значення |
 | --- | ---: | ---: | --- |
@@ -551,6 +568,8 @@ $$x=(-1)^s\left(1+\frac{F}{2^{23}}\right)2^{E-127}$$
 
 :::
 
+
+
 ::: {.callout-note title="Самоперевірка" collapse="true"}
 
 Чому `0.1 + 0.2` не дорівнює точно `0.3`?
@@ -591,6 +610,26 @@ print(s, s.evalf())
 ```
 
 На відміну від процесорних типів з рухомою комою (`float`), SymPy опрацьовує точні вирази програмними алгоритмами й обчислює наближення лише на запит.
+
+::: {.callout-tip title="Стандартна бібліотека замість SymPy" collapse="true"}
+
+Для роботи з дробами можна також скористатися модулями стандартної бібліотеки Python замість SymPy: `fractions` і `decimal`.
+Метод `from_float()` точно відтворює двійкове значення `float`.
+
+```{python}
+#| echo: true
+from decimal import Decimal
+from fractions import Fraction
+
+print(Fraction.from_float(0.1))
+print((0.1).as_integer_ratio())
+
+decimal_value = Decimal.from_float(0.1)
+print(decimal_value)
+print(format(decimal_value, ".17"))
+```
+
+:::
 
 :::: {.callout-note title="Комплексні й гіперкомплексні числа" collapse="true"}
 
@@ -781,13 +820,11 @@ flowchart TD
 
 Докладніше: [про токени](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens) та [про мовні моделі](06-software-ai.qmd#що-таке-llm).
 
-
 ::: {.callout-tip title="Інтерактивний токенізатор"}
 
 Сервіс [AI Tokenizer](https://llmmatrixlab.com/ai-tokenizer/) може стати в пригоді для інтерактивного дослідження токенізації, зокрема для порівняння тексту та роботи із зображеннями й аудіо.
 
 :::
-
 
 ## (*) Спеціальні дані
 

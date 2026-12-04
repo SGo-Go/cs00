@@ -252,7 +252,7 @@ count == 4
 | Тип | Поширені методи |
 | --- | --- |
 | `int` | `bit_length()` |
-| `float` | `is_integer()` |
+| `float` | `is_integer()`, `as_integer_ratio()`, `hex()`, `fromhex()` |
 | `str` | `strip()`, `split()`, `replace()` |
 | `list` | `append()`, `extend()`, `pop()` |
 | `tuple` | `count()`, `index()` |
