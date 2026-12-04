@@ -7,8 +7,11 @@ __generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
+    import math
     import tempfile
     import unicodedata
+    from decimal import Decimal
+    from fractions import Fraction
     from pathlib import Path
     from urllib.request import Request, urlopen
 
@@ -189,6 +192,29 @@ def _():
     print("Десятковий запис:", tryout_number)
     print("Двійковий запис:", format(tryout_number, "b"))
     print("Шістнадцятковий запис:", format(tryout_number, "X"))
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.callout(
+        mo.md(r"""
+        Скількох бітів достатньо, щоб пронумерувати всі атоми у спостережуваному Всесвіті?
+
+        [Число Еддінгтона](https://en.wikipedia.org/wiki/Eddington_number) оцінює кількість протонів приблизно як $10^{80}$.
+        """),
+        kind="neutral",
+        title="Самоперевірка",
+    )
+    return
+
+
+@app.cell
+def _():
+    universe_atom_estimate = 10**80  # Eddington number
+    universe_identifier_bits = int(universe_atom_estimate).bit_length()
+    print("Оцінка кількості атомів:", universe_atom_estimate)
+    print("Бітів для нумерації:", universe_identifier_bits)
     return
 
 
@@ -597,6 +623,121 @@ def _():
     print("Біти:", format(int(raw_byte[0]), "08b"))
     print("uint8:", unsigned_interpretation)
     print("int8:", signed_interpretation)
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Числа з плаваючою комою
+
+    #### Помилка представлення
+
+    `float` зазвичай зберігає двійкове число з 53 значущими бітами.
+    Більшість десяткових дробів, зокрема `0.1`, не мають скінченного двійкового запису, тож зберігається найближче значення.[^py-tutorialuk-floatingpoint-err]
+
+    [^py-tutorialuk-floatingpoint-err]: Див. [Документація Python: помилка представлення](https://docs.python.org/uk/3.15/tutorial/floatingpoint.html#representation-error).
+    """)
+    return
+
+
+@app.cell
+def _():
+    print("0.625 точно:", (0.625).as_integer_ratio())
+    print("0.1 у форматі float:", (0.1).as_integer_ratio())
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    Щоб наблизити $1/10$ дробом $J/2^N$, потрібен такий $N$, щоб $J$ мав 53 біти.
+    Для $N=56$ частка $2^{56} // 10$ лежить між $2^{52}$ і $2^{53}$.
+    """)
+    return
+
+
+@app.cell
+def _():
+    tenth_power = 56
+    tenth_scaled_value = 2**tenth_power
+    tenth_quotient, tenth_remainder = divmod(tenth_scaled_value, 10)
+    print("Чисельник має 53 біти:", 2**52 <= tenth_quotient < 2**53)
+    print("Частка й остача:", tenth_quotient, tenth_remainder)
+    return tenth_power, tenth_quotient, tenth_remainder
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    Остача 6 більша за половину дільника 10, тому частку округлюють угору.
+    Дріб скорочується на 2 до знаменника $2^{55}$; `as_integer_ratio()` показує те саме збережене значення.
+    """)
+    return
+
+
+@app.cell
+def _(tenth_power, tenth_quotient, tenth_remainder):
+    tenth_rounded_numerator = tenth_quotient + int(2 * tenth_remainder > 10)
+    tenth_approximation = Fraction(tenth_rounded_numerator, 2**tenth_power)
+    print("Округлений чисельник:", tenth_rounded_numerator)
+    print("Наближення:", tenth_approximation)
+    print("Точне відношення float:", (0.1).as_integer_ratio())
+    print("Збігається:", tenth_approximation == Fraction.from_float(0.1))
+    return
+
+
+@app.cell
+def _():
+    print("Коротке відображення:", 0.1)
+    print("17 знаків після крапки:", format(0.1, ".17f"))
+    print("Повне десяткове значення:", Decimal.from_float(0.1))
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    Кожна операція з `float` може округлити результат, тому точна рівність не завжди підходить для порівняння.
+    Використовуйте `math.isclose` для наближених значень, `Decimal` для десяткової арифметики й `Fraction` для раціональних дробів.
+    Створюйте `Decimal` із рядка, щоб зберегти заданий десятковий дріб точно.
+    """)
+    return
+
+
+@app.cell
+def _():
+    float_sum_example = 0.1 + 0.1 + 0.1
+    decimal_tenth = Decimal("0.1")
+    print("Сума float дорівнює 0.3:", float_sum_example == 0.3)
+    print("Сума float близька до 0.3:", math.isclose(float_sum_example, 0.3))
+    print("Сума Decimal дорівнює 0.3:", decimal_tenth * 3 == Decimal("0.3"))
+    print("Fraction.from_float(0.1):", Fraction.from_float(0.1))
+    print("Точний дріб 1/10:", Fraction(1, 10))
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.callout(
+        mo.md(r"""
+        ### Вправа: повторіть виведення для $1/3$
+
+        Знайдіть $N$, щоб частка $2^N // 3$ мала 53 біти.
+        За допомогою `divmod` визначте остачу й округліть частку до найближчого цілого.
+        Порівняйте отриманий дріб із `(1 / 3).as_integer_ratio()`.
+        """),
+        kind="neutral",
+        title="Самоперевірка",
+    )
+    return
+
+
+@app.cell
+def _():
+    one_third_float = 1 / 3  # noqa: F841
+    one_third_power = 54  # noqa: F841
+    # your code
     return
 
 
