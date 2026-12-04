@@ -120,7 +120,27 @@ references:
     issued: 2008
     ISBN: "978-0-07-352340-8"
     URL: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html"
-    # https://prog.sch57.ru/books/Dasgupta,%20Papadimitrou,%20Vasirani%20-%20Algorithms%20(ru).pdf
+    # https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf
+
+  - id: dasgupta-papadimitriou-vazirani-2023-ru
+    type: book
+    title: "Алгоритмы"
+    language: ru
+    edition: "3-е, стереотипное"
+    author:
+      - family: Дасгупта
+        given: С.
+      - family: Пападимитриу
+        given: Х.
+      - family: Вазирани
+        given: У.
+    publisher: МЦНМО
+    publisher-place: Москва
+    issued: 2023
+    ISBN: "978-5-4439-4346-6"
+    number-of-pages: "320"
+    # URL: "https://biblio.mccme.ru/node/172452"
+    URL: https://prog.sch57.ru/books/Dasgupta,%20Papadimitrou,%20Vasirani%20-%20Algorithms%20(ru).pdf
 
   - id: cormen-et-al-2022
     type: book

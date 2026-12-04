@@ -34,7 +34,8 @@ references:
   #   issued: 2023
   #   ISBN: "9785041810535"
   #   original-title: "The Elements of Computing Systems: Building a Modern Computer from First Principles"
-  #   URL: "https://eksmo.ru/book/arhitektura-kompyuternykh-sistem-kak-sobrat-sovremennyy-kompyuter-po-vsem-pravilam-ITD1322188/"
+  #   URL: >-
+  # https://eksmo.ru/book/arhitektura-kompyuternykh-sistem-kak-sobrat-sovremennyy-kompyuter-po-vsem-pravilam-ITD1322188
 
   - id: bryant-ohallaron-2022-computer-systems-ru
     type: book
@@ -106,7 +107,7 @@ references:
       information and build on digital logic.
     URL: "https://openlibrary.org/isbn/9780137909100"
 
-  # # https://cmls-global.com/wp-content/uploads/2021/08/The-elements-of-computing-systems-building-a-modern-computer.pdf
+  # https://cmls-global.com/wp-content/uploads/2021/08/The-elements-of-computing-systems-building-a-modern-computer.pdf
   # - id: nisan-schocken-2021-elements-of-computing-systems
   #   type: book
   #   title: "The Elements of Computing Systems: Building a Modern Computer from First Principles"
@@ -174,3 +175,243 @@ references:
     ISBN: "9781633437166"
     abstract: "A hands-on introduction to tokenization, Transformer language models, training, and fine-tuning."
     URL: "https://www.manning.com/books/build-a-large-language-model-from-scratch"
+
+  - id: patterson-hennessy-2021-cod-riscv
+    type: book
+    title: "Computer Organization and Design RISC-V Edition: The Hardware/Software Interface"
+    language: en
+    author:
+      - family: Patterson
+        given: David A.
+      - family: Hennessy
+        given: John L.
+    edition: "2"
+    publisher: Morgan Kaufmann
+    issued: 2021
+    ISBN: "9780128203316"
+    abstract: >-
+      A gentler companion to the quantitative-approach textbook that builds a RISC-V processor from instructions,
+      pipelines, and caches.
+    URL: "https://www.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6"
+
+  - id: harris-harris-2021-digital-design-risc-v
+    type: book
+    title: "Digital Design and Computer Architecture: RISC-V Edition"
+    language: en
+    author:
+      - family: Harris
+        given: Sarah L.
+      - family: Harris
+        given: David Money
+    publisher: Morgan Kaufmann
+    issued: 2021
+    ISBN: "9780128200643"
+    abstract: >-
+      Moves from logic gates to a working RISC-V microarchitecture and shows how hardware executes machine code.
+    URL: "https://www.elsevier.com/books/digital-design-and-computer-architecture-risc-v-edition/harris/978-0-12-820064-3"
+
+  - id: nand2tetris-website
+    type: webpage
+    title: "Nand to Tetris: Building a Modern Computer From First Principles"
+    author:
+      - family: Nisan
+        given: Noam
+      - family: Schocken
+        given: Shimon
+    issued: 2021
+    genre: Course and book website
+    abstract: >-
+      A free project course in which learners build a computer from logic gates, then an assembler, compiler, and
+      operating system.
+    URL: "https://www.nand2tetris.org/"
+
+  - id: drepper-2007-memory
+    type: report
+    title: "What Every Programmer Should Know About Memory"
+    author:
+      - family: Drepper
+        given: Ulrich
+    publisher: Red Hat, Inc.
+    issued: 2007
+    abstract: >-
+      A detailed explanation of DRAM, caches, virtual memory, and how access patterns change program speed.
+    URL: "https://akkadia.org/drepper/cpumemory.pdf"
+
+  - id: scott-interactive-latency
+    type: webpage
+    title: "Latency Numbers Every Programmer Should Know (interactive)"
+    author:
+      - family: Scott
+        given: Colin
+    genre: Interactive web page
+    abstract: >-
+      Interactive table of typical latencies from a CPU cycle to a network round trip, with values by year.
+    URL: "https://colin-scott.github.io/personal_website/research/interactive_latency.html"
+
+  - id: horowitz-2014-computings-energy-problem
+    type: paper-conference
+    title: "Computing's Energy Problem (and what we can do about it)"
+    author:
+      - family: Horowitz
+        given: Mark
+    container-title: "2014 IEEE International Solid-State Circuits Conference Digest of Technical Papers (ISSCC)"
+    issued: 2014
+    DOI: "10.1109/ISSCC.2014.6757323"
+    abstract: "Energy of arithmetic operations and memory accesses in a 45 nm process."
+
+  - id: amdahl-1967-single-processor
+    type: paper-conference
+    title: "Validity of the single processor approach to achieving large scale computing capabilities"
+    author:
+      - family: Amdahl
+        given: Gene M.
+    container-title: "Proceedings of the AFIPS Spring Joint Computer Conference"
+    page: "483-485"
+    issued: 1967
+    DOI: "10.1145/1465482.1465560"
+
+  - id: williams-waterman-patterson-2009-roofline
+    type: article-journal
+    title: "Roofline: An Insightful Visual Performance Model for Multicore Architectures"
+    author:
+      - family: Williams
+        given: Samuel
+      - family: Waterman
+        given: Andrew
+      - family: Patterson
+        given: David
+    container-title: Communications of the ACM
+    volume: "52"
+    issue: "4"
+    page: "65-76"
+    issued: 2009
+    DOI: "10.1145/1498765.1498785"
+
+  - id: jouppi-et-al-2017-tpu
+    type: paper-conference
+    title: "In-Datacenter Performance Analysis of a Tensor Processing Unit"
+    author:
+      - family: Jouppi
+        given: Norman P.
+    container-title: "Proceedings of the 44th Annual International Symposium on Computer Architecture (ISCA)"
+    issued: 2017
+    DOI: "10.1145/3079856.3080246"
+    note: "The paper has many co-authors; only the first is listed."
+
+  - id: hennessy-patterson-2019-golden-age
+    type: article-journal
+    title: "A New Golden Age for Computer Architecture"
+    author:
+      - family: Hennessy
+        given: John L.
+      - family: Patterson
+        given: David A.
+    container-title: Communications of the ACM
+    volume: "62"
+    issue: "2"
+    page: "48-60"
+    issued: 2019
+    DOI: "10.1145/3282307"
+
+  - id: hennessy-patterson-2018-turing-lecture
+    type: webpage
+    title: "John Hennessy and David Patterson 2017 ACM A.M. Turing Award Lecture"
+    author:
+      - family: Hennessy
+        given: John L.
+      - family: Patterson
+        given: David A.
+    publisher: "Association for Computing Machinery (ACM), YouTube"
+    genre: Video
+    abstract: "Lecture on the end of Dennard scaling and Moore's law and on domain-specific architectures."
+    URL: "https://www.youtube.com/watch?v=3LVeEjsn8Ts"
+
+  - id: crashcourse-2017-computer-science
+    type: webpage
+    title: "Crash Course Computer Science"
+    author:
+      - family: Brown
+        given: Carrie Anne
+    publisher: "CrashCourse, YouTube"
+    issued: 2017
+    genre: Video playlist
+    abstract: "Forty short episodes from logic gates and the ALU to CPUs, instructions, and operating systems."
+    URL: "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo"
+
+  - id: eater-8-bit-computer
+    type: webpage
+    title: "Building an 8-bit breadboard computer!"
+    author:
+      - family: Eater
+        given: Ben
+    publisher: "YouTube and eater.net"
+    genre: Video playlist
+    abstract: "A computer built from logic chips on breadboards, showing the fetch-decode-execute cycle in hardware."
+    URL: "https://www.youtube.com/playlist?list=PLowKtXNTBypGqImE405J2565dvjafglHU"
+
+  - id: lague-exploring-how-computers-work
+    type: webpage
+    title: "Exploring How Computers Work"
+    author:
+      - family: Lague
+        given: Sebastian
+    publisher: YouTube
+    genre: Video
+    abstract: "A visual walk from transistors and logic gates to a CPU that runs a program."
+    URL: "https://www.youtube.com/watch?v=QZwneRb-zqA"
+
+  - id: godbolt-compiler-explorer
+    type: webpage
+    title: "Compiler Explorer"
+    author:
+      - family: Godbolt
+        given: Matt
+    genre: Online tool
+    abstract: "Shows the assembly that compilers produce for C, C++, Rust, Go, and other languages."
+    URL: "https://godbolt.org/"
+
+  - id: ripes-riscv-simulator
+    type: webpage
+    title: "Ripes: a graphical processor simulator and assembly editor for the RISC-V ISA"
+    genre: Open-source software
+    abstract: "Shows a pipelined RISC-V processor executing assembly code step by step."
+    URL: "https://github.com/mortbopet/Ripes"
+
+  - id: riscv-unprivileged-spec
+    type: webpage
+    title: "The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA"
+    publisher: RISC-V International
+    genre: Specification
+    abstract: "The reference for instruction formats, encodings, and registers used in this lecture."
+    URL: "https://riscv.org/specifications/ratified/"
+
+  - id: von-neumann-1945-first-draft
+    type: report
+    title: "First Draft of a Report on the EDVAC"
+    author:
+      - family: Neumann
+        given: John
+        non-dropping-particle: von
+    publisher: Moore School of Electrical Engineering, University of Pennsylvania
+    issued: 1945
+    URL: "https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC"
+    note: "The link leads to an overview with a link to the scanned report."
+
+  - id: weik-1961-computer-tree
+    type: graphic
+    title: "The Computer Tree (diagram of Ordnance Corps computers descended from ENIAC)"
+    author:
+      - family: Weik
+        given: Martin H.
+    publisher: Wikimedia Commons
+    issued: 1961
+    license: Public domain
+    URL: "https://commons.wikimedia.org/wiki/File:The_computer_tree-U.S._Army_diagram.png"
+
+  - id: top500-supercomputers
+    type: webpage
+    title: "TOP500: the list of the world's fastest supercomputers"
+    publisher: TOP500.org
+    genre: Ranking
+    abstract: "Twice-yearly ranking of supercomputers by performance on the LINPACK benchmark."
+    URL: "https://www.top500.org/"

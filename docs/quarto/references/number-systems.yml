@@ -151,6 +151,62 @@ references:
     genre: Video
     URL: "https://youtu.be/qhbuKbxJsk8"
 
+  - id: 3blue1brown-binary-hanoi-sierpinski-part-1
+    type: webpage
+    title: "Binary, Hanoi and Sierpinski, part 1"
+    author:
+      - literal: 3Blue1Brown
+    container-title: YouTube
+    publisher: 3Blue1Brown
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=2SUvWfNJSsM"
+
+  - id: 3blue1brown-256-bit-security
+    type: webpage
+    title: "How secure is 256 bit security?"
+    author:
+      - literal: 3Blue1Brown
+    container-title: YouTube
+    publisher: 3Blue1Brown
+    issued: 2017
+    genre: Video
+    abstract: "A visual explanation of the scale of 2^256 and 256-bit security."
+    URL: "https://www.youtube.com/watch?v=S9JGmA5_unY"
+
+  - id: 3blue1brown-hamming-codes-error-correction
+    type: webpage
+    title: "But what are Hamming codes? The origin of error correction"
+    author:
+      - literal: 3Blue1Brown
+    container-title: YouTube
+    publisher: 3Blue1Brown
+    issued: 2020
+    genre: Video
+    abstract: "A discovery-oriented visual introduction to Hamming codes and error correction."
+    URL: "https://www.youtube.com/watch?v=X8jsijhllIA"
+
+  - id: 3blue1brown-2026-compression-is-intelligence
+    type: webpage
+    title: "Compression is Intelligence"
+    author:
+      - literal: 3Blue1Brown
+    container-title: YouTube
+    publisher: 3Blue1Brown
+    issued: 2026
+    genre: Video
+    abstract: "A visual introduction to entropy and the compressibility of language."
+    URL: "https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8"
+
+  - id: reducible-huffman-codes-information-theory
+    type: webpage
+    title: "Huffman Codes: An Information Theory Perspective"
+    author:
+      - literal: Reducible
+    container-title: YouTube
+    publisher: Reducible
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=B3y0RsVCyrw"
+
   # Problem sets
   - id: mysak-math-circle-problem-sets
     type: webpage

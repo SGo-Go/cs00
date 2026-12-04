@@ -323,6 +323,26 @@ references:
     keyword: "Math, Logic & Cryptography"
     URL: "https://www.cs.umd.edu/~jkatz/imc.html"
 
+  - id: trefethen-bau-2022-numerical-linear-algebra
+    type: book
+    title: "Numerical Linear Algebra"
+    language: en
+    author:
+      - family: Trefethen
+        given: Lloyd N.
+      - family: Bau
+        given: David
+        suffix: III
+    edition: "Twenty-fifth Anniversary Edition"
+    publisher: Society for Industrial and Applied Mathematics
+    issued: 2022
+    annote: >-
+      A standard text on numerical linear algebra, originally published in 1997,
+      covering matrix factorizations, eigenvalue problems, and numerical methods.
+    keyword: "Numerical Methods"
+    URL: "https://www.stat.uchicago.edu/~lekheng/courses/309/books/Trefethen-Bau.pdf"
+    # URL: "https://epubs.siam.org/doi/10.1137/1.9780898719574"
+
   # Computer Graphics & Vision
   - id: pharr-jakob-humphreys-2023-pbrt
     type: book
