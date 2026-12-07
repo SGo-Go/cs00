@@ -19,7 +19,8 @@ references:
     title: "Think Python українською"
     language: uk
     author:
-      - literal: "SGo-Go contributors"
+      - family: Downey
+        given: Allen B.
     publisher: SGo-Go
     issued: 2026
     URL: "https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html"

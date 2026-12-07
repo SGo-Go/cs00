@@ -54,10 +54,16 @@ title: "Завдання 1. Кодування даних"
 - Двійкова лічба
 
   - [Binary, Hanoi and Sierpinski, part 1](https://www.youtube.com/watch?v=2SUvWfNJSsM) [@3blue1brown-binary-hanoi-sierpinski-part-1].
+  - [Mathologer: задача з картковою грою у фільмі «X+Y»](https://www.youtube.com/watch?v=04x4ZdLpN-0) [@mathologer-2015-viral-math-movie-clip-x-plus-y].
 
 - Модульна арифметика
 
   - [*Times Tables, Mandelbrot and the Heart of Mathematics*](https://youtu.be/qhbuKbxJsk8) by Mathologer [@mathologer-times-tables-mandelbrot-heart-mathematics].[^modular-multiplication]
+
+- Числа з рухомою комою
+
+  - Вступ: [Introduction to Floating-Point Binary and IEEE-754 Notation](https://www.youtube.com/watch?v=bFLchKMm6YA) [@intermation-2020-ep-018-floating-point-binary-ieee-754].
+  - Поглиблено: [Using Floating-point in C++: What Works, What Breaks, and Why](https://www.youtube.com/watch?v=m83TjrB6wYw) [@suvorov-2025-cppcon-using-floating-point-cpp].
 
 - Стиснення та ентропія
 

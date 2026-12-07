@@ -207,6 +207,43 @@ references:
     genre: Video
     URL: "https://www.youtube.com/watch?v=B3y0RsVCyrw"
 
+  - id: mathologer-2015-viral-math-movie-clip-x-plus-y
+    type: webpage
+    title: "Do you understand this viral very good math movie clip? (Nathan solves math problem X+Y)"
+    author:
+      - family: Polster
+        given: Burkard
+    container-title: YouTube
+    publisher: Mathologer
+    issued: 2015
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=04x4ZdLpN-0"
+
+  # Floating-Point
+  - id: intermation-2020-ep-018-floating-point-binary-ieee-754
+    type: webpage
+    title: "Ep 018: Introduction to Floating-Point Binary and IEEE-754 Notation"
+    author:
+      - literal: Intermation
+    container-title: YouTube
+    issued: 2020
+    publisher: Intermation
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=bFLchKMm6YA"
+
+  - id: suvorov-2025-cppcon-using-floating-point-cpp
+    type: webpage
+    title: "Using Floating-point in C++: What Works, What Breaks, and Why - Egor Suvorov - CppCon 2025"
+    author:
+      - family: Suvorov
+        given: Egor
+    container-title: YouTube
+    publisher: CppCon
+    issued: 2025
+    genre: Video
+    note: "Slides: https://github.com/CppCon/CppCon2025/blob/main/Presentations/Using_Floating-point.pdf"
+    URL: "https://www.youtube.com/watch?v=m83TjrB6wYw"
+
   # Problem sets
   - id: mysak-math-circle-problem-sets
     type: webpage
