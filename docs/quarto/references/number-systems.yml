@@ -276,7 +276,7 @@ references:
     number-of-pages: 272
     ISBN: "978-5-87400-072-1"
     note: >-
-      Пособие для внеклассной работы; при участии И. С. Рубанова. Рекомендуемые темы: делимость и остатки,
+      Пособие для внеклассной работы; при участии И. С. Рубанова. Рекомендуемые темы: делимость і остатки,
       системы счисления.
     URL: "https://www.mathedu.ru/text/genkin_i_dr_leningradskie_matematicheskie_kruzhki_1994"
 
@@ -471,3 +471,67 @@ references:
     genre: Educational, pre-school
     ISBN: "978-0-7166-1436-4"
     URL: "https://www.worldbook.com/Numbers"
+
+  - id: ciechanowski-2022-mechanical-watch
+    type: webpage
+    title: "Mechanical Watch"
+    author:
+      - family: Ciechanowski
+        given: Bartosz
+    publisher: ciechanow.ski
+    issued: 2022
+    genre: Interactive article
+    abstract: >-
+      An interactive visual explanation of the mechanisms inside a mechanical watch,
+      including gears, escapement, balance wheel, keyless works, and automatic winding.
+    URL: "https://ciechanow.ski/page/5/"
+
+  - id: ciechanowski-2020-cameras-and-lenses
+    type: webpage
+    title: "Cameras and Lenses"
+    author:
+      - family: Ciechanowski
+        given: Bartosz
+    publisher: ciechanow.ski
+    issued: 2020
+    genre: Interactive article
+    abstract: "Interactive article explaining how cameras and lenses work."
+    URL: "https://ciechanow.ski/cameras-and-lenses/"
+
+  - id: ciechanowski-2019-color-spaces
+    type: webpage
+    title: "Color Spaces"
+    author:
+      - family: Ciechanowski
+        given: Bartosz
+    publisher: ciechanow.ski
+    issued: 2019
+    genre: Interactive article
+    abstract: >-
+      Interactive explanation of RGB color spaces, tone response curves, gamut, and color conversion.
+    URL: "https://ciechanow.ski/color-spaces/"
+
+  - id: ciechanowski-2019-alpha-compositing
+    type: webpage
+    title: "Alpha Compositing"
+    author:
+      - family: Ciechanowski
+        given: Bartosz
+    publisher: ciechanow.ski
+    issued: 2019
+    genre: Interactive article
+    abstract: >-
+      Interactive explanation of alpha, transparency, and compositing digital images.
+    URL: "https://ciechanow.ski/alpha-compositing/"
+
+  - id: ciechanowski-2019-exposing-floating-point
+    type: webpage
+    title: "Exposing Floating Point"
+    author:
+      - family: Ciechanowski
+        given: Bartosz
+    publisher: ciechanow.ski
+    issued: 2019
+    genre: Interactive article
+    abstract: "In-depth explanation of floating-point numbers and the IEEE 754 binary format."
+    URL: "https://ciechanow.ski/exposing-floating-point/"
