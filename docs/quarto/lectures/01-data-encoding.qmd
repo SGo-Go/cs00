@@ -1083,30 +1083,3 @@ Full HD — це роздільність $1920 \times 1080$ пікселів н
 
 Якщо повторно використати той самий ключ, його біти взаємно скасовуються під час XOR шифротекстів, тож залишається XOR відкритих повідомлень: це розкриває між ними зв'язок і часто дає змогу вгадувати їхній зміст.
 У зошиті [«Багаторазове використання потоку ключа»](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/many_time_pad.py/wasm) дослідіть цю вразливість на прикладі.
-
-<!-- ## Практика
-
-1. Запишіть у двійковому вигляді числа 3, 10 і 255.
-2. Скільки різних значень можна записати за допомогою 10 бітів?
-3. Скільки байтів займає у UTF-8 ваше ім'я?
-4. Відкрийте невеликий файл зображення в текстовому редакторі. Що ви бачите і чому?
-5. Перевірте функцію `to_binary` з бібліотеки завдання: `cs00_assignment_00.binary.to_binary`. -->
-
-<!-- ## Запитання для самоперевірки
-
-- Чим біт відрізняється від байта?
-- Чому для тексту потрібне кодування?
-- Чим UTF-8 відрізняється від Unicode? -->
-
-<!-- ## Інтерактивні зошити marimo {#marimo-notebooks}
-
-Відкрийте зошити в [molab](https://molab.marimo.io/), щоб змінювати значення й досліджувати результати в браузері:
-
-| Зошит | Що можна дослідити | Відкрити |
-| ------ | ------------------- | ---------- |
-| Двійковий лічильник | Біти, розрядні ваги та запис числа у двійковій, вісімковій і шістнадцятковій системах | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/binary_counter.py/wasm) |
-| Hex-переглядач файлів | Вміст файлів у hex та ASCII, початкове зміщення й розмір вікна | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/hex_viewer.py/wasm) |
-| Пікселі та байти зображення | Масштабування до окремих пікселів, вибір ділянки та hex-байти RGB і відтінків сірого | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/image_viewer.py/wasm) |
-| Кодування Гаффмана | Частоти символів, дерево та префіксні коди, стискання й відновлення тексту | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/huffman_coding.py/wasm) |
-| Шифр Цезаря | Зсув символів української та англійської абеток, шифрування й розшифрування | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/caesar_cipher.py/wasm) |
-| Числа з рухомою комою | Біти знака, порядку й мантиси, формати float16/32/64 та похибки округлення | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/floating_point.py/wasm) | -->

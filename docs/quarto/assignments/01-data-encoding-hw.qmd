@@ -15,13 +15,15 @@ title: "Завдання 1. Кодування даних"
 
 ### Зошити з вправами
 
-| Зошит | Для практики | Відкрити |
-| --- | --- | --- |
-| Подання даних у Python | Числа, байти, ASCII, Unicode та UTF-8 | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm) |
-| (*) Атака на шифр Вернама | XOR, шифр Вернама і витік інформації через повторне використання ключа | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/many_time_pad.py/wasm) |
+| Зошит | Для практики | Роль у навчанні | Відкрити |
+| --- | --- | --- | --- |
+| Основи Python (підготовка) | Змінні, рядки, цикли, умови й колекції | Додатковий (передумова) | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/python101a.py/wasm) |
+| Подання даних у Python | Числа, байти, ASCII, Unicode та UTF-8 | Обов'язковий | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm) |
+| Атака на шифр Вернама | XOR, шифр Вернама і витік інформації через повторне використання ключа | Додатковий (поглиблений) | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/many_time_pad.py/wasm) |
 
-::: {.callout-important title="Для тих, хто не має досвіду програмування"}
-Для тих, хто не має досвіду програмування, опрацюйте інтерактивні зошити 1–7 до книжки [*Think Python* українською](../assets/downey-2024-think-python-uk/downey-2024-think-python-uk.qmd) [@downey-2026-think-python-uk].
+::: {.callout-important title="Передумови"}
+Якщо ви раніше не програмували, спочатку опрацюйте інтерактивні зошити 1–7 до книжки [*Think Python* українською](../assets/downey-2024-think-python-uk/downey-2024-think-python-uk.qmd) [@downey-2026-think-python-uk].
+Якщо ви вже програмували, але не на Python, достатньо спочатку пройти зошит [Основи Python](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/python101a.py/wasm).
 :::
 
 ### Зошити для дослідження
