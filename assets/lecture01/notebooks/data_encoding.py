@@ -75,7 +75,9 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ## 1. Числові записи: десятковий, двійковий і шістнадцятковий
+    ## Числa
+
+    ### Числові записи: десятковий, двійковий і шістнадцятковий
 
     Саме число можна записати різними системами числення.
     У Python префікс `0b` позначає двійковий літерал, а `0x` — шістнадцятковий.
@@ -99,19 +101,79 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ### Спробуйте змінити число
-
-    Замініть літерали на інші значення та порівняйте результати.
-    Наприклад, `0b111111001010` і `0x7EA` — це два записи числа 2026.
+    Літерал `2026` задає число у десятковому записі.
+    Перший рядок показує десятковий запис, а другий — двійковий без префікса `0b`.
+    Третій рядок показує шістнадцятковий запис (великими літерами).
     """)
 
 
 @app.cell
 def _():
-    tryout_number = 0x7EA
+    tryout_number = 2026
     print("Десятковий запис:", tryout_number)
     print("Двійковий запис:", format(tryout_number, "b"))
     print("Шістнадцятковий запис:", format(tryout_number, "X"))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    /// note | Спробуйте змінити число
+
+    Замініть літерали на інші значення та порівняйте результати.
+    ///
+    """)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Бітова довжина числа
+
+    Метод `bit_length()` повертає кількість бітів, необхідних для представлення числа в двійковій системі.
+    """)
+
+
+@app.cell
+def _():
+    number = 1_000_000_000
+    bits_in_number = number.bit_length()
+    print("Число:", number)
+    print("Бітів у числі:", bits_in_number)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    /// note | Самоперевірка
+    Скількох бітів достатньо, щоб пронумерувати всі атоми у спостережуваному Всесвіті?
+
+    [Число Еддінгтона](https://en.wikipedia.org/wiki/Eddington_number) оцінює кількість протонів
+    приблизно як $10^{80}$.
+    ///
+    """)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Байти: `bytes` і `bytearray`
+
+    Байти — це числа від `0` до `255`.
+    Тип `bytes` створює незмінну послідовність байтів; індексування повертає ціле число.
+    Тип `bytearray` схожий на `bytes`, але його окремі байти можна змінювати.
+
+    Щоб перетворити текст на байти, рядок кодують, наприклад методом `.encode("utf-8")`.
+    Щоб відновити текст, байти декодують методом `.decode("utf-8")`.
+    """)
+
+
+@app.cell
+def _():
+    ascii_bytes = bytes([0x41, 0x42, 0x43])
+    print("bytes:", ascii_bytes)
+    print("Перший байт як число:", ascii_bytes[0])
+    print("Шістнадцяткові байти:", ascii_bytes.hex(" ").upper())
 
 
 @app.cell(hide_code=True)
@@ -134,244 +196,24 @@ def _():
 
 @app.cell(hide_code=True)
 def _():
-    mo.callout(
-        mo.md(r"""
-        Скількох бітів достатньо, щоб пронумерувати всі атоми у спостережуваному Всесвіті?
-
-        [Число Еддінгтона](https://en.wikipedia.org/wiki/Eddington_number) оцінює кількість протонів
-        приблизно як $10^{80}$.
-        """),
-        kind="neutral",
-        title="Самоперевірка",
-    )
-
-
-@app.cell
-def _():
-    universe_atom_estimate = 10**80  # Eddington number
-    universe_identifier_bits = int(universe_atom_estimate).bit_length()
-    print("Оцінка кількості атомів:", universe_atom_estimate)
-    print("Бітів для нумерації:", universe_identifier_bits)
-
-
-@app.cell(hide_code=True)
-def _():
     mo.md(r"""
-    ## 2. Функції `ord`, `chr` і `len` для роботи з символами
-
-    `ord(character)` приймає один символ і повертає його числове значення — кодову точку Unicode.
-    Наприклад, `ord("A")` дорівнює 65, а `ord("л")` — значно більше за 127.
-    `chr(code_point)` виконує зворотну дію й створює символ за кодовою точкою.
-    `len(text)` рахує кількість кодових точок у рядку, а не обов'язково кількість видимих знаків.
+    Оператор `+` залежить від типів значень.
+    Для чисел він обчислює суму, а для рядків об'єднує текст.
     """)
 
 
 @app.cell
 def _():
-    sample_word = "Data"
-    one_letter = "A"
-    ukrainian_letter = "л"
-    print("Слово:", sample_word)
-    print("ord('A'):", ord(one_letter))
-    print("ord('л'):", ord(ukrainian_letter))
-    print("chr(65):", chr(65))
-    print("Кількість символів у слові:", len(sample_word))
+    number_sum = 2 + 3
+    string_sum = "2" + "3"
+    print("Сума чисел:", number_sum)
+    print("Об'єднання рядків:", string_sum)
 
 
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ### Довжина рядка й видимий символ — не завжди одне й те саме
-
-    Деякі видимі емодзі записані кількома кодовими точками.
-    Функція `len` рахує кодові точки окремо, навіть якщо людина сприймає їх як один знак.
-    """)
-
-
-@app.cell
-def _():
-    family_emoji = "👨‍👩‍👧‍👦"
-    print("Видимий рядок:", family_emoji)
-    print("Кількість кодових точок:", len(family_emoji))
-    print("Кодові точки:")
-    for family_character in family_emoji:
-        print(f"U+{ord(family_character):04X}", unicodedata.name(family_character, "без назви"))
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ## 3. ASCII: перші 128 кодів
-
-    ASCII — це історична таблиця з 128 кодами: від `0` до `127` включно.
-    Вона містить керівні коди, англійські літери, цифри та розділові знаки.
-    Коди `0`–`31` і `127` керівні; друковані символи займають `32`–`126`.
-
-    У Python `ord` показує код символу, а `chr` дає змогу побачити друковану частину таблиці.
-    """)
-
-
-@app.cell
-def _():
-    ascii_sample = "ASCII 2026!"
-    print("Символ і десятковий код:")
-    for ascii_character in ascii_sample:
-        print(repr(ascii_character), ord(ascii_character))
-
-    print("Друковані ASCII-символи від пробілу до тильди:")
-    for code_point in range(32, 127):
-        print(chr(code_point), end=" ")
-    print()
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ## 4. Байти: `bytes` і `bytearray`
-
-    Байти — це числа від `0` до `255`.
-    Тип `bytes` створює незмінну послідовність байтів; індексування повертає ціле число.
-    Тип `bytearray` схожий на `bytes`, але його окремі байти можна змінювати.
-
-    Щоб перетворити текст на байти, рядок кодують, наприклад методом `.encode("utf-8")`.
-    Щоб відновити текст, байти декодують методом `.decode("utf-8")`.
-    """)
-
-
-@app.cell
-def _():
-    ascii_bytes = bytes([0x41, 0x42, 0x43])
-    print("bytes:", ascii_bytes)
-    print("Перший байт як число:", ascii_bytes[0])
-    print("Зріз:", ascii_bytes[:2])
-    print("Шістнадцяткові байти:", ascii_bytes.hex(" ").upper())
-
-
-@app.cell
-def _():
-    editable_bytes = bytearray(b"ABC")
-    editable_bytes[0] = 0x61
-    print("Змінений bytearray:", editable_bytes)
-    print("Декодований текст:", editable_bytes.decode("ascii"))
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ### Текст перетворюється на байти
-
-    Метод `.encode` повертає об'єкт `bytes`.
-    Кожен елемент цього об'єкта — ціле число від `0` до `255`.
-    Порівняйте кількість символів із кількістю байтів: для ASCII-літери вони однакові,
-    але для багатьох інших літер байтів більше.
-    """)
-
-
-@app.cell
-def _():
-    english_text = "A"
-    ukrainian_text = "л"
-    for sample_text_value in (english_text, ukrainian_text):
-        encoded_value = sample_text_value.encode("utf-8")
-        print(sample_text_value, "символів:", len(sample_text_value), "байтів:", len(encoded_value))
-        print("Байти:", encoded_value, "hex:", encoded_value.hex(" ").upper())
-        print("Назад у текст:", encoded_value.decode("utf-8"))
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ## 5. Unicode: кодові точки символів
-
-    Unicode призначає кодові точки символам різних писемностей, знакам та емодзі.
-    Кодову точку записують як `U+` і шістнадцяткове число, наприклад `U+041B` для `Л`.
-
-    Одна видима літера часто відповідає одній кодовій точці, але можливі винятки.
-    Наприклад, літера з наголосом може бути однією готовою кодовою точкою або базовою літерою
-    разом із комбінованим знаком.
-    `unicodedata.name` показує офіційну назву кодової точки, коли вона має назву.
-    """)
-
-
-@app.cell
-def _():
-    unicode_samples = ("A", "Л", "л", "ґ", "❤️")
-    for unicode_sample_value in unicode_samples:
-        print("Рядок:", unicode_sample_value)
-        for unicode_character in unicode_sample_value:
-            print(f"  U+{ord(unicode_character):04X}", unicodedata.name(unicode_character, "без назви"))
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ### Дослідіть нормалізоване й складене написання
-
-    Два рядки можуть виглядати однаково, але містити різні кодові точки.
-    У наступному прикладі перше `é` — одна кодова точка, а друге — `e` та комбінований наголос.
-    Погляньте на `len`, `ord` і назви обох послідовностей.
-    """)
-
-
-@app.cell
-def _():
-    composed_text = "é"
-    decomposed_text = "e\u0301"
-    for label, normalization_value in (("складена форма", composed_text), ("базова літера + знак", decomposed_text)):
-        print(label, repr(normalization_value), "довжина:", len(normalization_value))
-        for normalization_character in normalization_value:
-            print(
-                f"  U+{ord(normalization_character):04X}",
-                unicodedata.name(normalization_character, "без назви"),
-            )
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ## 6. UTF-8: кодування Unicode у байти
-
-    Unicode визначає числові кодові точки; UTF-8 визначає, як записати їх у байтах.
-    Кожна Unicode-кодова точка в UTF-8 займає від одного до чотирьох байтів.
-    ASCII-сумісність означає, що коди `0`–`127` у UTF-8 мають ті самі значення байтів, що й в ASCII.
-
-    Один видимий знак інколи складається з кількох кодових точок, тому він може займати більше чотирьох байтів загалом.
-    """)
-
-
-@app.cell
-def _():
-    mixed_text = "Aл"
-    mixed_bytes = mixed_text.encode("utf-8")
-    print("Текст:", mixed_text)
-    print("Кількість кодових точок:", len(mixed_text))
-    print("UTF-8 як bytes:", mixed_bytes)
-    print("UTF-8 як hex:", mixed_bytes.hex(" ").upper())
-    print("Байти як список цілих чисел:", list(mixed_bytes))
-    print("Декодування:", mixed_bytes.decode("utf-8"))
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ### Розберіть байти одного символу циклом
-
-    Ітерація по `bytes` повертає числа, а не рядки.
-    Перетворіть кожне число на двоцифровий hex-запис і порівняйте з результатом `.hex()`.
-    """)
-
-
-@app.cell
-def _():
-    letter_bytes = "л".encode()
-    for byte_value in letter_bytes:
-        print(byte_value, f"0x{byte_value:02X}")
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ## 7. Цілі числа: `int` і фіксовані типи NumPy
+    ### Цілі числа: тип `int` і цілі числа фіксованих типів NumPy
 
     Python `int` зберігає цілі числа довільної точності: значення обмежене доступною
     пам'яттю, а не фіксованими 8 чи 16 бітами.
@@ -398,13 +240,13 @@ def _():
     )
     for integer_type in integer_types:
         type_limits = numpy.iinfo(integer_type)
-        print(integer_type.__name__, "розрядність:", type_limits.bits, "межі:", type_limits.min, "…", type_limits.max)
+        print(integer_type.__name__, "розрядність:", type_limits.bits, "межі:", type_limits.min, "...", type_limits.max)
 
 
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ## 8. Доповнення до двійки та `astype`
+    ### Доповнення до двійки та `astype`
 
     У доповненні до двійки від'ємне число займає всі біти свого типу.
     Для 8 бітів значення `-5` має бітовий запис `11111011`.
@@ -434,15 +276,30 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    `numpy.int8` зберігає цілі числа від `-128` до `127`.
-    Добуток `4 * 32 = 128` перевищує верхню межу типу, тож тут виникає **переповнення** (overflow).
-    У результаті 8-бітовий запис `10000000` тлумачиться як `-128` у доповненні до двійки.
+    /// note | Самоперевірка
+
+    Спробуйте передбачити, які елементи масиву після множення на `32` вийдуть за межі `numpy.int8`.
+    Потім запустіть приклад і порівняйте результати з допустимим діапазоном типу.
+    ///
     """)
 
 
 @app.cell
 def _():
     numpy.array([1, 2, 3, 4, 5, 6, 8, 9], dtype=numpy.int8) * 32
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    /// details | Розв'язок
+
+    Це типовa ситуація переповнення в NumPy.
+    `numpy.int8` зберігає цілі числа від `-128` до `127`.
+    Добуток `4 * 32 = 128` перевищує верхню межу типу, тож тут виникає **переповнення** (overflow).
+    У результаті 8-бітовий запис `10000000` тлумачиться як `-128` у доповненні до двійки.
+    ///
+    """)
 
 
 @app.cell(hide_code=True)
@@ -554,17 +411,14 @@ def _():
 
 @app.cell(hide_code=True)
 def _():
-    mo.callout(
-        mo.md(r"""
-        ### Вправа: повторіть виведення для $1/3$
+    mo.md(r"""
+    /// note | Самоперевірка: повторіть виведення для $1/3$
 
-        Знайдіть $N$, щоб частка $2^N // 3$ мала 53 біти.
-        За допомогою `divmod` визначте остачу й округліть частку до найближчого цілого.
-        Порівняйте отриманий дріб із `(1 / 3).as_integer_ratio()`.
-        """),
-        kind="neutral",
-        title="Самоперевірка",
-    )
+    Знайдіть $N$, щоб частка $2^N // 3$ мала 53 біти.
+    За допомогою `divmod` визначте остачу й округліть частку до найближчого цілого.
+    Порівняйте отриманий дріб із `(1 / 3).as_integer_ratio()`.
+    ///
+    """)
 
 
 @app.cell
@@ -577,7 +431,200 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ## 9. Шляхи та файли
+    ## Робота з символами
+
+    ### Функції `ord`, `chr` і `len` для роботи з символами
+
+    `ord(character)` приймає один символ і повертає його числове значення — кодову точку Unicode.
+    Наприклад, `ord("A")` дорівнює 65, а `ord("л")` — значно більше за 127.
+    `chr(code_point)` виконує зворотну дію й створює символ за кодовою точкою.
+    `len(text)` рахує кількість кодових точок у рядку, а не обов'язково кількість видимих знаків.
+    """)
+
+
+@app.cell
+def _():
+    sample_word = "Data"
+    one_letter = "A"
+    ukrainian_letter = "л"
+    print("Слово:", sample_word)
+    print("ord('A'):", ord(one_letter))
+    print("ord('л'):", ord(ukrainian_letter))
+    print("chr(65):", chr(65))
+    print("Кількість символів у слові:", len(sample_word))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    /// note | Довжина рядка й видимий символ — не завжди одне й те саме
+
+    Деякі видимі емодзі записані кількома кодовими точками.
+    Функція `len` рахує кодові точки окремо, навіть якщо людина сприймає їх як один знак.
+    ///
+    """)
+
+
+@app.cell
+def _():
+    family_emoji = "👨‍👩‍👧‍👦"
+    print("Видимий рядок:", family_emoji)
+    print("Кількість кодових точок:", len(family_emoji))
+    print("Кодові точки:")
+    for family_character in family_emoji:
+        print(f"U+{ord(family_character):04X}", unicodedata.name(family_character, "без назви"))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### ASCII: перші 128 кодів
+
+    ASCII — це історична таблиця з 128 кодами: від `0` до `127` включно.
+    Вона містить керівні коди, англійські літери, цифри та розділові знаки.
+    Коди `0`–`31` і `127` керівні; друковані символи займають `32`–`126`.
+
+    У Python `ord` показує код символу, а `chr` дає змогу побачити друковану частину таблиці.
+    """)
+
+
+@app.cell
+def _():
+    print("Символ і десятковий код:")
+    for ascii_character in "ASCII 2026!":
+        print(str(ascii_character), ord(ascii_character))
+
+    print("Друковані ASCII-символи від пробілу до тильди:")
+    for code_point in range(32, 127):
+        print(chr(code_point), end=" ")
+    print()
+
+
+@app.cell
+def _():
+    editable_bytes = bytearray(b"ABC")
+    editable_bytes[0] = 0x61
+    print("Змінений bytearray:", editable_bytes)
+    print("Декодований текст:", editable_bytes.decode("ascii"))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Текст перетворюється на байти
+
+    Метод `.encode` повертає об'єкт `bytes`.
+    Кожен елемент цього об'єкта — ціле число від `0` до `255`.
+    Порівняйте кількість символів із кількістю байтів: для ASCII-літери вони однакові,
+    але для багатьох інших літер байтів більше.
+    """)
+
+
+@app.cell
+def _():
+    english_text = "A"
+    ukrainian_text = "л"
+    for sample_text_value in (english_text, ukrainian_text):
+        encoded_value = sample_text_value.encode("utf-8")
+        print(sample_text_value, "символів:", len(sample_text_value), "байтів:", len(encoded_value))
+        print("Байти:", encoded_value, "hex:", encoded_value.hex(" ").upper())
+        print("Назад у текст:", encoded_value.decode("utf-8"))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Unicode: кодові точки символів
+
+    Unicode призначає кодові точки символам різних писемностей, знакам та емодзі.
+    Кодову точку записують як `U+` і шістнадцяткове число, наприклад `U+041B` для `Л`.
+
+    Одна видима літера часто відповідає одній кодовій точці, але можливі винятки.
+    Наприклад, літера з наголосом може бути однією готовою кодовою точкою або базовою літерою
+    разом із комбінованим знаком.
+    `unicodedata.name` показує офіційну назву кодової точки, коли вона має назву.
+    """)
+
+
+@app.cell
+def _():
+    unicode_samples = ("A", "Л", "л", "ґ", "❤️")
+    for unicode_sample_value in unicode_samples:
+        print("Рядок:", unicode_sample_value)
+        for unicode_character in unicode_sample_value:
+            print(f"  U+{ord(unicode_character):04X}", unicodedata.name(unicode_character, "без назви"))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Дослідіть нормалізоване й складене написання
+
+    Два рядки можуть виглядати однаково, але містити різні кодові точки.
+    У наступному прикладі перше `é` — одна кодова точка, а друге — `e` та комбінований наголос.
+    Погляньте на `len`, `ord` і назви обох послідовностей.
+    """)
+
+
+@app.cell
+def _():
+    composed_text = "é"
+    decomposed_text = "e\u0301"
+    for label, normalization_value in (("складена форма", composed_text), ("базова літера + знак", decomposed_text)):
+        print(label, repr(normalization_value), "довжина:", len(normalization_value))
+        for normalization_character in normalization_value:
+            print(
+                f"  U+{ord(normalization_character):04X}",
+                unicodedata.name(normalization_character, "без назви"),
+            )
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### UTF-8: кодування Unicode у байти
+
+    Unicode визначає числові кодові точки; UTF-8 визначає, як записати їх у байтах.
+    Кожна Unicode-кодова точка в UTF-8 займає від одного до чотирьох байтів.
+    ASCII-сумісність означає, що коди `0`–`127` у UTF-8 мають ті самі значення байтів, що й в ASCII.
+
+    Один видимий знак інколи складається з кількох кодових точок, тому він може займати більше чотирьох байтів загалом.
+    """)
+
+
+@app.cell
+def _():
+    mixed_text = "Aл"
+    mixed_bytes = mixed_text.encode("utf-8")
+    print("Текст:", mixed_text)
+    print("Кількість кодових точок:", len(mixed_text))
+    print("UTF-8 як bytes:", mixed_bytes)
+    print("UTF-8 як hex:", mixed_bytes.hex(" ").upper())
+    print("Байти як список цілих чисел:", list(mixed_bytes))
+    print("Декодування:", mixed_bytes.decode("utf-8"))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Розберіть байти одного символу циклом
+
+    Ітерація по `bytes` повертає числа, а не рядки.
+    Перетворіть кожне число на двоцифровий hex-запис і порівняйте з результатом `.hex()`.
+    """)
+
+
+@app.cell
+def _():
+    letter_bytes = "л".encode()
+    for byte_value in letter_bytes:
+        print(byte_value, f"0x{byte_value:02X}")
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Файли
     """)
 
 

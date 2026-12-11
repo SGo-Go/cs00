@@ -32,7 +32,7 @@ Finish with `uv sync --inexact` and `uv run --group qc pytest libs assignments`.
 
 ## Updating dependencies
 
-Upgrade all workspace packages and dependency groups with 
+Upgrade all workspace packages and dependency groups with
 
 ```sh
 uv sync --upgrade --all-packages --all-groups --all-extras
