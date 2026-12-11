@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -28,7 +28,6 @@ def _():
     Після останньої літери рахунок продовжується з початку, як на циферблаті.
     Перед шифруванням або розшифруванням залишаються лише літери вибраного алфавіту у верхньому регістрі.
     """)
-    return
 
 
 @app.function(hide_code=True)
@@ -83,7 +82,6 @@ def _(language, message, shift):
             show_caesar_wheel(language.value, shift.value, used_letters),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -103,7 +101,6 @@ def _(language, shift):
             mo.Html(f"<div style='overflow-x:auto'><table style='border-collapse:collapse'>{rows}</table></div>"),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -126,7 +123,6 @@ def _(language, result):
             ),
         ]
     )
-    return
 
 
 @app.function(hide_code=True)

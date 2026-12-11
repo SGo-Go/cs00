@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -55,7 +55,6 @@ def _():
     [think-python]: https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html
     [python101a]: https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/python101a.py/wasm
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -63,14 +62,14 @@ def _():
     mo.md(r"""
     # Як комп'ютер зберігає текст і числа: Подання даних у Python
 
-    Цей зошит досліджує подання чисел, символів і байтів із [лекції 1](https://sgo-go.github.io/cs00/lectures/01-data-encoding.html).
+    Цей зошит досліджує подання чисел, символів і байтів
+    із [лекції 1](https://sgo-go.github.io/cs00/lectures/01-data-encoding.html).
 
     /// details | Робота з файлами
     Усі приклади читання файлів розраховані на запуск із кореня репозиторію.
     Зошит читає файли репозиторію, а завантажене зображення зберігає в системному тимчасовому каталозі.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -85,7 +84,6 @@ def _():
     Наприклад, двійкове `0b1010`, шістнадцяткове `0xA` і десяткове `10` позначають те саме число.
     Функція `int` також уміє перетворити рядок із цифрами на число, якщо передати основу системи числення.
     """)
-    return
 
 
 @app.cell
@@ -96,7 +94,6 @@ def _():
     print(decimal_ten, binary_ten, hexadecimal_ten)
     print(decimal_ten == binary_ten == hexadecimal_ten)
     print(int("1010", 2), int("A", 16))
-    return
 
 
 @app.cell(hide_code=True)
@@ -107,7 +104,6 @@ def _():
     Замініть літерали на інші значення та порівняйте результати.
     Наприклад, `0b111111001010` і `0x7EA` — це два записи числа 2026.
     """)
-    return
 
 
 @app.cell
@@ -116,7 +112,6 @@ def _():
     print("Десятковий запис:", tryout_number)
     print("Двійковий запис:", format(tryout_number, "b"))
     print("Шістнадцятковий запис:", format(tryout_number, "X"))
-    return
 
 
 @app.cell(hide_code=True)
@@ -127,7 +122,6 @@ def _():
     Функція `type(value)` повертає тип об'єкта.
     Наприклад, число `10` має тип `int`, а текст `"10"` — тип `str`.
     """)
-    return
 
 
 @app.cell
@@ -136,7 +130,6 @@ def _():
     type_example_text = "10"
     print("Тип числа:", type(type_example_integer).__name__)
     print("Тип рядка:", type(type_example_text).__name__)
-    return
 
 
 @app.cell(hide_code=True)
@@ -151,7 +144,6 @@ def _():
         kind="neutral",
         title="Самоперевірка",
     )
-    return
 
 
 @app.cell
@@ -160,7 +152,6 @@ def _():
     universe_identifier_bits = int(universe_atom_estimate).bit_length()
     print("Оцінка кількості атомів:", universe_atom_estimate)
     print("Бітів для нумерації:", universe_identifier_bits)
-    return
 
 
 @app.cell(hide_code=True)
@@ -173,7 +164,6 @@ def _():
     `chr(code_point)` виконує зворотну дію й створює символ за кодовою точкою.
     `len(text)` рахує кількість кодових точок у рядку, а не обов'язково кількість видимих знаків.
     """)
-    return
 
 
 @app.cell
@@ -186,7 +176,6 @@ def _():
     print("ord('л'):", ord(ukrainian_letter))
     print("chr(65):", chr(65))
     print("Кількість символів у слові:", len(sample_word))
-    return
 
 
 @app.cell(hide_code=True)
@@ -197,7 +186,6 @@ def _():
     Деякі видимі емодзі записані кількома кодовими точками.
     Функція `len` рахує кодові точки окремо, навіть якщо людина сприймає їх як один знак.
     """)
-    return
 
 
 @app.cell
@@ -208,7 +196,6 @@ def _():
     print("Кодові точки:")
     for family_character in family_emoji:
         print(f"U+{ord(family_character):04X}", unicodedata.name(family_character, "без назви"))
-    return
 
 
 @app.cell(hide_code=True)
@@ -222,7 +209,6 @@ def _():
 
     У Python `ord` показує код символу, а `chr` дає змогу побачити друковану частину таблиці.
     """)
-    return
 
 
 @app.cell
@@ -236,7 +222,6 @@ def _():
     for code_point in range(32, 127):
         print(chr(code_point), end=" ")
     print()
-    return
 
 
 @app.cell(hide_code=True)
@@ -251,7 +236,6 @@ def _():
     Щоб перетворити текст на байти, рядок кодують, наприклад методом `.encode("utf-8")`.
     Щоб відновити текст, байти декодують методом `.decode("utf-8")`.
     """)
-    return
 
 
 @app.cell
@@ -261,7 +245,6 @@ def _():
     print("Перший байт як число:", ascii_bytes[0])
     print("Зріз:", ascii_bytes[:2])
     print("Шістнадцяткові байти:", ascii_bytes.hex(" ").upper())
-    return
 
 
 @app.cell
@@ -270,7 +253,6 @@ def _():
     editable_bytes[0] = 0x61
     print("Змінений bytearray:", editable_bytes)
     print("Декодований текст:", editable_bytes.decode("ascii"))
-    return
 
 
 @app.cell(hide_code=True)
@@ -283,7 +265,6 @@ def _():
     Порівняйте кількість символів із кількістю байтів: для ASCII-літери вони однакові,
     але для багатьох інших літер байтів більше.
     """)
-    return
 
 
 @app.cell
@@ -295,7 +276,6 @@ def _():
         print(sample_text_value, "символів:", len(sample_text_value), "байтів:", len(encoded_value))
         print("Байти:", encoded_value, "hex:", encoded_value.hex(" ").upper())
         print("Назад у текст:", encoded_value.decode("utf-8"))
-    return
 
 
 @app.cell(hide_code=True)
@@ -311,7 +291,6 @@ def _():
     разом із комбінованим знаком.
     `unicodedata.name` показує офіційну назву кодової точки, коли вона має назву.
     """)
-    return
 
 
 @app.cell
@@ -321,7 +300,6 @@ def _():
         print("Рядок:", unicode_sample_value)
         for unicode_character in unicode_sample_value:
             print(f"  U+{ord(unicode_character):04X}", unicodedata.name(unicode_character, "без назви"))
-    return
 
 
 @app.cell(hide_code=True)
@@ -333,7 +311,6 @@ def _():
     У наступному прикладі перше `é` — одна кодова точка, а друге — `e` та комбінований наголос.
     Погляньте на `len`, `ord` і назви обох послідовностей.
     """)
-    return
 
 
 @app.cell
@@ -347,7 +324,6 @@ def _():
                 f"  U+{ord(normalization_character):04X}",
                 unicodedata.name(normalization_character, "без назви"),
             )
-    return
 
 
 @app.cell(hide_code=True)
@@ -361,7 +337,6 @@ def _():
 
     Один видимий знак інколи складається з кількох кодових точок, тому він може займати більше чотирьох байтів загалом.
     """)
-    return
 
 
 @app.cell
@@ -374,7 +349,6 @@ def _():
     print("UTF-8 як hex:", mixed_bytes.hex(" ").upper())
     print("Байти як список цілих чисел:", list(mixed_bytes))
     print("Декодування:", mixed_bytes.decode("utf-8"))
-    return
 
 
 @app.cell(hide_code=True)
@@ -385,7 +359,6 @@ def _():
     Ітерація по `bytes` повертає числа, а не рядки.
     Перетворіть кожне число на двоцифровий hex-запис і порівняйте з результатом `.hex()`.
     """)
-    return
 
 
 @app.cell
@@ -393,7 +366,6 @@ def _():
     letter_bytes = "л".encode()
     for byte_value in letter_bytes:
         print(byte_value, f"0x{byte_value:02X}")
-    return
 
 
 @app.cell(hide_code=True)
@@ -409,7 +381,6 @@ def _():
     Знакове 8-бітове число в доповненні до двійки лежить у межах від `-128` до `127`.
     `numpy.iinfo` показує межі конкретного цілого типу.
     """)
-    return
 
 
 @app.cell
@@ -428,7 +399,6 @@ def _():
     for integer_type in integer_types:
         type_limits = numpy.iinfo(integer_type)
         print(integer_type.__name__, "розрядність:", type_limits.bits, "межі:", type_limits.min, "…", type_limits.max)
-    return
 
 
 @app.cell(hide_code=True)
@@ -445,7 +415,6 @@ def _():
     запис `11111111`, який у доповненні до двійки означає `-1`.
     Python `int` при цьому не змінюється: зміна виникає через обмежену розрядність цільового типу.
     """)
-    return
 
 
 @app.cell
@@ -460,7 +429,6 @@ def _():
     print("Початковий uint16:", source_value)
     print("Після astype(uint8):", source_value.astype(numpy.uint8))
     print("Після astype(int8):", source_value.astype(numpy.int8))
-    return
 
 
 @app.cell(hide_code=True)
@@ -470,13 +438,11 @@ def _():
     Добуток `4 * 32 = 128` перевищує верхню межу типу, тож тут виникає **переповнення** (overflow).
     У результаті 8-бітовий запис `10000000` тлумачиться як `-128` у доповненні до двійки.
     """)
-    return
 
 
 @app.cell
 def _():
     numpy.array([1, 2, 3, 4, 5, 6, 8, 9], dtype=numpy.int8) * 32
-    return
 
 
 @app.cell(hide_code=True)
@@ -488,7 +454,6 @@ def _():
     `astype` натомість виконує перетворення значень до цільового типу.
     Для байтів `11111111` беззнакове тлумачення — `255`, а знакове тлумачення у доповненні до двійки — `-1`.
     """)
-    return
 
 
 @app.cell
@@ -499,7 +464,6 @@ def _():
     print("Біти:", format(int(raw_byte[0]), "08b"))
     print("uint8:", unsigned_interpretation)
     print("int8:", signed_interpretation)
-    return
 
 
 @app.cell(hide_code=True)
@@ -516,14 +480,12 @@ def _():
     [^py-tutorialuk-floatingpoint-err]: Див. [Документація Python: помилка представлення][python-float-docs].
     [python-float-docs]: https://docs.python.org/uk/3.15/tutorial/floatingpoint.html#representation-error
     """)
-    return
 
 
 @app.cell
 def _():
     print("0.625 точно:", (0.625).as_integer_ratio())
     print("0.1 у форматі float:", (0.1).as_integer_ratio())
-    return
 
 
 @app.cell(hide_code=True)
@@ -532,7 +494,6 @@ def _():
     Щоб наблизити $1/10$ дробом $J/2^N$, потрібен такий $N$, щоб $J$ мав 53 біти.
     Для $N=56$ частка $2^{56} // 10$ лежить між $2^{52}$ і $2^{53}$.
     """)
-    return
 
 
 @app.cell
@@ -551,7 +512,6 @@ def _():
     Остача 6 більша за половину дільника 10, тому частку округлюють угору.
     Дріб скорочується на 2 до знаменника $2^{55}$; `as_integer_ratio()` показує те саме збережене значення.
     """)
-    return
 
 
 @app.cell
@@ -562,7 +522,6 @@ def _(tenth_power, tenth_quotient, tenth_remainder):
     print("Наближення:", tenth_approximation)
     print("Точне відношення float:", (0.1).as_integer_ratio())
     print("Збігається:", tenth_approximation == Fraction.from_float(0.1))
-    return
 
 
 @app.cell
@@ -570,7 +529,6 @@ def _():
     print("Коротке відображення:", 0.1)
     print("17 знаків після крапки:", format(0.1, ".17f"))
     print("Повне десяткове значення:", Decimal.from_float(0.1))
-    return
 
 
 @app.cell(hide_code=True)
@@ -581,7 +539,6 @@ def _():
     `Decimal` для десяткової арифметики й `Fraction` для раціональних дробів.
     Створюйте `Decimal` із рядка, щоб зберегти заданий десятковий дріб точно.
     """)
-    return
 
 
 @app.cell
@@ -593,7 +550,6 @@ def _():
     print("Сума Decimal дорівнює 0.3:", decimal_tenth * 3 == Decimal("0.3"))
     print("Fraction.from_float(0.1):", Fraction.from_float(0.1))
     print("Точний дріб 1/10:", Fraction(1, 10))
-    return
 
 
 @app.cell(hide_code=True)
@@ -609,7 +565,6 @@ def _():
         kind="neutral",
         title="Самоперевірка",
     )
-    return
 
 
 @app.cell
@@ -617,7 +572,6 @@ def _():
     one_third_float = 1 / 3  # noqa: F841
     one_third_power = 54  # noqa: F841
     # your code
-    return
 
 
 @app.cell(hide_code=True)
@@ -625,7 +579,6 @@ def _():
     mo.md(r"""
     ## 9. Шляхи та файли
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -640,7 +593,6 @@ def _():
     У Marimo `__file__` містить шлях до файлу зошита.
     `Path(__file__).resolve()` перетворює його на повний шлях, який можна відкрити методом `.open()`.
     """)
-    return
 
 
 @app.cell
@@ -651,7 +603,6 @@ def _():
     print("Назва файлу:", path_experiment.name)
     print("Батьківська папка:", path_experiment.parent)
     print("Чи існує файл:", path_experiment.is_file())
-    return
 
 
 @app.cell(hide_code=True)
@@ -663,7 +614,6 @@ def _():
     Метод `read` повертає рядок `str`, а `with` автоматично закриває файл після читання.
     Цей приклад читає початок джерельного коду поточного зошита.
     """)
-    return
 
 
 @app.cell
@@ -676,7 +626,6 @@ def _():
     print("Фрагмент джерельного коду цього зошита:")
     print(text_preview)
     print("Тип результату read:", type(text_preview).__name__)
-    return
 
 
 @app.cell(hide_code=True)
@@ -689,7 +638,6 @@ def _():
     Під час запуску зошит завантажує зображення порядків величин у тимчасовий каталог.
     Нижче ми прочитаємо перші 16 байтів PNG-файлу та перевіримо його сигнатуру.
     """)
-    return
 
 
 @app.cell
@@ -706,7 +654,6 @@ def _():
     print("Ті самі байти в hex:", image_header.hex(" ").upper())
     print("Тип результату read:", type(image_header).__name__)
     print("Сигнатура PNG:", image_header[:8] == b"\x89PNG\r\n\x1a\n")
-    return
 
 
 if __name__ == "__main__":

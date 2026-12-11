@@ -7,7 +7,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="full")
 
 with app.setup(hide_code=True):
@@ -79,7 +79,6 @@ def _():
     mo.md(r"""
     # Пікселі та байти зображення
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -166,7 +165,6 @@ def _(decoded_image, region, source_name, zoom):
             mo.Html(f'<div style="overflow:auto;max-height:360px;max-width:100%">{overview_html.text}</div>'),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -193,7 +191,6 @@ def _(region, zoom):
             ),
         ]
     )
-    return
 
 
 if __name__ == "__main__":

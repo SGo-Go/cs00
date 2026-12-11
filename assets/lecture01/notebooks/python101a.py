@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -21,7 +21,6 @@ def _():
     Цей зошит охоплює базові конструкції Python, потрібні для наступного зошита з кодування даних.
     Працюйте з клітинками послідовно: змінюйте значення й спостерігайте за результатом.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -42,7 +41,6 @@ def _():
     У цьому зошиті ці бібліотеки вже імпортовані у прихованій налаштувальній клітинці.
     Функція `print` показує текстове подання результату.
     """)
-    return
 
 
 @app.cell
@@ -50,7 +48,6 @@ def _():
     print("Почнімо з Python!")
     print("NumPy:", numpy.__version__)
     print("Версія таблиці Unicode:", unicodedata.unidata_version)
-    return
 
 
 @app.cell(hide_code=True)
@@ -65,7 +62,6 @@ def _():
     Два знаки `==` — це **порівняння**: воно перевіряє, чи рівні значення, і повертає `True` або `False`.
     Тому `count = 3` змінює прив'язане до `count` значення, а `count == 3` лише перевіряє його.
     """)
-    return
 
 
 @app.cell
@@ -75,7 +71,6 @@ def _():
     print("Чи дорівнює count числу 3?", count == 3)
     count = count + 1
     print("Після присвоєння нового значення:", count)
-    return
 
 
 @app.cell(hide_code=True)
@@ -94,7 +89,6 @@ def _():
     Щоб записати лапки всередині тексту, можна вибрати інший вид лапок або використати зворотну скісну риску.
     Символ `\n` означає перехід на новий рядок.
     """)
-    return
 
 
 @app.cell
@@ -107,7 +101,6 @@ def _():
     Це другий рядок у тому самому рядковому значенні."""
     print("Багаторядковий рядок:")
     print(multiline_text)
-    return
 
 
 @app.cell(hide_code=True)
@@ -119,7 +112,6 @@ def _():
     `range(start, stop, step)` створює послідовність цілих чисел із заданим кроком.
     Початок входить у послідовність, але `stop` не входить: `range(1, 5)` дає `1`, `2`, `3`, `4`.
     """)
-    return
 
 
 @app.cell
@@ -127,7 +119,6 @@ def _():
     print("Числа з range(1, 5):")
     for range_value in range(1, 5):
         print(range_value)
-    return
 
 
 @app.cell(hide_code=True)
@@ -140,7 +131,6 @@ def _():
     Разом ці гілки утворюють конструкцію `if/else`.
     Відступи визначають, які рядки належать до кожного блоку.
     """)
-    return
 
 
 @app.cell
@@ -150,7 +140,6 @@ def _():
         print("Результат:", score_example, "— умову виконано")
     else:
         print("Результат:", score_example, "— умову не виконано")
-    return
 
 
 @app.cell(hide_code=True)
@@ -170,7 +159,6 @@ def _():
     Зріз `послідовність[початок:кінець]` бере елементи від початку включно до кінця невключно.
     Ці операції однаково корисні для списків, кортежів і байтових послідовностей.
     """)
-    return
 
 
 @app.cell
@@ -192,7 +180,6 @@ def _():
     print("По одному біту:")
     for bit in bit_values:
         print(bit)
-    return
 
 
 @app.cell(hide_code=True)
@@ -204,7 +191,6 @@ def _():
 
     [data-repr]: https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm
     """)
-    return
 
 
 if __name__ == "__main__":
