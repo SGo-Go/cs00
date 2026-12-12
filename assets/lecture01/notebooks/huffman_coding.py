@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -179,7 +179,6 @@ def _():
     Алгоритм щоразу об'єднує два вузли з найменшими частотами.
     Частота нового вузла дорівнює їхній сумі; об'єднання тривають до єдиного кореня.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -235,7 +234,6 @@ def _(result):
                 ]
             )
         )
-    return
 
 
 @app.cell(hide_code=True)
@@ -254,7 +252,6 @@ def _(result):
             mo.Html(f'<div style="overflow-x:auto;padding:8px">{huffman_tree_svg(result.root)}</div>'),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -272,7 +269,6 @@ def _(decoded, result):
             mo.callout(mo.md("Відновлений текст точно збігається з початковим."), kind="success"),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -302,7 +298,6 @@ def _(message, result):
     Порівняння кодів однакової довжини використовує лише символи цього повідомлення;
     UTF-8 натомість є універсальним кодуванням Unicode.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -321,7 +316,6 @@ def _():
 
     Докладніше: [Код Гаффмана у Вікіпедії](https://uk.wikipedia.org/wiki/Код_Гаффмана).
     """)
-    return
 
 
 if __name__ == "__main__":

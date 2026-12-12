@@ -16,7 +16,8 @@ lecture01/
     ├── hex_viewer.py
     ├── image_viewer.py
     ├── many_time_pad.py
-    └── modular_multiplication.py
+    ├── modular_multiplication.py
+    └── python101a.py
 ```
 
 Сцени для анімацій розташовані окремо в [cs00.scenes.data_encoding](../../libs/cs00/python/cs00/scenes/data_encoding/).
@@ -25,6 +26,7 @@ lecture01/
 
 | Зошит | Тема | Відкрити в molab |
 | --- | --- | --- |
+| [Основи Python](notebooks/python101a.py) | Змінні, рядки, цикли, умови й колекції; підготовка до зошита з кодування даних | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/python101a.py/wasm) |
 | [Двійковий лічильник](notebooks/binary_counter.py) | Біти та системи числення | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/binary_counter.py/wasm) |
 | [Множення за модулем степеня двійки](notebooks/modular_multiplication.py) | Відображення $x$ у $mx \bmod 2^k$ на колі залишків | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/modular_multiplication.py/wasm) |
 | [Hex-переглядач файлів](notebooks/hex_viewer.py) | Перегляд байтів та ASCII з вибором зміщення й розміру вікна | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/hex_viewer.py/wasm) |

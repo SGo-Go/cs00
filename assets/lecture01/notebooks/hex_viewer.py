@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="full")
 
 with app.setup(hide_code=True):
@@ -25,7 +25,6 @@ def _():
     Для великих файлів задайте початковий зсув і розмір вікна до 1024 байтів.
     Завантаження у Marimo обмежене 100 МБ.
     """)
-    return
 
 
 @app.function(hide_code=True)
@@ -104,7 +103,6 @@ def _(byte_window, file_bytes, file_name, file_size, start_offset):
             f'<p class="hex-file-info">{file_info}</p><pre class="hex-dump">{html.escape(row_header + dump)}</pre>'
         )
     output
-    return
 
 
 @app.cell(hide_code=True)
@@ -133,7 +131,6 @@ def _():
         </style>
         """
     )
-    return
 
 
 if __name__ == "__main__":

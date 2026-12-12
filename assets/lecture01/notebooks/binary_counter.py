@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -20,7 +20,6 @@ def _():
     Оберіть число й подивіться, як воно записується бітами.
     Кожні чотири біти утворюють одну шістнадцяткову цифру.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -64,7 +63,6 @@ def _(number, width):
             "</div>"
         )
     mo.Html(f'<div style="display:flex;justify-content:center">{"".join(groups)}</div>')
-    return
 
 
 @app.cell(hide_code=True)
@@ -80,7 +78,6 @@ def _(number, width):
         | 8 | `{format(value, "o")}` |
         """
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -95,7 +92,6 @@ def _():
             ),
         ]
     )
-    return
 
 
 if __name__ == "__main__":

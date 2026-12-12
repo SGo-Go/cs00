@@ -30,6 +30,14 @@ To add an assignment, copy `assignments/assignment-00/` to `assignments/assignme
 Then add the new package to `dependencies` and `[tool.uv.sources]` in the root `pyproject.toml`.
 Finish with `uv sync --inexact` and `uv run --group qc pytest libs assignments`.
 
+## Updating dependencies
+
+Upgrade all workspace packages and dependency groups with
+
+```sh
+uv sync --upgrade --all-packages --all-groups --all-extras
+```
+
 ## Rendering the course site
 
 Install executable Quarto figure dependencies with `uv sync --inexact --group docs`.

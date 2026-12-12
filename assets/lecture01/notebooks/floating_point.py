@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -33,7 +33,6 @@ def _():
 
     Значення дорівнює $(-1)^{\text{знак}} \times 1{,}\text{мантиса}_2 \times 2^{\text{порядок} - \text{зсув}}$.
     """)
-    return
 
 
 @app.cell
@@ -102,7 +101,6 @@ def _(bits, exponent_bits):
         field("мантиса", bits[1 + exponent_bits :], COLORS["mantissa"]),
     )
     mo.Html(f"<div>{''.join(fields)}</div>")
-    return
 
 
 @app.cell
@@ -151,7 +149,6 @@ def _(
     | Збережене значення | `{exact}` |
     | Похибка відносно введеного | {error_text} |
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -172,7 +169,6 @@ def _():
     У Python `0.1 + 0.2 == 0.3` дає `{total == 0.3}`.
     Тому дробові числа порівнюють з допуском, наприклад через `math.isclose(0.1 + 0.2, 0.3)`.
     """)
-    return
 
 
 if __name__ == "__main__":

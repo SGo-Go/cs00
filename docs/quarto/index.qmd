@@ -34,6 +34,17 @@ CS00 — це перший крок до інформатики.
 
 ## Оголошення
 
+::: {.callout-warning .callout-announcement title="Оголошення"}
+
+**Тиждень 4.** (`2026-12-12`)  **Завтра, зустрічаємося о 13:30.**
+
+До зустрічі, будь ласка, перегляньте конспект першої лекції та пройдіть інтерактивний зошит із подання даних у Python.
+
+- [конспект лекції](lectures/01-data-encoding.qmd),
+- [зошит «Подання даних у Python»](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm).
+
+:::
+
 ::: {.callout-tip .callout-announcement title="Оголошення"}
 
 **Тиждень 2.** (`2026-11-28`) Продовження першої лекції.

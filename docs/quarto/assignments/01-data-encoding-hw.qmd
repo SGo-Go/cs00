@@ -5,44 +5,81 @@ title: "Завдання 1. Кодування даних"
 ## Інструкції
 
 - Прочитайте [конспект лекції 1 «Так» і «Ні»](../lectures/01-data-encoding.qmd) та розв'яжіть вправи для самоперевірки.
-- Для додаткової практики виконайте [вправи «ручка й папір»](01-data-encoding-pp.qmd).
 - Попрацюйте з інтерактивними зошитами, щоб закріпити матеріал лекції.
-- Виконайте завдання з інтерактивного зошита [Кодування даних у Python](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm).
+- Виконайте завдання з інтерактивного зошита [Подання даних у Python](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm).
 - Для поглибленого закріплення матеріалу лекції:
-  - Прочитайте [розділ I «Системи числення»](../assets/courant-robbins-1941-translation-ua/courant-robbins-ch1-1941-translation-ua.qmd) [@courant-robbins-ch1-translation-ua] — переклад розділу книги «Що таке математика?» Ріхарда Куранта й Герберта Роббінса.
-  - Прочитайте про лічбу й системи числення у статті М. Григорчука [@hryhorchuk-2021-symbolika-system-chyslennia] [^borodin-1978-uk-on-numbers].
-  - Опрацюйте модульну арифметику за курсом *Introduction to number theory*[@open-university-2017-introduction-number-theory], його PDF-уривком[@open-university-2017-introduction-number-theory-pdf] і книгою М. Кроуфорда [@crawford-introduction-number-theory].
-  - Перегляньте навчальні матеріали NCCE *Data representations*[@ncce-gcse-data-representations].
+  - Опрацюйте [додаткові матеріали до лекції](#additional-materials).
   - Виконайте завдання зі зламу шифру Вернама в інтерактивному зошиті [Атака на шифр Вернама](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/many_time_pad.py/wasm).
-  - (**) Розв'язуйте задачі на системи числення та модульну арифметику з [архівів математичних гуртків](https://matholymp.danmysak.com/problem-sets/) [@mysak-math-circle-problem-sets].
-
-[^borodin-1978-uk-on-numbers]: У книзі О. І. Бородіна «Історія розвитку поняття про число і системи числення»[@borodin-1978-uk] можна знайти більш детальну інформацію про числа і системи числення.
 
 ## Інтерактивні зошити  {#marimo-notebooks}
+
+### Зошити з вправами
+
+| Зошит | Для практики | Роль у навчанні | Відкрити |
+| --- | --- | --- | --- |
+| Основи Python (підготовка) | Змінні, рядки, цикли, умови й колекції | Додатковий (передумова) | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/python101a.py/wasm) |
+| Подання даних у Python | Числа, байти, ASCII, Unicode та UTF-8 | Обов'язковий | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm) |
+| Атака на шифр Вернама | XOR, шифр Вернама і витік інформації через повторне використання ключа | Додатковий (поглиблений) | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/many_time_pad.py/wasm) |
+
+::: {.callout-important title="Передумови"}
+Якщо ви раніше не програмували, спочатку опрацюйте інтерактивні зошити 1–7 до книжки [*Think Python* українською](../assets/downey-2024-think-python-uk/downey-2024-think-python-uk.qmd) [@downey-2026-think-python-uk].
+Якщо ви вже програмували, але не на Python, достатньо спочатку пройти зошит [Основи Python](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/python101a.py/wasm).
+:::
 
 ### Зошити для дослідження
 
 | Зошит | Що можна дослідити | Відкрити |
 | ------ | ------------------- | ---------- |
 | Двійковий лічильник | Біти, розрядні ваги та запис числа у двійковій, вісімковій і шістнадцятковій системах | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/binary_counter.py/wasm) |
-| (**) [Множення за модулем степеня двійки](../../../assets/lecture01/notebooks/modular_multiplication.py) | Відображення $x$ у $mx \bmod 2^k$ на колі залишків | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/modular_multiplication.py/wasm) |
 | Переглядач файлів у шістнадцятковому форматі | Вміст файлів у шістнадцятковому форматі й ASCII, початкове зміщення та розмір вікна | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/hex_viewer.py/wasm) |
 | Пікселі та байти зображення | Масштабування до окремих пікселів, вибір ділянки та hex-байти RGB і відтінків сірого | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/image_viewer.py/wasm) |
 | Кодування Гаффмана | Частоти символів, дерево та префіксні коди, стискання й відновлення тексту | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/huffman_coding.py/wasm) |
 | Шифр Цезаря | Зсув символів української та англійської абеток, шифрування й розшифрування | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/caesar_cipher.py/wasm) |
 
-## Зошити з вправами
+## Додаткові матеріали {#additional-materials}
 
-| Зошит | Для практики | Відкрити |
-| --- | --- | --- |
-| Кодування даних у Python | Числа, байти, ASCII, Unicode та UTF-8 | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/data_encoding.py/wasm) |
-| (*) Атака на шифр Вернама | XOR, шифр Вернама і витік інформації через повторне використання ключа | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/many_time_pad.py/wasm) |
+### Зошити для дослідження
 
-## (*) Додаткові матеріали для лекції 01
+| Зошит | Що можна дослідити | Відкрити |
+| ------ | ------------------- | ---------- |
+| [Множення за модулем степеня двійки](../../../assets/lecture01/notebooks/modular_multiplication.py) | Відображення $x$ у $mx \bmod 2^k$ на колі залишків | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/modular_multiplication.py/wasm) |
 
-- [Розділ I: *Системи числення*](../assets/courant-robbins-1941-translation-ua/courant-robbins-ch1-1941-translation-ua.qmd) [@courant-robbins-ch1-translation-ua] (переклад розділу книги «Що таке математика?» Ріхарда Куранта й Герберта Роббінса).
-- Опрацюйте інтерактивні зошити до книжки *Think Python* українською [@downey-2026-think-python-uk].
-- [Markdown Basics у документації Quarto](https://quarto.org/docs/authoring/markdown-basics.html)
+### Вправи з ручкою й папером
+
+- Для додаткової практики виконайте [вправи «ручка й папір»](01-data-encoding-pp.qmd).
+<!-- - Розв'язуйте задачі на системи числення та модульну арифметику з [архівів математичних гуртків](https://matholymp.danmysak.com/problem-sets/) [@mysak-math-circle-problem-sets]. -->
+
+### Рекомендоване читання
+
+- Системи числення
+
+  - [Розділ I: *Системи числення*](../assets/courant-robbins-1941-translation-ua/courant-robbins-ch1-1941-translation-ua.qmd) [@courant-robbins-ch1-translation-ua] (переклад розділу книги «Що таке математика?» Ріхарда Куранта й Герберта Роббінса).
+  - Прочитайте про лічбу й системи числення у статті М. Григорчука [@hryhorchuk-2021-symbolika-system-chyslennia] [^borodin-1978-uk-on-numbers].
+
+- Модульна арифметика
+
+  - Опрацюйте модульну арифметику за курсом *Introduction to number theory* [@open-university-2017-introduction-number-theory], його PDF-уривком [@open-university-2017-introduction-number-theory-pdf] і книгою М. Кроуфорда [@crawford-introduction-number-theory].
+
+- Кодування даних
+
+  - Перегляньте навчальні матеріали NCCE *Data representations* [@ncce-gcse-data-representations].
+
+- Числа з рухомою комою
+
+  - Для наочного пояснення формату IEEE 754 прочитайте інтерактивну статтю Бартоша Цехановського [«Викриття чисел з рухомою комою»](https://ciechanow-ski.translate.goog/exposing-floating-point/?_x_tr_sl=en&_x_tr_tl=uk) [@ciechanowski-2019-exposing-floating-point].
+
+- Зображення та RGB
+
+  - Щоб краще зрозуміти, як камера перетворює світло на зображення та як на це впливає об'єктив, прочитайте інтерактивну статтю Бартоша Цехановського [«Камери та об'єктиви»](https://ciechanow-ski.translate.goog/cameras-and-lenses/?_x_tr_sl=en&_x_tr_tl=uk) [@ciechanowski-2020-cameras-and-lenses].
+  - Щоб зрозуміти, чому однакові числові значення RGB можуть відповідати різним кольорам, прочитайте інтерактивну статтю Бартоша Цехановського [«Колірні простори»](https://ciechanow-ski.translate.goog/color-spaces/?_x_tr_sl=en&_x_tr_tl=uk) [@ciechanowski-2019-color-spaces].
+  - Щоб зрозуміти, як альфа-канал задає прозорість і як зображення поєднуються з фоном, прочитайте інтерактивну статтю Бартоша Цехановського [«Альфа-компонування»](https://ciechanow-ski.translate.goog/alpha-compositing/?_x_tr_sl=en&_x_tr_tl=uk) [@ciechanowski-2019-alpha-compositing].
+
+<!-- - Програмування та інструменти
+
+  - Опрацюйте інтерактивні зошити до книжки *Think Python* українською [@downey-2026-think-python-uk].
+  - [Markdown Basics у документації Quarto](https://quarto.org/docs/authoring/markdown-basics.html) -->
+
+[^borodin-1978-uk-on-numbers]: У книзі О. І. Бородіна «Історія розвитку поняття про число і системи числення» [@borodin-1978-uk] можна знайти більш детальну інформацію про числа і системи числення.
 
 ### Рекомендовані відео
 
@@ -54,10 +91,16 @@ title: "Завдання 1. Кодування даних"
 - Двійкова лічба
 
   - [Binary, Hanoi and Sierpinski, part 1](https://www.youtube.com/watch?v=2SUvWfNJSsM) [@3blue1brown-binary-hanoi-sierpinski-part-1].
+  - [Mathologer: задача з картковою грою у фільмі «X+Y»](https://www.youtube.com/watch?v=04x4ZdLpN-0) [@mathologer-2015-viral-math-movie-clip-x-plus-y].
 
 - Модульна арифметика
 
   - [*Times Tables, Mandelbrot and the Heart of Mathematics*](https://youtu.be/qhbuKbxJsk8) by Mathologer [@mathologer-times-tables-mandelbrot-heart-mathematics].[^modular-multiplication]
+
+- Числа з рухомою комою
+
+  - Вступ: [Introduction to Floating-Point Binary and IEEE-754 Notation](https://www.youtube.com/watch?v=bFLchKMm6YA) [@intermation-2020-ep-018-floating-point-binary-ieee-754].
+  - Поглиблено: [Using Floating-point in C++: What Works, What Breaks, and Why](https://www.youtube.com/watch?v=m83TjrB6wYw) [@suvorov-2025-cppcon-using-floating-point-cpp].
 
 - Стиснення та ентропія
 

@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -39,7 +39,6 @@ def _():
 
     > Усі наведені приклади — навчальні й не призначені для захисту реальних даних.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -56,7 +55,6 @@ def _():
     початковий байт відновиться.
     Тож байти шифрують XOR-ом із ключовим потоком, а розшифровують повторним XOR-ом із тим самим потоком.
     """)
-    return
 
 
 @app.cell
@@ -73,7 +71,6 @@ def _():
     print("Байт ключового потоку:", sample_key_stream.hex().upper())
     print("Шифротекст:", sample_ciphertext.hex().upper())
     print("Розшифровано й декодовано:", sample_recovered.decode("utf-8"))
-    return
 
 
 @app.cell
@@ -84,7 +81,6 @@ def _():
         print("Вхідні послідовності мають різну довжину:", length_error)
     else:
         raise AssertionError("xor_bytes повинен відхиляти різну довжину аргументів.")
-    return
 
 
 @app.cell(hide_code=True)
@@ -99,7 +95,6 @@ def _():
     Ключ має бути незалежним і використаним лише один раз.
     У наступному прикладі короткий ключ фіксований лише для відтворюваності.
     """)
-    return
 
 
 @app.cell
@@ -113,7 +108,6 @@ def _():
     print("Демонстраційний потік ключа:", demonstration_pad.hex(" ").upper())
     print("Шифротекст:", one_time_ciphertext.hex(" ").upper())
     print("Розшифровано:", one_time_recovered)
-    return
 
 
 @app.cell(hide_code=True)
@@ -128,7 +122,6 @@ def _():
     Сам цей результат не розкриває повідомлень, але встановлює зв'язок між їхніми символами.
     Мовні закономірності та відомі фрагменти тексту можуть допомогти висунути здогади про відкриті повідомлення.
     """)
-    return
 
 
 @app.cell
@@ -164,7 +157,6 @@ def _():
     Це лише **гіпотеза**, а не універсальний декодер.
     Перевіряйте її за сусідніми символами та мовним контекстом.
     """)
-    return
 
 
 @app.cell
@@ -181,7 +173,6 @@ def _(toy_cipher_a, toy_cipher_b, toy_message_b):
     invalid_position = len(toy_cipher_a)
     assert guess_other_byte_from_space(toy_cipher_a, toy_cipher_b, invalid_position) is None
     print("Перевірка виходу за межі:", guess_other_byte_from_space(toy_cipher_a, toy_cipher_b, invalid_position))
-    return
 
 
 @app.cell(hide_code=True)
@@ -198,7 +189,6 @@ def _():
 
     **Підказка:** порівнюйте XOR-пари шифротекстів і перевіряйте здогади про пробіли за контекстом.
     """)
-    return
 
 
 @app.cell
@@ -210,7 +200,6 @@ def _():
 
     print("Кількість шифротекстів:", len(exercise_ciphertexts))
     print("Цільовий шифротекст задано:", bool(target_ciphertext))
-    return
 
 
 @app.cell(hide_code=True)
@@ -223,7 +212,6 @@ def _():
     Знайдіть позицію, де в одному повідомленні стоїть пробіл, і перевірте здогад за контекстом.
     Не використовуйте цей демонстраційний прийом для шифрування реальних даних або захисту секретів.
     """)
-    return
 
 
 if __name__ == "__main__":

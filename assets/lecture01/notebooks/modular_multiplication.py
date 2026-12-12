@@ -3,7 +3,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -29,7 +29,6 @@ def _():
     [^mathologer-video]: [*Times Tables, Mandelbrot and the Heart of Mathematics*](https://youtu.be/qhbuKbxJsk8)
         by Mathologer.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -51,7 +50,6 @@ def _(exponent):
 def _(modulus, multiplier):
     figure = create_modular_multiplication_figure(modulus, multiplier.value)
     figure
-    return
 
 
 @app.cell(hide_code=True)
@@ -71,7 +69,6 @@ def _(modulus, multiplier):
         Для $N=2^k$ кількість різних виходів дорівнює $N / \\gcd(m,N)$.
         """
     )
-    return
 
 
 @app.function(hide_code=True)
