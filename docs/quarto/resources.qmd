@@ -20,20 +20,29 @@ title: "Ресурси"
 
 -->
 
-## Git і GitHub
+<!-- ## Git і GitHub
 
 - Створіть обліковий запис на [GitHub](https://github.com/) ([що це](glossary.qmd#github)).
 - Налаштуйте ім'я та пошту в [Git](glossary.qmd#git).
-- Для кожного завдання робіть окремі коміти зі зрозумілими повідомленнями.
+- Для кожного завдання робіть окремі коміти зі зрозумілими повідомленнями. -->
 
-## Корисні матеріали
+## Онлайн Підручники
 
-| Ресурс | Опис |
-| -------- | ------ |
+| Ресурс | Формат | Опис |
+| -------- | ------ | ------ |
+| [Алгоритмы] | PDF, ru | Класичний підручник з алгоритмів [@dasgupta-papadimitriou-vazirani-2008] (переклад російською) |
+| [Думай на Python] | HTML, uk | Неофіційний український переклад [@downey-2024-think-python] у форматі інтерактивних ноутбуків [marimo] |
+| [Python Tutorial] | HTML, uk | Офіційний підручник Python українською |
+
+[Думай на Python]: https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html
+[Алгоритмы]: https://prog.sch57.ru/books/Dasgupta,%20Papadimitrou,%20Vasirani%20-%20Algorithms%20(ru).pdf
+[Python Tutorial]: https://docs.python.org/uk/3.15/tutorial
+[marimo]: https://marimo.io/
+
+<!-- 
 | [CS50x](https://cs50.harvard.edu/x/) | Курс, до якого готує CS00 |
-| [Python Tutorial](https://docs.python.org/3/tutorial/) | Офіційний підручник Python |
 | [Python Tutor](https://pythontutor.com/) | Візуалізація виконання коду |
-| [Pro Git](https://git-scm.com/book/uk/v2) | Книга про Git |
+| [Pro Git](https://git-scm.com/book/uk/v2) | Книга про Git | -->
 
 ## Де отримати допомогу
 

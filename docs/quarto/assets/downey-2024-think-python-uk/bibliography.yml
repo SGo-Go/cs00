@@ -16,11 +16,11 @@ references:
 
   - id: downey-2026-think-python-uk
     type: webpage
-    title: "Think Python українською"
+    title: "Думай на Python: як мислити як фахівець з інформатики"
     language: uk
     author:
-      - family: Downey
-        given: Allen B.
+      - family: Дауні
+        given: Аллен Б.
     publisher: SGo-Go
     issued: 2026
     URL: "https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html"
