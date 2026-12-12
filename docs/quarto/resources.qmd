@@ -39,7 +39,7 @@ title: "Ресурси"
 [Python Tutorial]: https://docs.python.org/uk/3.15/tutorial
 [marimo]: https://marimo.io/
 
-<!-- 
+<!--
 | [CS50x](https://cs50.harvard.edu/x/) | Курс, до якого готує CS00 |
 | [Python Tutor](https://pythontutor.com/) | Візуалізація виконання коду |
 | [Pro Git](https://git-scm.com/book/uk/v2) | Книга про Git | -->

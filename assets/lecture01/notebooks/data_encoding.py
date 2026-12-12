@@ -305,30 +305,49 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ### Відокремте бітовий запис від його тлумачення
+    ### Числа з плаваючою комою
 
-    Масив можна подивитися як на той самий набір бітів іншого типу за допомогою `view`.
-    `astype` натомість виконує перетворення значень до цільового типу.
-    Для байтів `11111111` беззнакове тлумачення — `255`, а знакове тлумачення у доповненні до двійки — `-1`.
+    Числа з плаваючою комою зберігаються у двійковому форматі з обмеженою точністю.
+    Це означає, що не всі десяткові дроби можуть бути представлені точно.
+
+    Наприклад, для числа `0.1` двійкове представлення у `float` не є точним.
+    `Fraction.from_float(0.1)` показує точний дріб для двійкового значення, збереженого у `float`.
+    `Fraction(1, 10)` задає точний раціональний дріб $1/10$.
+    Вони відрізняються.
     """)
 
 
 @app.cell
 def _():
-    raw_byte = numpy.array([0b11111111], dtype=numpy.uint8)
-    unsigned_interpretation = raw_byte[0]
-    signed_interpretation = raw_byte.view(numpy.int8)[0]
-    print("Біти:", format(int(raw_byte[0]), "08b"))
-    print("uint8:", unsigned_interpretation)
-    print("int8:", signed_interpretation)
+    print("Fraction.from_float(0.1):", Fraction.from_float(0.1))
+    print("Точний дріб 1/10:", Fraction(1, 10))
 
 
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    ### Числа з плаваючою комою
+    ### Порівняння чисел з плаваючою комою
 
-    #### Помилка представлення
+    Кожна операція з `float` може округлити результат, тому точна рівність не завжди підходить для порівняння.
+    Використовуйте `math.isclose` для наближених значень,
+    `Decimal` для десяткової арифметики й `Fraction` для раціональних дробів.
+    Створюйте `Decimal` із рядка, щоб зберегти заданий десятковий дріб точно.
+    """)
+
+
+@app.cell
+def _():
+    float_sum_example = 0.1 + 0.1 + 0.1
+    decimal_tenth = Decimal("0.1")
+    print("Сума float дорівнює 0.3:", float_sum_example == 0.3)
+    print("Сума float близька до 0.3:", math.isclose(float_sum_example, 0.3))
+    print("Сума Decimal дорівнює 0.3:", decimal_tenth * 3 == Decimal("0.3"))
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    #### (*) Помилка представлення: Deep Dive
 
     `float` зазвичай зберігає двійкове число з 53 значущими бітами.
     Більшість десяткових дробів, зокрема `0.1`, не мають скінченного двійкового запису,
@@ -386,27 +405,6 @@ def _():
     print("Коротке відображення:", 0.1)
     print("17 знаків після крапки:", format(0.1, ".17f"))
     print("Повне десяткове значення:", Decimal.from_float(0.1))
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    Кожна операція з `float` може округлити результат, тому точна рівність не завжди підходить для порівняння.
-    Використовуйте `math.isclose` для наближених значень,
-    `Decimal` для десяткової арифметики й `Fraction` для раціональних дробів.
-    Створюйте `Decimal` із рядка, щоб зберегти заданий десятковий дріб точно.
-    """)
-
-
-@app.cell
-def _():
-    float_sum_example = 0.1 + 0.1 + 0.1
-    decimal_tenth = Decimal("0.1")
-    print("Сума float дорівнює 0.3:", float_sum_example == 0.3)
-    print("Сума float близька до 0.3:", math.isclose(float_sum_example, 0.3))
-    print("Сума Decimal дорівнює 0.3:", decimal_tenth * 3 == Decimal("0.3"))
-    print("Fraction.from_float(0.1):", Fraction.from_float(0.1))
-    print("Точний дріб 1/10:", Fraction(1, 10))
 
 
 @app.cell(hide_code=True)
