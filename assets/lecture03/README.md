@@ -12,13 +12,15 @@ lecture03/
     ├── command_entropy.py
     ├── fft_image_compression.py
     ├── huffman_coding.py
-    └── many_time_pad.py
+    ├── many_time_pad.py
+    └── rsa_playground.py
 ```
 
 ## Інтерактивні зошити
 
 | Зошит | Тема | Відкрити в molab |
 | --- | --- | --- |
+| [Пісочниця RSA](notebooks/rsa_playground.py) | Пара ключів, шифрування, цифровий підпис, обмін сеансовим ключем і злам малого ключа | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/rsa_playground.py/wasm) |
 | [Ентропія команд](notebooks/command_entropy.py) | Розподіл ймовірностей, інформація та ентропія чотирьох команд | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/command_entropy.py/wasm) |
 | [FFT зображення](notebooks/fft_image_compression.py) | Двовимірний спектр, стиснення відкиданням високих частот і відкинута частина | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/fft_image_compression.py/wasm) |
 | [Кодування Гаффмана](notebooks/huffman_coding.py) | Префіксні коди та стискання тексту | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/huffman_coding.py/wasm) |

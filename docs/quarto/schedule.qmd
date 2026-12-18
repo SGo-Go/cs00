@@ -17,7 +17,7 @@ title: "Розклад"
 | --------- | ------ | ------ | -------- | ----------- | ---------- |
 | 1 | `2026-11-21`, `2026-11-28` | Дані: «Так» і «Ні» -- як комп'ютери розуміють дані | [Відкрити](slides/01-data-encoding.html) | [Конспект](lectures/01-data-encoding.qmd), [PDF](lectures/01-data-encoding.pdf) | [Завдання 1](assignments/01-data-encoding-hw.qmd) |
 | 2 | TBD | Код: інструкції для машин | [Огляд](slides/02-programming-languages.html), [Python](slides/02-programming-languages-python.html) | [Конспект](lectures/02-programming-languages.qmd), [PDF](lectures/02-programming-languages.pdf), [Шпаргалка](cheatsheets/02-programming-languages-sheet.qmd) | — |
-| 3 | TBD | Інформація: міра, стиснення та шифри | — | [Конспект](lectures/03-information.qmd), [PDF](lectures/03-information.pdf) | [Завдання 3](assignments/03-information-hw.qmd) |
+| 3 | TBD | Інформація та комунікація: міра, обмін, стиснення та шифри | — | [Конспект](lectures/03-information.qmd), [PDF](lectures/03-information.pdf) | [Завдання 3](assignments/03-information-hw.qmd) |
 | 4 | TBD | Алгоритми + структури даних = Програми..., класи, тощо | — | [Конспект](lectures/04-algorithms-data-structures.qmd), [PDF](lectures/04-algorithms-data-structures.pdf) | — |
 | 5 | TBD | Від ідеї до пакунка: пакування | — | [Конспект](lectures/05-packaging-design.qmd), [PDF](lectures/05-packaging-design.pdf) | — |
 | 6 | TBD | Від Software 1.0 до 2.0: програмування в епоху ШІ | — | [Конспект](lectures/06-software-ai.qmd), [PDF](lectures/06-software-ai.pdf) | — |

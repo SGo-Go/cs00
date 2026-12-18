@@ -361,3 +361,14 @@ references:
       Originally titled "How Quantum Computers Break The Internet... Starting Now"; explains why RSA is hard to break
       classically and how Shor's algorithm threatens it.
     URL: "https://www.youtube.com/watch?v=-UrdExQW0cs"
+
+  - id: 3blue1brown-how-does-bitcoin-work
+    type: webpage
+    title: "But how does bitcoin actually work?"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    genre: YouTube Video
+    abstract: "Hash functions, digital signatures and public keys explained through a decentralized ledger."
+    URL: "https://www.youtube.com/watch?v=bBC-nXj3Ng4"
