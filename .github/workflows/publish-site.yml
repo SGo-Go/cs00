@@ -42,6 +42,9 @@ jobs:
         run: quarto install chrome-headless-shell --no-prompt
       - name: Install Python dependencies
         run: uv sync --group docs --group visuals
+      - name: Install Quarto Live extension
+        working-directory: docs/quarto
+        run: quarto add r-wasm/quarto-live@v0.2.0 --no-prompt
       - name: Render visualizations
         run: uv run --no-sync python -m cs00_visuals.render --quality web
       - name: Render site
