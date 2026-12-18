@@ -1,5 +1,5 @@
 ---
-title: "«Так» і «Ні»"
+title: "Дані: «Так» і «Ні»"
 subtitle: "Як комп'ютери розуміють дані"
 author: "CS00 · Лекція 1"
 format:
@@ -800,7 +800,7 @@ flowchart LR
 
 ## Коротші коди для частіших символів
 
-Стисніть текст у [зошиті Гаффмана](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/huffman_coding.py/wasm).
+Стисніть текст у [зошиті Гаффмана](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/huffman_coding.py/wasm).
 
 ## Шифрування приховує зміст
 
@@ -823,7 +823,7 @@ flowchart LR
 КЧЕЗИСДДШЬСУЦСДДРДСЗОЕФЕЦДЯУЮУЄЕЖСГЮЗР
 ```
 
-Переберіть ключі у [зошиті шифру Цезаря](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture01/notebooks/caesar_cipher.py/wasm).
+Переберіть ключі у [зошиті шифру Цезаря](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/caesar_cipher.py/wasm).
 
 ## Що спробувати далі?
 

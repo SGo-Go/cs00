@@ -2,6 +2,7 @@
 """Regression tests for standalone notebooks shared through molab and WASM."""
 
 import ast
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -90,6 +91,26 @@ def test_notebook_without_workspace_packages(notebook: Path) -> None:
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def test_notebook_widgets_are_extractable_for_quarto() -> None:
+    """Extract each notebook widget exactly as the Quarto pre-render hook does."""
+    hook = runpy.run_path(str(ASSETS.parent / "docs/quarto/scripts/notebook_widgets.py"))
+    for widget in hook["WIDGETS"]:
+        html = hook["render_widget"](widget.notebook, widget.name)
+        assert html.startswith("<!DOCTYPE html>")
+        assert html.endswith("</html>\n")
+
+
+def test_probability_bars_html_builds_pages_for_other_distributions() -> None:
+    """Reuse the generator with new bars and escape the title."""
+    namespace = runpy.run_path(str(ASSETS / "lecture03/notebooks/command_entropy.py"))
+    bars = (namespace["Bar"]("a", "first", "#000000"), namespace["Bar"]("b", "second", "#ffffff"))
+    html = namespace["ProbabilityBars"]("Title <x>", bars, (0.5, 0.5)).html()
+    assert '"name": "first"' in html
+    assert "const INITIAL = [0.5, 0.5];" in html
+    assert "Title &lt;x&gt;" in html
+    assert "__BARS__" not in html
+
+
 @pytest.mark.parametrize(
     "notebook_name",
     (
@@ -103,7 +124,7 @@ def test_notebook_without_workspace_packages(notebook: Path) -> None:
 )
 def test_selected_playgrounds_hide_all_sources(notebook_name: str) -> None:
     """Hide setup, cell, and function source in the five selected playgrounds."""
-    notebook = ASSETS / "lecture01" / "notebooks" / notebook_name
+    notebook = next(ASSETS.glob(f"lecture*/notebooks/{notebook_name}"))
     tree = ast.parse(notebook.read_text(encoding="utf-8"))
 
     setup_blocks = [

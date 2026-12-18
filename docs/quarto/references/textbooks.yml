@@ -454,3 +454,21 @@ references:
       A hands-on reference to production UNIX and Linux systems, networking, storage, permissions, and administration.
     keyword: "Security & Systems Engineering"
     URL: "https://www.oreilly.com/library/view/unix-and-linux/9780134278308/"
+
+  - id: moore-mertens-2011-nature-of-computation
+    type: book
+    title: "The Nature of Computation"
+    language: en
+    author:
+      - family: Moore
+        given: Cristopher
+      - family: Mertens
+        given: Stephan
+    publisher: Oxford University Press
+    publisher-place: Oxford
+    issued: 2011
+    ISBN: "9780199233212"
+    annote: >-
+      A graduate-level, narrative introduction to computational complexity, algorithms,
+      and the physics of hard problems.
+    URL: "https://openlibrary.org/isbn/9780199233212"

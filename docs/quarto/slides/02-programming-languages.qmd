@@ -1,7 +1,7 @@
 ---
-title: "Мови програмування"
+title: "Код: інструкції для машин"
 subtitle: "Перші кроки з Python"
-author: "CS00 · Лекція 3"
+author: "CS00 · Лекція 2"
 format:
   revealjs:
     theme: simple
@@ -13,7 +13,7 @@ format:
     height: 720
     margin: 0.06
     center: false
-    footer: "CS00 · Лекція 3"
+    footer: "CS00 · Лекція 2"
     code-copy: true
 execute:
   freeze: auto
@@ -46,24 +46,173 @@ execute:
 </style>
 ```
 
-## Про що лекція
+## Машинний код {#fibonacci-hex}
+
+**Машинний код -- це байти.**
+Внутрішнє подання байткоду `below_1000.__code__.co_code`.[^1]
+
+```text
+0000: 80 00 5E 00 5E 01 72 10 56 00 52 01 38 12 00 00
+0010: 64 19 00 00 1C 00 5C 01 00 00 00 00 00 00 00 00
+0020: 56 00 52 02 52 03 37 02 00 00 00 00 00 00 1F 00
+0030: 59 10 56 01 2C 00 00 00 00 00 00 00 00 00 00 00
+0040: 72 10 4B 1F 00 00 52 04 23 00
+```
+
+[^1]: Це внутрішнє подання байткоду CPython 3.14.5, а не машинний код і не весь файл `.pyc`.
+
+## Ассемблер байткоду {#fibonacci-dis}
+
+`dis` показує інструкції байткоду.[^2]
+
+```text
+    1           RESUME                   0
+
+    2           LOAD_SMALL_INT           0
+                            LOAD_SMALL_INT           1
+                            STORE_FAST_STORE_FAST   16 (b, a)
+
+    3   L1:     LOAD_FAST_BORROW         0 (a)
+                            LOAD_CONST               1 (1000)
+                            COMPARE_OP              18 (bool(<))
+                            POP_JUMP_IF_FALSE       25 (to L2)
+                            NOT_TAKEN
+
+    4           LOAD_GLOBAL              1 (print + NULL)
+                            LOAD_FAST_BORROW         0 (a)
+                            LOAD_CONST               2 (',')
+                            LOAD_CONST               3 (('end',))
+                            CALL_KW                  2
+                            POP_TOP
+
+    5           LOAD_FAST_LOAD_FAST     16 (b, a)
+                            LOAD_FAST_BORROW         1 (b)
+                            BINARY_OP                0 (+)
+                            STORE_FAST_STORE_FAST   16 (b, a)
+                            JUMP_BACKWARD           31 (to L1)
+
+    3   L2:     LOAD_CONST               4 (None)
+                            RETURN_VALUE
+```
+
+[^2]: `dis` показує інструкції віртуальної машини Python (CPython 3.14.5), а не процесора.
+
+## Три мови програмування, одна послідовність {#fibonacci-languages}
+
+::: {.panel-tabset}
+
+### Python
+
+```python
+a, b = 0, 1
+while a < 1000:
+        print(a, end=",")
+        a, b = b, a + b
+```
+
+### C++
+
+```{.cpp code-line-numbers="|3|7-11"}
+#include <iostream>
+
+int main() {
+        int a = 0;
+        int b = 1;
+
+        while (a < 1000) {
+                std::cout << a << ',';
+                const int next = a + b;
+                a = b;
+                b = next;
+        }
+        return 0;
+}
+```
+
+### Haskell
+
+```haskell
+import Data.List (intercalate)
+
+fib :: Integer -> Integer -> [Integer]
+fib a b
+    | a >= 1000 = []
+    | otherwise = a : fib b (a + b)
+
+main :: IO ()
+main = putStrLn (intercalate "," (map show (fib 0 1)))
+```
+
+:::
+
+## Промпт {#fibonacci-below-1000}
+
+- Детальний промпт
+
+::: {.fragment}
+
+```md
+Print all Fibonacci numbers less than 1000.
+
+The Fibonacci sequence starts with 0 and 1. Each subsequent number is the sum of the two preceding numbers.
+
+Use a loop and print each number followed by a comma.
+```
+
+:::
+
+- Неточний промпт
+
+::: {.fragment}
+
+```text
+числа Фібоначчі < 1000.
+```
+
+:::
+
+<!-- ## Про що лекція
 
 - Рівні абстракції й **як порівнювати мови**.
 - Змінні, типи, оператори.
 - Список, кортеж, словник, множина.
 - Умови, цикли, `match`, винятки.
 - Функції, модулі, бібліотеки.
-- Ліниві обчислення.
+- Ліниві обчислення. -->
 
 ## Від процесора до задачі
 
 ```{mermaid}
 %%| label: fig-language-levels
-%%| fig-alt: "Машинний код перекладається в асемблерний запис, а мови високого рівня додають абстракції над деталями інструкцій."
-flowchart LR
-    M["Машинний код"] --> A["Асемблер"] --> H["Мова високого рівня<br/>Python, C"] --> D["Мова предметної області<br/>SQL, запити"]
-    classDef high fill:#e7f2ec,stroke:#367c4b,color:#173e25
-    class H,D high
+%%| fig-alt: "Вертикальна схема рівнів: Prompting, шар мов високого рівня з мовами загального призначення, візуальними та предметно-орієнтованими, асемблер і машинний код."
+flowchart TB
+    D(["Prompting<br/>запит природною мовою"])
+
+    subgraph HIGH_LEVEL["Мови високого рівня"]
+        direction LR
+        GEN["Загального призначення<br/>C · Python · Java"]
+        VIS["Візуальні<br/>Simulink · Scratch"]
+        SUBJ["Предметно-орієнтовані<br/>SQL"]
+    end
+
+    A(["Асемблер"])
+    M(["Машинний код"])
+
+    D --> HIGH_LEVEL --> A --> M
+
+    classDef low fill:#e8eef2,stroke:#596773,color:#17252e
+    classDef boundary fill:#fdf1dc,stroke:#c98a1b,stroke-width:2px,color:#5a3b05
+    classDef general fill:#d9e8ff,stroke:#3970a8,color:#173556
+    classDef visual fill:#ffebc2,stroke:#a87719,color:#49330d
+    classDef subject fill:#f9ddda,stroke:#a94e45,color:#51211c
+    classDef prompt fill:#e8e0f5,stroke:#755b94,color:#37294b
+
+    class A low
+    class M boundary
+    class GEN general
+    class VIS visual
+    class SUBJ subject
+    class D prompt
 ```
 
 Вище рівень — менше деталей і більше зосередженості на меті.
@@ -89,7 +238,7 @@ total = sum(prices)
 :::
 :::
 
-Докладніше про рівні — у [лекції 2](../lectures/02-hardware.qmd).
+Докладніше про рівні — у [лекції 7](../lectures/07-hardware.qmd).
 
 ## Як порівнювати мови?
 
@@ -570,7 +719,7 @@ print(fib(25), "— викликів:", calls["plain"])
 ```
 
 - Потрібен **базовий випадок**: `n < 2`.
-- Кожен виклик займає місце в **стеку** — див. [лекцію 2](../lectures/02-hardware.qmd).
+- Кожен виклик займає місце в **стеку** — див. [лекцію 7](../lectures/07-hardware.qmd).
 
 ## Кеш замість повторних обчислень
 
@@ -687,17 +836,10 @@ print(array * 2, array.sum(), array.mean())
 
 Віртуальне середовище не дає проєктам заважати одне одному.
 
-## Практика
-
-1. Створіть змінні для товару: назва, ціна, кількість, наявність.
-2. Порахуйте середнє п'яти оцінок циклом і через `mean`.
-3. Напишіть FizzBuzz із `match` за парою `(n % 3, n % 5)`.
-4. Виміряйте `in` для списку й множини з 10, 1000 і 100 000 елементів.
-5. Створіть власний модуль і імпортуйте його з іншого файлу.
-
 ## Що далі?
 
-- [Конспект лекції 3](../lectures/03-programming-languages.qmd) і [шпаргалка](../cheatsheets/03-programming-languages-sheet.qmd).
-- [Python Tutor](https://pythontutor.com/): виконання коду крок за кроком.
+- [Конспект лекції 2](../lectures/02-programming-languages.qmd) і [шпаргалка](../cheatsheets/02-programming-languages-sheet.qmd).
+- [Python Tutor](<https://pyth>
+ontutor.com/): виконання коду крок за кроком.
 - [Think Python](https://allendowney.github.io/ThinkPython/): безкоштовна книжка для початківців.
 - [CS50P](https://cs50.harvard.edu/python/): безкоштовний курс Гарварду з Python.

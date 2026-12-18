@@ -97,10 +97,11 @@ references:
     type: webpage
     title: "Large Language Models explained briefly"
     author:
-      - literal: 3Blue1Brown
-    publisher: YouTube
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
     issued: 2024
-    genre: Video
+    genre: YouTube Video
     abstract: "A short visual explanation of next-token prediction and how a model turns text into probabilities."
     URL: "https://www.youtube.com/watch?v=LPZh9BOjkQs"
 
@@ -108,9 +109,31 @@ references:
     type: webpage
     title: "Transformers, the tech behind LLMs | Deep Learning Chapter 5"
     author:
-      - literal: 3Blue1Brown
-    publisher: YouTube
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
     issued: 2024
-    genre: Video
+    genre: YouTube Video
     abstract: "A visual introduction to the transformer architecture used in language models."
     URL: "https://www.youtube.com/watch?v=wjZofJX0v4M"
+
+  - id: mit-dcai-2024-introduction-data-centric-ai
+    type: webpage
+    title: "Introduction to Data-Centric AI"
+    author:
+      - family: Athalye
+        given: Anish
+      - family: Northcutt
+        given: Curtis
+      - family: Mueller
+        given: Jonas
+    publisher: "Massachusetts Institute of Technology"
+    publisher-place: Cambridge, MA
+    issued: 2024
+    genre: Not-for-credit IAP course website
+    abstract: >-
+      Practical course on algorithms that find and fix common issues in machine-learning data and build better
+      datasets, treating data improvement as a systematic engineering discipline.
+    note: >-
+      IAP 2024 (January 16-26). Lecture notes, videos, and lab assignments are public; licensed CC BY-NC-SA.
+    URL: "https://dcai.csail.mit.edu/"

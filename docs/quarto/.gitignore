@@ -3,8 +3,10 @@
 /_freeze/
 *_files/
 /.tmp*
+_extensions/
 
 **/*.quarto_ipynb
 /site_libs/
 /media/lecture*/video/
 /media/lecture*/img/*.png
+/media/lecture03/entropy-bars.html

@@ -2,20 +2,6 @@
 # Books and a primary historical source on computer hardware, architecture, and machine-level programming.
 
 references:
-
-  # Ukrainian translations
-  - id: petzold-2001-code-uk
-    type: book
-    title: "Код. Таємна мова інформатики"
-    language: uk
-    author:
-      - family: Петцольд
-        given: Чарльз
-    issued: 2001
-    original-title: "Code: The Hidden Language of Computer Hardware and Software"
-    note: "Ukrainian translation of an earlier English edition; the retailer lists 512 pages."
-    URL: "https://rozetka.com.ua/ua/331185133/p331185133/"
-
   # Russian translations
   # - id: nisan-schocken-2023-elements-of-computing-systems-ru
   #   type: book
@@ -90,22 +76,6 @@ references:
     ISBN: "9785446143252"
     original-title: "Build a Large Language Model (From Scratch)"
     URL: "https://library.cbr.ru/catalog/lib/books/1100115/"
-
-  - id: petzold-2022-code
-    type: book
-    title: "Code: The Hidden Language of Computer Hardware and Software"
-    language: en
-    author:
-      - family: Petzold
-        given: Charles
-    edition: "2"
-    publisher: Microsoft Press
-    issued: 2022
-    ISBN: "9780137909100"
-    abstract: >-
-      An accessible introduction to how hardware and software represent
-      information and build on digital logic.
-    URL: "https://openlibrary.org/isbn/9780137909100"
 
   # https://cmls-global.com/wp-content/uploads/2021/08/The-elements-of-computing-systems-building-a-modern-computer.pdf
   # - id: nisan-schocken-2021-elements-of-computing-systems
