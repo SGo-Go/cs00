@@ -1,0 +1,17 @@
+# Copyright (C) 2026 SGo-Go. All rights reserved.
+
+references:
+  - id: steele-2004-cauchy-schwarz-master-class
+    type: book
+    title: "The Cauchy-Schwarz Master Class: An Introduction to the Art of Mathematical Inequalities"
+    collection-title: MAA Problem Books Series
+    language: en
+    author:
+      - family: Steele
+        given: J. Michael
+    publisher: Cambridge University Press
+    publisher-place: Cambridge
+    issued: 2004
+    ISBN: "9780521546775"
+    URL: "https://www.isinj.com/mt-usamo/An%20Introduction%20To%20The%20Art%20of%20Mathematical%20Inequalities%20-%20Steele,%20J.%20Michael%20%20(2004,%20MAA).pdf"
+    note: "Co-published with the Mathematical Association of America."

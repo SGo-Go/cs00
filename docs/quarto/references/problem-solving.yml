@@ -117,3 +117,30 @@ references:
       by grade.
     note: "Рекомендуемые темы: делимость и остатки, алгоритм Евклида."
     URL: "https://biblio.mccme.ru/node/330496"
+
+    # - id: kordemsky-1954-smekalka-ru
+    #   type: book
+    #   title: "Математическая смекалка"
+    #   language: ru
+    #   author:
+    #     - family: Кордемский
+    #       given: Борис А.
+    #   publisher: Гостехиздат
+    #   publisher-place: Москва
+    #   issued: 1954
+    #   note: "First edition; the book has been reprinted many times."
+    #   URL: "https://mccme.ru/free-books/djvu/klassik/smekalka.htm"
+
+    # - id: kordemskyi-2011-smekalka-uk
+    #   type: book
+    #   title: "Математична кмітливість"
+    #   language: uk
+    #   author:
+    #     - family: Кордемський
+    #       given: Борис А.
+    #   publisher: Навчальна книга — Богдан
+    #   issued: 2011
+    #   ISBN: "978-966-10-0316-2"
+    #   original-title: "Математическая смекалка"
+    #   note: "Ukrainian translation of Kordemsky's book."
+    #   URL: "https://bohdan-books.com/catalog/book/102537/"

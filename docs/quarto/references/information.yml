@@ -1,6 +1,6 @@
 # Copyright (C) 2026 SGo-Go. All rights reserved.
 # Popular and introductory books on information, codes, and computation.
-# Petzold's "Code" (English and Ukrainian editions) is in hardware.yml.
+# Petzold's "Code" (English, Ukrainian, and Russian editions) is in data.yml.
 
 references:
   - id: singh-1999-code-book
@@ -34,24 +34,6 @@ references:
     original-title: "The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography"
     note: "Russian catalogues list 2007 and 2009 printings under the same ISBN."
     URL: "https://www.labirint.ru/books/197755/"
-
-  - id: petzold-2021-code-ru
-    type: book
-    title: "Код. Тайный язык информатики"
-    language: ru
-    author:
-      - family: Петцольд
-        given: Чарльз
-    translator:
-      - family: Сивченко
-        given: О.
-    publisher: Манн, Иванов и Фербер
-    publisher-place: Москва
-    issued: 2021
-    ISBN: "9785001694212"
-    original-title: "Code: The Hidden Language of Computer Hardware and Software"
-    note: "Translation of the 2nd English edition; an earlier translation was published by «Русская редакция» in 2004."
-    URL: "https://www.labirint.ru/books/786008/"
 
   - id: gleick-2011-information
     type: book
@@ -117,3 +99,265 @@ references:
     issued: 1967
     original-title: "Symbols, Signals and Noise: The Nature and Process of Communication"
     URL: "https://biblioclub.ru/index.php?page=book&id=437368"
+
+  # Cryptography references
+  #   - id: paar-pelzl-gueneysu-2024-understanding-cryptography
+  #     type: book
+  #     title: >-
+  #       Understanding Cryptography: From Established Symmetric and Asymmetric Ciphers
+  #       to Post-Quantum Algorithms
+  #     language: en
+  #     author:
+  #       - family: Paar
+  #         given: Christof
+  #       - family: Pelzl
+  #         given: Jan
+  #       - family: Güneysu
+  #         given: Tim
+  #     edition: "2"
+  #     publisher: Springer
+  #     issued: 2024
+  #     ISBN: "9783662690062"
+  #     DOI: "10.1007/978-3-662-69007-9"
+  #     # note: "The first edition (2010) was written by Paar and Pelzl."
+  #     # URL: "https://link.springer.com/book/10.1007/978-3-662-69007-9"
+  #     note: "Also available as a free PDF online."
+  #     URL:
+  # "https://gnanavelrec.wordpress.com/wp-content/uploads/2019/06/2.understanding-cryptography-by-christof-paar-.pdf"
+
+  - id: hoffstein-pipher-silverman-2014-mathematical-cryptography
+    type: book
+    title: "An Introduction to Mathematical Cryptography"
+    collection-title: Undergraduate Texts in Mathematics
+    language: en
+    author:
+      - family: Hoffstein
+        given: Jeffrey
+      - family: Pipher
+        given: Jill
+      - family: Silverman
+        given: Joseph H.
+    edition: "2"
+    publisher: Springer
+    publisher-place: New York
+    issued: 2014
+    ISBN: "9781493917105"
+    number-of-pages: "538"
+    DOI: "10.1007/978-1-4939-1711-2"
+    # URL: "https://link.springer.com/book/10.1007/978-1-4939-1711-2"
+    # note: "Also available as a free PDF online."
+    URL: "https://ochicken.net/library/Cryptography/%28Undergraduate%20texts%20in%20mathematics%29%20Jeffrey%20Hoffstein%2C%20Jill%20Pipher%2C%20J.H.%20Silverman%20-%20An%20introduction%20to%20mathematical%20cryptography-Springer%20%282008%29.pdf"
+
+  - id: wong-2021-real-world-cryptography
+    type: book
+    title: "Real-World Cryptography"
+    language: en
+    author:
+      - family: Wong
+        given: David
+    publisher: Manning Publications
+    publisher-place: Shelter Island, NY
+    issued: 2021
+    ISBN: "9781617296710"
+    URL: "https://www.manning.com/books/real-world-cryptography"
+
+  # Russian and Ukrainian classics (mostly Soviet-era)
+  # - id: shannon-1963-works-ru
+  #   type: book
+  #   title: "Работы по теории информации и кибернетике"
+  #   language: ru
+  #   author:
+  #     - family: Шеннон
+  #       given: Клод Э.
+  #   publisher: Издательство иностранной литературы
+  #   publisher-place: Москва
+  #   issued: 1963
+  #   number-of-pages: "829"
+  #   note: "Collected papers of Claude Shannon in Russian translation."
+  #   URL: "https://search.rsl.ru/ru/record/01006258105"
+
+  - id: yaglom-yaglom-2006-probability-information-ru
+    type: book
+    title: "Вероятность и информация"
+    language: ru
+    author:
+      - family: Яглом
+        given: Акива М.
+      - family: Яглом
+        given: Исаак М.
+    edition: "4"
+    publisher: URSS; КомКнига
+    publisher-place: Москва
+    issued: 2006
+    ISBN: "5-484-00597-3"
+    number-of-pages: "511"
+    note: "Reprint of a popular introduction to information theory first published in 1957."
+    URL: "https://www.koob.ru/yaglom_i/probability_and_information"
+
+  # For early pre-school readers
+  # - id: efishov-2016-entertaining-cryptography-ru
+  #   type: book
+  #   title: "Таинственные страницы. Занимательная криптография"
+  #   language: ru
+  #   author:
+  #     - family: Ефишов
+  #       given: Иван И.
+  #   publisher: Манн, Иванов и Фербер
+  #   publisher-place: Москва
+  #   issued: 2016
+  #   ISBN: "978-5-00100-130-0"
+  #   number-of-pages: "240"
+  #   annote: >-
+  #     Cryptographic puzzles about ciphers in history, literature, and science
+  #     that need no advanced mathematics.
+  #   URL: "https://www.labirint.ru/books/550057/"
+
+  - id: zhelnikov-1996-cryptography-ru
+    type: book
+    title: "Криптография от папируса до компьютера"
+    language: ru
+    author:
+      - family: Жельников
+        given: Владимир
+    publisher: ABF
+    publisher-place: Москва
+    issued: 1996
+    ISBN: "5-87484-054-0"
+    number-of-pages: "335"
+    URL: "https://search.rsl.ru/ru/record/01001751381"
+
+  # Videos
+  - id: 3blue1brown-256-bit-security
+    type: webpage
+    title: "How secure is 256 bit security?"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    issued: 2017
+    genre: YouTube Video
+    abstract: "A visual explanation of the scale of 2^256 and 256-bit security."
+    URL: "https://www.youtube.com/watch?v=S9JGmA5_unY"
+
+  - id: 3blue1brown-hamming-codes-error-correction
+    type: webpage
+    title: "But what are Hamming codes? The origin of error correction"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    issued: 2020
+    genre: YouTube Video
+    abstract: "A discovery-oriented visual introduction to Hamming codes and error correction."
+    URL: "https://www.youtube.com/watch?v=X8jsijhllIA"
+
+  - id: 3blue1brown-2026-compression-is-intelligence
+    type: webpage
+    title: "Compression is Intelligence"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    issued: 2026
+    genre: YouTube Video
+    abstract: "A visual introduction to entropy and the compressibility of language."
+    URL: "https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8"
+
+  - id: reducible-huffman-codes-information-theory
+    type: webpage
+    title: "Huffman Codes: An Information Theory Perspective"
+    author:
+      - literal: Reducible
+    container-title: YouTube
+    publisher: Reducible
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=B3y0RsVCyrw"
+
+  - id: 3blue1brown-2022-wordle-information-theory
+    type: webpage
+    title: "Solving Wordle using information theory"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    issued: 2022
+    genre: YouTube Video
+    abstract: "Entropy and expected information, illustrated by an algorithm that picks the best Wordle guess."
+    URL: "https://www.youtube.com/watch?v=v68zYyaEmEA"
+
+  - id: 3blue1brown-hamming-codes-part-2
+    type: webpage
+    title: "Hamming codes part 2: The one-line implementation"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    genre: YouTube Video
+    abstract: "Continuation of the Hamming codes video: parity checks computed with XOR of bit positions."
+    URL: "https://www.youtube.com/watch?v=b3NxrZOu_CE"
+
+  - id: 3blue1brown-fourier-transform-visual-introduction
+    type: webpage
+    title: "But what is the Fourier Transform? A visual introduction."
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    genre: YouTube Video
+    URL: "https://www.youtube.com/watch?v=spUNpyF58BY"
+
+  - id: 3blue1brown-fourier-series-heat-flow-circles
+    type: webpage
+    title: "But what is a Fourier series? From heat flow to drawing with circles | DE4"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    genre: YouTube Video
+    URL: "https://www.youtube.com/watch?v=r6sGWTCMz2k"
+
+  - id: reducible-fast-fourier-transform-most-ingenious-algorithm
+    type: webpage
+    title: "The Fast Fourier Transform (FFT): Most Ingenious Algorithm Ever?"
+    author:
+      - literal: Reducible
+    container-title: YouTube
+    publisher: Reducible
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=h7apO7q16V0"
+
+  - id: veritasium-most-misunderstood-concept-in-physics
+    type: webpage
+    title: "The Most Misunderstood Concept in Physics"
+    author:
+      - family: Muller
+        given: Derek
+    publisher: Veritasium
+    genre: YouTube Video
+    abstract: "Entropy and the second law of thermodynamics, from heat engines to statistical mechanics."
+    URL: "https://www.youtube.com/watch?v=DxL2HoqLbyA"
+
+  - id: veritasium-most-underrated-algorithm
+    type: webpage
+    title: "The Most Underrated Algorithm"
+    author:
+      - family: Muller
+        given: Derek
+    publisher: Veritasium
+    genre: YouTube Video
+    abstract: "History of the fast Fourier transform and its role in signal processing."
+    URL: "https://www.youtube.com/watch?v=nmgFG7PUHfo"
+
+  - id: veritasium-2023-quantum-computers-break-internet
+    type: webpage
+    title: "What makes quantum computers SO powerful?"
+    author:
+      - family: Muller
+        given: Derek
+    publisher: Veritasium
+    issued: 2023
+    genre: YouTube Video
+    abstract: >-
+      Originally titled "How Quantum Computers Break The Internet... Starting Now"; explains why RSA is hard to break
+      classically and how Shor's algorithm threatens it.
+    URL: "https://www.youtube.com/watch?v=-UrdExQW0cs"
