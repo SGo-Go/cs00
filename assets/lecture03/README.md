@@ -9,6 +9,8 @@ lecture03/
 ├── README.md
 └── notebooks/
     ├── caesar_cipher.py
+    ├── command_entropy.py
+    ├── fft_image_compression.py
     ├── huffman_coding.py
     └── many_time_pad.py
 ```
@@ -17,6 +19,8 @@ lecture03/
 
 | Зошит | Тема | Відкрити в molab |
 | --- | --- | --- |
+| [Ентропія команд](notebooks/command_entropy.py) | Розподіл ймовірностей, інформація та ентропія чотирьох команд | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/command_entropy.py/wasm) |
+| [FFT зображення](notebooks/fft_image_compression.py) | Двовимірний спектр, стиснення відкиданням високих частот і відкинута частина | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/fft_image_compression.py/wasm) |
 | [Кодування Гаффмана](notebooks/huffman_coding.py) | Префіксні коди та стискання тексту | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/huffman_coding.py/wasm) |
 | [Шифр Цезаря](notebooks/caesar_cipher.py) | Зсув, шифрування та розшифрування | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/caesar_cipher.py/wasm) |
 | [Багаторазове використання потоку ключа](notebooks/many_time_pad.py) | XOR, одноразовий блокнот і витік інформації через повторне використання ключа | [Відкрити](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/many_time_pad.py/wasm) |

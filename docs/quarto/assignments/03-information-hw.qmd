@@ -20,6 +20,8 @@ title: "Завдання 3. Інформація"
 
 | Зошит | Що можна дослідити | Відкрити |
 | ------ | ------------------- | ---------- |
+| Ентропія команд | Розподіл ймовірностей чотирьох команд, інформація та ентропія | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/command_entropy.py/wasm) |
+| FFT зображення | Спектр зображення, стиснення відкиданням високих частот і відкинута частина | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/fft_image_compression.py/wasm) |
 | Кодування Гаффмана | Частоти символів, дерево та префіксні коди, стискання й відновлення тексту | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/huffman_coding.py/wasm) |
 | Шифр Цезаря | Зсув символів української та англійської абеток, шифрування й розшифрування | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/caesar_cipher.py/wasm) |
 

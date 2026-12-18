@@ -3,7 +3,9 @@
 project:
   type: website
   output-dir: _site
-  pre-render: scripts/visuals_placeholders.py
+  pre-render:
+    - scripts/visuals_placeholders.py
+    - scripts/notebook_widgets.py
   resources:
     - media/
 
