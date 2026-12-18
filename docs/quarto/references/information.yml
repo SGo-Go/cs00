@@ -267,7 +267,8 @@ references:
     type: webpage
     title: "Huffman Codes: An Information Theory Perspective"
     author:
-      - literal: Reducible
+      - family: Ramakrishnan
+        given: Nipun
     container-title: YouTube
     publisher: Reducible
     genre: Video
@@ -320,11 +321,60 @@ references:
     type: webpage
     title: "The Fast Fourier Transform (FFT): Most Ingenious Algorithm Ever?"
     author:
-      - literal: Reducible
+      - family: Ramakrishnan
+        given: Nipun
     container-title: YouTube
     publisher: Reducible
     genre: Video
     URL: "https://www.youtube.com/watch?v=h7apO7q16V0"
+
+  - id: reducible-discrete-fourier-transform-most-important-algorithm
+    type: webpage
+    title: "The Discrete Fourier Transform: Most Important Algorithm Ever?"
+    author:
+      - family: Ramakrishnan
+        given: Nipun
+    container-title: YouTube
+    publisher: Reducible
+    issued: 2023
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=yYEMxqreA10"
+
+  - id: reducible-unreasonable-effectiveness-of-jpeg
+    type: webpage
+    title: "The Unreasonable Effectiveness of JPEG: A Signal Processing Approach"
+    author:
+      - family: Ramakrishnan
+        given: Nipun
+    container-title: YouTube
+    publisher: Reducible
+    issued: 2022
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=0me3guauqOU"
+
+  - id: reducible-how-png-works
+    type: webpage
+    title: "How PNG Works: Compromising Speed for Quality"
+    author:
+      - family: Ramakrishnan
+        given: Nipun
+    container-title: YouTube
+    publisher: Reducible
+    issued: 2022
+    genre: Video
+    URL: "https://www.youtube.com/watch?v=EFUYNoFRHQI"
+
+  - id: veritasium-2026-enigma-machine
+    type: webpage
+    title: "The Insane Real Engineering of the Nazi Enigma Machine"
+    author:
+      - family: Muller
+        given: Derek
+    publisher: Veritasium
+    issued: 2026
+    genre: YouTube Video
+    abstract: "How the Enigma machine works and how Bletchley Park's codebreakers cracked it."
+    URL: "https://www.youtube.com/watch?v=JsBZOcqZerk"
 
   - id: veritasium-most-misunderstood-concept-in-physics
     type: webpage

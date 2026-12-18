@@ -23,8 +23,10 @@ title: "Завдання 3. Інформація"
 | Пісочниця RSA | Пара ключів, шифрування, цифровий підпис, обмін сеансовим ключем і злам малого ключа | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/rsa_playground.py/wasm) |
 | Ентропія команд | Розподіл ймовірностей чотирьох команд, інформація та ентропія | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/command_entropy.py/wasm) |
 | FFT зображення | Спектр зображення, стиснення відкиданням високих частот і відкинута частина | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/fft_image_compression.py/wasm) |
+| Код Хемінга | Три кола перевірок парності, пошук і виправлення зіпсованого біта, межі коду | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/hamming_code.py/wasm) |
+| Код Ріда–Соломона | Многочлен у надмірних точках, втрати та помилки, бюджет додаткових точок | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/reed_solomon.py/wasm) |
 | Кодування Гаффмана | Частоти символів, дерево та префіксні коди, стискання й відновлення тексту | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/huffman_coding.py/wasm) |
-| Шифр Цезаря | Зсув символів української та англійської абеток, шифрування й розшифрування | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/caesar_cipher.py/wasm) |
+| Шифр Цезаря та Енігма | Зсув символів української та англійської абеток, шифрування й розшифрування, шлях сигналу в Енігмі | [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/caesar_cipher.py/wasm) |
 
 ## Додаткові матеріали {#additional-materials}
 
