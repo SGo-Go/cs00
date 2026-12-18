@@ -1,7 +1,7 @@
 ---
-title: "Мови програмування"
+title: "Код: інструкції для машин"
 subtitle: "Перші кроки з Python"
-author: "CS00 · Лекція 3"
+author: "CS00 · Лекція 2"
 format:
   revealjs:
     theme: simple
@@ -13,7 +13,7 @@ format:
     height: 720
     margin: 0.06
     center: false
-    footer: "CS00 · Лекція 3"
+    footer: "CS00 · Лекція 2"
     code-copy: true
 execute:
   freeze: auto
@@ -48,8 +48,7 @@ execute:
 
 ## Машинний код {#fibonacci-hex}
 
-**Машинний код -- це байти**
-
+**Машинний код -- це байти.**
 Внутрішнє подання байткоду `below_1000.__code__.co_code`.[^1]
 
 ```text
@@ -151,6 +150,7 @@ main = putStrLn (intercalate "," (map show (fib 0 1)))
 - Детальний промпт
 
 ::: {.fragment}
+
 ```md
 Print all Fibonacci numbers less than 1000.
 
@@ -158,14 +158,17 @@ The Fibonacci sequence starts with 0 and 1. Each subsequent number is the sum of
 
 Use a loop and print each number followed by a comma.
 ```
+
 :::
 
 - Неточний промпт
 
 ::: {.fragment}
+
 ```text
 числа Фібоначчі < 1000.
 ```
+
 :::
 
 <!-- ## Про що лекція
@@ -235,7 +238,7 @@ total = sum(prices)
 :::
 :::
 
-Докладніше про рівні — у [лекції 2](../lectures/02-hardware.qmd).
+Докладніше про рівні — у [лекції 7](../lectures/07-hardware.qmd).
 
 ## Як порівнювати мови?
 
@@ -716,7 +719,7 @@ print(fib(25), "— викликів:", calls["plain"])
 ```
 
 - Потрібен **базовий випадок**: `n < 2`.
-- Кожен виклик займає місце в **стеку** — див. [лекцію 2](../lectures/02-hardware.qmd).
+- Кожен виклик займає місце в **стеку** — див. [лекцію 7](../lectures/07-hardware.qmd).
 
 ## Кеш замість повторних обчислень
 
@@ -833,18 +836,10 @@ print(array * 2, array.sum(), array.mean())
 
 Віртуальне середовище не дає проєктам заважати одне одному.
 
-## Практика
-
-1. Створіть змінні для товару: назва, ціна, кількість, наявність.
-2. Порахуйте середнє п'яти оцінок циклом і через `mean`.
-3. Напишіть FizzBuzz із `match` за парою `(n % 3, n % 5)`.
-4. Виміряйте `in` для списку й множини з 10, 1000 і 100 000 елементів.
-5. Створіть власний модуль і імпортуйте його з іншого файлу.
-
 ## Що далі?
 
-- [Конспект лекції 3](../lectures/03-programming-languages.qmd) і [шпаргалка](../cheatsheets/03-programming-languages-sheet.qmd).
-- [Python Tutor](https://pyth
+- [Конспект лекції 2](../lectures/02-programming-languages.qmd) і [шпаргалка](../cheatsheets/02-programming-languages-sheet.qmd).
+- [Python Tutor](<https://pyth>
 ontutor.com/): виконання коду крок за кроком.
 - [Think Python](https://allendowney.github.io/ThinkPython/): безкоштовна книжка для початківців.
 - [CS50P](https://cs50.harvard.edu/python/): безкоштовний курс Гарварду з Python.

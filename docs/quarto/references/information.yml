@@ -84,22 +84,6 @@ references:
     original-title: "The Information: A History, a Theory, a Flood"
     URL: "https://www.corpus.ru/products/informacija-istorija-teorija-potok.htm"
 
-  - id: moore-mertens-2011-nature-of-computation
-    type: book
-    title: "The Nature of Computation"
-    language: en
-    author:
-      - family: Moore
-        given: Cristopher
-      - family: Mertens
-        given: Stephan
-    publisher: Oxford University Press
-    publisher-place: Oxford
-    issued: 2011
-    ISBN: "9780199233212"
-    annote: "A graduate-level, narrative introduction to computational complexity, algorithms, and the physics of hard problems."
-    URL: "https://openlibrary.org/isbn/9780199233212"
-
   - id: pierce-1980-information-theory
     type: book
     title: "An Introduction to Information Theory: Symbols, Signals and Noise"

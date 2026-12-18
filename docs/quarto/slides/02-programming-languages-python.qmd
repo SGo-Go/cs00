@@ -1,7 +1,7 @@
 ---
 title: "Python: перші конструкції"
 subtitle: "Типи, функції та керування потоком"
-author: "CS00 · Лекція 3"
+author: "CS00 · Лекція 2"
 format:
     revealjs:
         theme: simple
@@ -13,7 +13,7 @@ format:
         height: 720
         margin: 0.06
         center: false
-        footer: "CS00 · Лекція 3"
+        footer: "CS00 · Лекція 2"
 filters:
     - ../_extensions/r-wasm/live/live.lua
 ojs-engine: true
@@ -266,5 +266,5 @@ print("Готово")
 
 ## Що далі?
 
-- [Конспект лекції 3](../lectures/03-programming-languages.qmd) і [шпаргалка](../cheatsheets/03-programming-languages-sheet.qmd).
+- [Конспект лекції 2](../lectures/02-programming-languages.qmd) і [шпаргалка](../cheatsheets/02-programming-languages-sheet.qmd).
 - [Слайди й код MIT 6.0001](https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/).
