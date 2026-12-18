@@ -1,0 +1,135 @@
+# Copyright (C) 2026 SGo-Go. All rights reserved.
+# Popular and introductory books on information, codes, and computation.
+# Petzold's "Code" (English and Ukrainian editions) is in hardware.yml.
+
+references:
+  - id: singh-1999-code-book
+    type: book
+    title: "The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography"
+    language: en
+    author:
+      - family: Singh
+        given: Simon
+    publisher: Fourth Estate
+    publisher-place: London
+    issued: 1999
+    ISBN: "9781857028799"
+    annote: "A history of ciphers and code-breaking, from Caesar and Enigma to public-key cryptography."
+    URL: "https://openlibrary.org/isbn/9781857028799"
+
+  - id: singh-2007-code-book-ru
+    type: book
+    title: "Книга шифров. Тайная история шифров и их расшифровки"
+    language: ru
+    author:
+      - family: Сингх
+        given: Саймон
+    translator:
+      - family: Галыгин
+        given: А.
+    publisher: АСТ
+    publisher-place: Москва
+    issued: 2007
+    ISBN: "9785170384778"
+    original-title: "The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography"
+    note: "Russian catalogues list 2007 and 2009 printings under the same ISBN."
+    URL: "https://www.labirint.ru/books/197755/"
+
+  - id: petzold-2021-code-ru
+    type: book
+    title: "Код. Тайный язык информатики"
+    language: ru
+    author:
+      - family: Петцольд
+        given: Чарльз
+    translator:
+      - family: Сивченко
+        given: О.
+    publisher: Манн, Иванов и Фербер
+    publisher-place: Москва
+    issued: 2021
+    ISBN: "9785001694212"
+    original-title: "Code: The Hidden Language of Computer Hardware and Software"
+    note: "Translation of the 2nd English edition; an earlier translation was published by «Русская редакция» in 2004."
+    URL: "https://www.labirint.ru/books/786008/"
+
+  - id: gleick-2011-information
+    type: book
+    title: "The Information: A History, a Theory, a Flood"
+    language: en
+    author:
+      - family: Gleick
+        given: James
+    publisher: Pantheon Books
+    publisher-place: New York
+    issued: 2011
+    ISBN: "9780375423727"
+    annote: "A history of information from talking drums and alphabets to Shannon's theory, genetics, and the Internet."
+    URL: "https://openlibrary.org/isbn/9780375423727"
+
+  - id: gleick-2013-information-ru
+    type: book
+    title: "Информация. История. Теория. Поток"
+    language: ru
+    author:
+      - family: Глик
+        given: Джеймс
+    translator:
+      - family: Кононенко
+        given: Михаил
+    publisher: Corpus
+    publisher-place: Москва
+    issued: 2013
+    ISBN: "9785170804658"
+    original-title: "The Information: A History, a Theory, a Flood"
+    URL: "https://www.corpus.ru/products/informacija-istorija-teorija-potok.htm"
+
+  - id: moore-mertens-2011-nature-of-computation
+    type: book
+    title: "The Nature of Computation"
+    language: en
+    author:
+      - family: Moore
+        given: Cristopher
+      - family: Mertens
+        given: Stephan
+    publisher: Oxford University Press
+    publisher-place: Oxford
+    issued: 2011
+    ISBN: "9780199233212"
+    annote: "A graduate-level, narrative introduction to computational complexity, algorithms, and the physics of hard problems."
+    URL: "https://openlibrary.org/isbn/9780199233212"
+
+  - id: pierce-1980-information-theory
+    type: book
+    title: "An Introduction to Information Theory: Symbols, Signals and Noise"
+    language: en
+    author:
+      - family: Pierce
+        given: John R.
+    edition: "2"
+    publisher: Dover Publications
+    publisher-place: New York
+    issued: 1980
+    ISBN: "9780486240619"
+    note: "Revised edition of Symbols, Signals and Noise (1961)."
+    URL: "https://openlibrary.org/isbn/9780486240619"
+
+  - id: pierce-1967-symbols-signals-noise-ru
+    type: book
+    title: "Символы, сигналы, шумы. Закономерности и процессы передачи информации"
+    language: ru
+    author:
+      - family: Пирс
+        given: Джон Р.
+    translator:
+      - family: Топельберг
+        given: В. В.
+    editor:
+      - family: Митяшев
+        given: Б. Н.
+    publisher: Мир
+    publisher-place: Москва
+    issued: 1967
+    original-title: "Symbols, Signals and Noise: The Nature and Process of Communication"
+    URL: "https://biblioclub.ru/index.php?page=book&id=437368"

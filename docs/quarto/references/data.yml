@@ -1,0 +1,50 @@
+# Copyright (C) 2026 SGo-Go. All rights reserved.
+
+references:
+  - id: petzold-2022-code
+    type: book
+    title: "Code: The Hidden Language of Computer Hardware and Software"
+    language: en
+    author:
+      - family: Petzold
+        given: Charles
+    edition: "2"
+    publisher: Microsoft Press
+    issued: 2022
+    ISBN: "9780137909100"
+    abstract: >-
+      An accessible introduction to how hardware and software represent
+      information and build on digital logic.
+    URL: "https://openlibrary.org/isbn/9780137909100"
+
+  - id: petzold-2021-code-ru
+    type: book
+    title: "Код. Тайный язык информатики"
+    language: ru
+    author:
+      - family: Петцольд
+        given: Чарльз
+    translator:
+      - family: Сивченко
+        given: О.
+    publisher: Манн, Иванов и Фербер
+    publisher-place: Москва
+    issued: 2021
+    ISBN: "9785001694212"
+    original-title: "Code: The Hidden Language of Computer Hardware and Software"
+    note: "Translation of the 2nd English edition; an earlier translation was published by «Русская редакция» in 2004."
+    URL: "https://www.labirint.ru/books/786008/"
+
+  # Ukrainian translations
+  - id: petzold-2001-code-uk
+    type: book
+    title: "Код. Таємна мова інформатики"
+    language: uk
+    author:
+      - family: Петцольд
+        given: Чарльз
+    issued: 2001
+    original-title: "Code: The Hidden Language of Computer Hardware and Software"
+    note: "Ukrainian translation of an earlier English edition; the retailer lists 512 pages."
+    URL: "https://rozetka.com.ua/ua/331185133/p331185133/"
+

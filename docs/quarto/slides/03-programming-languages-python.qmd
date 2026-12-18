@@ -1,0 +1,270 @@
+---
+title: "Python: перші конструкції"
+subtitle: "Типи, функції та керування потоком"
+author: "CS00 · Лекція 3"
+format:
+    revealjs:
+        theme: simple
+        slide-number: true
+        progress: true
+        controls: true
+        transition: slide
+        width: 1280
+        height: 720
+        margin: 0.06
+        center: false
+        footer: "CS00 · Лекція 3"
+filters:
+    - ../_extensions/r-wasm/live/live.lua
+ojs-engine: true
+---
+
+<!-- Reveal.js repeats top-level headings; slide dividers can resemble Markdown tables. -->
+<!-- markdownlint-disable-file MD024 MD025 MD055 MD056 -->
+
+```{=html}
+<style>
+.reveal {
+  color: #233238;
+  font-family: "Aptos", "DejaVu Sans", sans-serif;
+}
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #174e67;
+  font-family: "Aptos Display", "DejaVu Sans", sans-serif;
+  text-transform: none;
+}
+.reveal h2 {
+  border-bottom: 3px solid #e6a23c;
+  padding-bottom: .18em;
+}
+.reveal strong { color: #a64b34; }
+.reveal .slide-number { color: #174e67; }
+.reveal .small { font-size: .68em; }
+.reveal pre code { max-height: none; font-size: .72em; line-height: 1.25; }
+</style>
+```
+
+## Від значення до програми
+
+У Python ми поєднуємо значення, вирази, функції та керівні конструкції.
+
+Кожен приклад можна змінити й запустити прямо в браузері.
+
+## `bool`: логіка й порівняння
+
+Порівняння повертає логічне значення `True` або `False`.
+
+Оператори `and`, `or` і `not` поєднують або змінюють логічні умови.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 4
+#| max-lines: 8
+age = 17
+has_ticket = True
+can_enter = age >= 16 and has_ticket
+
+print(can_enter)
+print(age < 18 or not has_ticket)
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Змініть `age` і `has_ticket`, щоб побачити, як змінюється результат.
+:::
+
+## `int` і `float`: арифметика
+
+`int` представляє цілі числа, а `float` — наближені дробові числа.
+
+Оператори `+`, `-`, `*`, `/`, `//`, `%` і `**` виконують арифметичні дії.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 4
+#| max-lines: 8
+price = 12.5
+quantity = 3
+
+print(price * quantity)
+print(17 / 5, 17 // 5, 17 % 5)
+print(2 ** 5, 0.1 + 0.2)
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Змініть числа й передбачте результат ділення з остачею до запуску коду.
+:::
+
+## Порівняння й побітові операції
+
+Порівняння `==`, `!=`, `<`, `<=`, `>` і `>=` дають значення типу `bool`.
+
+Побітові оператори `&`, `|`, `^`, `<<` і `>>` працюють із бітами цілих чисел.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 4
+#| max-lines: 8
+left = 0b1101
+right = 0b0101
+
+print(left == right, left > right)
+print(bin(left & right), bin(left | right))
+print(bin(left ^ right), bin(left << 1))
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Замініть двійкові числа й порівняйте результати `&` та `|`.
+:::
+
+## Функція — іменований блок коду
+
+`def` починає визначення функції, а відступи позначають її тіло.
+
+Параметри отримують аргументи під час виклику, а `return` повертає результат.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 4
+#| max-lines: 8
+def subtotal(price: float, quantity: int) -> float:
+    total = price * quantity
+    return total
+
+amount = subtotal(4.5, 6)
+print(amount, type(amount).__name__)
+```
+
+Анотації `float`, `int` і `-> float` описують очікувані типи для читачів та інструментів.
+
+Python сам не перевіряє ці анотації під час виконання.
+
+::: {.callout-tip title="Спробуйте відразу"}
+Змініть аргументи виклику й перевірте, яке значення повертає функція.
+:::
+
+## `if`: обрати гілку
+
+`if`, `elif` і `else` виконують різні блоки залежно від умови.
+
+Умови перевіряються зверху вниз, тому порядок гілок має значення.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 5
+#| max-lines: 9
+score = 78
+
+if score >= 90:
+    result = "відмінно"
+elif score >= 70:
+    result = "добре"
+else:
+    result = "потрібно повторити"
+
+print(result)
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Змініть `score` на `95` і `62`, щоб пройти різними гілками.
+:::
+
+## `match`: вибір за шаблоном
+
+`match` порівнює значення з послідовністю шаблонів `case`.
+
+Шаблон `_` спрацьовує, якщо жоден попередній випадок не підійшов.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 5
+#| max-lines: 9
+command = "pause"
+
+match command:
+    case "start":
+        message = "починаємо"
+    case "pause":
+        message = "пауза"
+    case _:
+        message = "невідома команда"
+
+print(message)
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Додайте випадок для команди `"stop"` і запустіть код ще раз.
+:::
+
+## `list` і `range`: значення в послідовності
+
+Список `list` зберігає впорядковані значення, до яких можна звернутися за індексом.
+
+`range` створює ітеровану послідовність чисел, а `iter(range(...))` повертає ітератор.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 4
+#| max-lines: 8
+courses = ["математика", "інформатика", "історія"]
+steps = range(2, 10, 2)
+iterator = iter(steps)
+
+print(courses[0], courses[-1])
+print(list(steps))
+print(next(iterator), next(iterator))
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Змініть початок, кінець і крок у `range`, а потім поясніть, чому кінець не входить до послідовності.
+:::
+
+## `for`: повторити для кожного значення
+
+Цикл `for` послідовно отримує елементи з ітерованого об'єкта.
+
+`range` зручно задає кількість повторень, а список — самі значення.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 5
+#| max-lines: 9
+scores = [87, 92, 68]
+total = 0
+
+for score in scores:
+    total += score
+
+print(total, total / len(scores))
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Додайте оцінку до списку й перевірте, як змінилося середнє.
+:::
+
+## `while`: повторювати, доки умова істинна
+
+Цикл `while` перевіряє умову перед кожним повторенням.
+
+Змінюйте стан усередині циклу, щоб він зрештою завершився.
+
+```{pyodide}
+#| autorun: true
+#| min-lines: 5
+#| max-lines: 9
+remaining = 3
+
+while remaining > 0:
+    print("Спроб залишилося:", remaining)
+    remaining -= 1
+
+print("Готово")
+```
+
+::: {.callout-tip title="Спробуйте відразу"}
+Змініть початкове значення `remaining` і простежте, коли завершується цикл.
+:::
+
+## Що далі?
+
+- [Конспект лекції 3](../lectures/03-programming-languages.qmd) і [шпаргалка](../cheatsheets/03-programming-languages-sheet.qmd).
+- [Слайди й код MIT 6.0001](https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/).

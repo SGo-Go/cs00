@@ -1,5 +1,5 @@
 ---
-title: "Think Python українською"
+title: "Думай на Python (Think Python): як мислити як фахівець з інформатики"
 lang: uk
 toc: true
 number-sections: false
@@ -40,6 +40,6 @@ citeproc: true
 
 ## Походження та ліцензія
 
-*Think Python*, 3-тє видання, © 2024 Allen B. Downey [@downey-2024-think-python], доступне [онлайн](https://allendowney.github.io/ThinkPython/) та у [вихідному репозиторії](https://github.com/AllenDowney/ThinkPython/tree/v3).
+*Think Python*, 3-тє видання, (c) 2024 Allen B. Downey [@downey-2024-think-python], доступне [онлайн](https://allendowney.github.io/ThinkPython/) та у [вихідному репозиторії](https://github.com/AllenDowney/ThinkPython/tree/v3).
 Оригінал і українська адаптація тексту поширюються за [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) із зазначенням автора та змін, некомерційним використанням і поширенням адаптацій на тих самих умовах ([LICENSE](https://github.com/SGo-Go/ThinkPython-uk/blob/main/LICENSE)); код Python має окрему ліцензію MIT ([LICENSE-CODE](https://github.com/SGo-Go/ThinkPython-uk/blob/main/LICENSE-CODE)), а матеріали третіх сторін можуть мати власні умови.
 Це неофіційний переклад [`ThinkPython-uk`](https://github.com/SGo-Go/ThinkPython-uk) [@downey-2026-think-python-uk], не пов'язаний з Allen B. Downey чи O'Reilly Media і не обов'язково схвалений ними.

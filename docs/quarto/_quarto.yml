@@ -12,7 +12,9 @@ bibliography:
   - assets/courant-robbins-1941-translation-ua/bibliography.yml
   - assets/downey-2024-think-python-uk/bibliography.yml
   - references/algorithms.yml
+  - references/data.yml
   - references/hardware.yml
+  - references/information.yml
   - references/textbooks.yml
   - references/number-systems.yml
   - references/programming.yml

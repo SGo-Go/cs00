@@ -3,6 +3,7 @@
 /_freeze/
 *_files/
 /.tmp*
+_extensions/
 
 **/*.quarto_ipynb
 /site_libs/
