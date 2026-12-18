@@ -1,0 +1,578 @@
+---
+title: "Інформація та комунікація"
+subtitle: "Міра, обмін, стиснення та шифри"
+author: "CS00 · Лекція 3"
+format:
+  revealjs:
+    theme: simple
+    css: 03-information.css
+    slide-number: true
+    progress: true
+    controls: true
+    transition: slide
+    navigation-mode: linear
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    footer: "CS00 · Лекція 3"
+    code-copy: true
+    fig-format: svg
+    fig-align: center
+execute:
+  freeze: auto
+---
+
+## Про що сьогодні
+
+<!-- Reveal.js repeats top-level and section headings; Quarto's slide dividers also resemble Markdown tables. -->
+<!-- markdownlint-disable-file MD024 MD025 MD055 MD056 -->
+
+```{python}
+#| echo: false
+%run ../scripts/lecture03_slides.py
+
+UKRAINIAN = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ"
+SKEWED = [0.75, 0.10, 0.10, 0.05]
+HUFFMAN_LENGTHS = [1, 2, 3, 3]
+```
+
+::: {.cards}
+::: {.card .blue}
+[Міра]{.title}
+Скільки *інформації* в повідомленні?
+Біти й ентропія.
+:::
+::: {.card .green}
+[Стиснення]{.title}
+Як передати те саме **меншою** кількістю бітів.
+:::
+::: {.card .orange}
+[Завади]{.title}
+Як вижити, коли біти **псуються** дорогою.
+:::
+::: {.card .purple}
+[Шифри]{.title}
+Як сховати зміст від **сторонніх** і перевірити автора.
+:::
+:::
+
+## Обмін даними
+
+```{mermaid}
+%%| fig-alt: "Відправник стискає дані, шифрує їх і додає захист від завад; у каналі шум спотворює біти, а підслуховувач може їх читати; одержувач виправляє помилки, розшифровує й розпаковує дані."
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#e8f0fe", "actorBorder": "#4167a8", "actorTextColor": "#1c355c", "actorLineColor": "#b9c4d8", "signalColor": "#4167a8", "signalTextColor": "#1c355c", "noteBkgColor": "#ffffff", "noteBorderColor": "#7a8aa3", "noteTextColor": "#1c2433"}, "sequence": {"mirrorActors": false, "messageMargin": 22}}}%%
+sequenceDiagram
+    actor A as Відправник
+    participant C as Канал
+    actor B as Одержувач
+    rect rgba(54, 124, 75, 0.18)
+        Note over A: 1. Стиснення: менше бітів
+        Note over A: 2. Шифрування: таємність
+        Note over A: 3. Код проти завад: надійність
+    end
+    A->>C: біти
+    rect rgba(179, 64, 47, 0.18)
+        Note over C: Шум спотворює біти
+        Note over C: Підслуховувач читає біти
+    end
+    C->>B: біти
+    rect rgba(65, 103, 168, 0.18)
+        Note over B: 3. Виправлення помилок
+        Note over B: 2. Розшифрування
+        Note over B: 1. Розпакування
+    end
+```
+
+# Міра інформації {background-color="#174e67" .light}
+
+Скільки інформації в повідомленні?
+
+## Біт — одне половинення можливостей
+
+```{mermaid}
+%%| fig-alt: "Дерево з двох питань «так/ні»: перше визначає, чи рух по прямій чи вбік, друге обирає одну з чотирьох команд із кодами 00, 01, 10, 11."
+flowchart LR
+    S(["Одна з 4 команд"]) --> A{{"1-й біт<br/>по прямій чи вбік?"}}
+    A -->|0| B{{"2-й біт<br/>вперед чи назад?"}}
+    A -->|1| C{{"2-й біт<br/>ліворуч чи праворуч?"}}
+    B -->|0| F(["↑ вперед · 00"])
+    B -->|1| K(["↓ назад · 01"])
+    C -->|0| L(["← ліворуч · 10"])
+    C -->|1| R(["→ праворуч · 11"])
+    classDef ask fill:#fdf1dc,stroke:#c98a1b,color:#5a3b05
+    classDef cmd fill:#d9e8ff,stroke:#3970a8,color:#173556
+    class A,B,C ask
+    class F,K,L,R cmd
+```
+
+4 команди = 2 питання «так/ні» = **2 біти**.
+
+## Чим несподіваніше, тим більше інформації
+
+$$
+I = -\log_2 p
+$$
+
+::: {.cards}
+::: {.card .blue .center}
+[Монета]{.title}
+$p = \tfrac12$
+
+[1 біт]{.big}
+:::
+::: {.card .orange .center}
+[Кубик: випала шістка]{.title}
+$p = \tfrac16$
+
+[2,58 біта]{.big}
+:::
+::: {.card .red .center}
+[Рідкісна подія]{.title}
+$p = \tfrac1{1024}$
+
+[10 бітів]{.big}
+:::
+:::
+
+## Ентропія — середня несподіваність
+
+$$
+H = -\sum_i p_i \log_2 p_i
+$$
+
+```{python}
+#| echo: false
+#| fig-alt: "Три стовпчасті діаграми імовірностей чотирьох команд: рівні (ентропія 2), здебільшого вперед (1,19) і завжди вперед (0)."
+fig = entropy_figure({
+    "Усі команди рівні": [0.25] * 4,
+    "Здебільшого вперед": SKEWED,
+    "Завжди вперед": [1.0, 0.0, 0.0, 0.0],
+})
+```
+
+## {background-iframe="../media/lecture03/entropy-bars.html" background-interactive="true"}
+
+## Робот: скільки бітів на команду?
+
+```{python}
+#| echo: false
+#| fig-alt: "Горизонтальні стовпчики: коди однакової довжини 2 біти, коди Гаффмана 1,40 біта, межа — ентропія 1,19 біта."
+fig = coding_cost_figure(SKEWED, HUFFMAN_LENGTHS)
+```
+
+Ентропія — **нижня межа** для будь-якого стиснення без втрат.
+
+## Кодування Гаффмана
+
+::: {.columns}
+::: {.column width="55%"}
+
+```{mermaid}
+%%| fig-alt: "Дерево кодів Гаффмана: вперед має код 0, ліворуч 10, праворуч 110, назад 111."
+flowchart TB
+    R(("·")) -->|0| U["↑ 75% · код 0"]
+    R -->|1| N1(("·"))
+    N1 -->|0| L["← 10% · код 10"]
+    N1 -->|1| N2(("·"))
+    N2 -->|0| Rt["→ 10% · код 110"]
+    N2 -->|1| D["↓ 5% · код 111"]
+    classDef leaf fill:#d9e8ff,stroke:#3970a8,color:#173556
+    classDef node fill:#fdf1dc,stroke:#c98a1b,color:#5a3b05
+    class U,L,Rt,D leaf
+    class R,N1,N2 node
+```
+
+:::
+::: {.column width="45%"}
+
+- **Частіші** символи — **коротші** коди.
+- Жоден код не є початком іншого.
+- Тому біти однозначно розбиваються на команди.
+:::
+:::
+
+# Стиснення {background-color="#174e67" .light}
+
+Менше бітів, та сама суть
+
+## Без втрат і з втратами
+
+::: {.cards}
+::: {.card .green}
+[Без втрат]{.title}
+Копія **точна**.
+
+- ZIP · PNG · FLAC
+- Гаффман, Лемпель–Зів
+- Не стискає випадкові дані
+:::
+::: {.card .orange}
+[З втратами]{.title}
+Відкидаємо **малопомітне**.
+
+- JPEG · MP3 · H.264
+- Частоти: FFT, DCT
+- Баланс якості й розміру
+:::
+:::
+
+## Стиснення з втратами: три кроки
+
+::: {.steps}
+::: {.step .blue}
+[1]{.num}
+Від даних до **частот**
+
+[FFT, DCT]{.muted}
+:::
+
+[→]{.arrow}
+
+::: {.step .orange}
+[2]{.num}
+**Відкинути** малопомітні складники
+:::
+
+[→]{.arrow}
+
+::: {.step .green}
+[3]{.num}
+**Стиснути** решту без втрат
+
+[Гаффман]{.muted}
+:::
+:::
+
+## Сигнал — це сума хвиль
+
+::: {.columns}
+::: {.column width="58%"}
+
+```{python}
+#| echo: false
+#| fig-alt: "Три синусоїди з частотами 1, 3 і 5 герців та їхня сума."
+fig = waves_figure([(1.0, 1), (0.55, 3), (0.33, 5)])
+```
+
+:::
+::: {.column width="42%"}
+
+- **Спектр** — ті самі дані в іншій системі координат.
+- Малі складники відкидаємо.
+- **FFT**: $N \log_2 N$ замість $N^2$ операцій; для $N = 10^6$ це у 50 000 разів швидше.
+:::
+:::
+
+# Завади {background-color="#174e67" .light}
+
+Біти псуються дорогою
+
+## Виявити чи виправити?
+
+::: {.cards}
+::: {.card .blue}
+[Виявити: біт парності]{.title}
+Додаємо біт, щоб кількість одиниць була **парна**.
+
+::: {.bits}
+[1]{.bit .sm} [0]{.bit .sm} [1]{.bit .sm} [1]{.bit .sm} [+]{.sym} [1]{.bit .sm .blue}
+:::
+
+Помилку видно, але *де* вона — невідомо.
+:::
+::: {.card .orange}
+[Виправити: повторення]{.title}
+Кожен біт **тричі**, перемагає більшість.
+
+::: {.bits}
+[0]{.bit .sm} [→]{.sym} [0]{.bit .sm} [1]{.bit .sm .hit} [0]{.bit .sm} [→]{.sym} [0]{.bit .sm}
+:::
+
+Працює, але даних **втричі** більше.
+:::
+:::
+
+## Код Хемінга: три кола-перевірки
+
+::: {.columns}
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+#| fig-alt: "Три кола перевірок парності із сімома бітами; червоні пунктирні кола p1 і p4 не пройшли перевірку, бо зіпсовано біт 5."
+fig = hamming_figure([1, 0, 1, 1], flipped=5)
+```
+
+:::
+::: {.column width="50%"}
+Зіпсовано біт **5**: він лежить у колах $p_1$ і $p_4$.
+
+$p_4\,p_2\,p_1$
+
+::: {.bits}
+[1]{.bit .fail} [0]{.bit .ok} [1]{.bit .fail} [= 5]{.big}
+:::
+
+Результати перевірок, прочитані як двійкове число $101_2$, — це **адреса помилки**.
+:::
+:::
+
+## Ріда–Соломона: крива переживає втрати
+
+```{python}
+#| echo: false
+#| fig-alt: "Ліворуч сім точок, одна втрачена і одна зіпсована; праворуч зелена крива через решту точок відновлює обидві."
+fig = reed_solomon_figure([3, 1, 4], parity=4, lost={1}, corrupted={2})
+```
+
+$k$ точок задають многочлен степеня $k-1$. Втрата коштує **1** додаткову точку, помилка — **2**.
+
+## Де це працює
+
+::: {.cards}
+::: {.card .blue}
+[Пам'ять ECC]{.title}
+Сервери виправляють поодинокі помилки в оперативній пам'яті.
+:::
+::: {.card .green}
+[QR, CD, DVD]{.title}
+Коди Ріда–Соломона: читається навіть із подряпиною.
+:::
+::: {.card .orange}
+[Космічні зонди]{.title}
+Дані крізь шум із мільйонів кілометрів.
+:::
+::: {.card .purple}
+[Wi-Fi, SSD]{.title}
+Сучасні коди захищають щоденні дані.
+:::
+:::
+
+# Шифри {background-color="#174e67" .light}
+
+Сховати зміст і підтвердити автора
+
+## Шифр Цезаря
+
+::: {.columns}
+::: {.column width="45%"}
+
+```{python}
+#| echo: false
+#| fig-alt: "Два кільця з літерами української абетки, внутрішнє зсунуте на 3; літери слова ШИФР виділено."
+fig = caesar_wheel_figure(UKRAINIAN, 3, "ШИФР")
+```
+
+:::
+::: {.column width="55%"}
+
+- Ключ — **зсув** абетки.
+- Українська абетка: лише **33** ключі.
+- Злам: спробувати всі зсуви.
+- Однакові літери завжди дають однакові шифри.
+:::
+:::
+
+## Цезар, що крутиться
+
+Після кожної літери зсув збільшується на 1.
+
+```{python}
+#| echo: false
+#| output: asis
+print(chips_markdown("ПОЧНЕМО", 3, UKRAINIAN))
+```
+
+Літера **О** двічі, а шифр різний: частоти літер більше не видають мову.
+
+## Енігма: Цезар із роторами
+
+```{mermaid}
+%%| fig-alt: "Сигнал від клавіші проходить комутатор і три ротори до рефлектора, а потім повертається тими самими роторами до лампи."
+flowchart LR
+    K(["Клавіша"]) --> P["Комутатор"] --> R3["Ротор III"] --> R2["Ротор II"] --> R1["Ротор I"] --> RF{{"Рефлектор"}}
+    RF -.->|"назад тими самими роторами"| L(["Лампа"])
+    classDef rotor fill:#ffebc2,stroke:#a87719,color:#49330d
+    classDef io fill:#d9e8ff,stroke:#3970a8,color:#173556
+    classDef plug fill:#d5f0f2,stroke:#00838f,color:#0b4a50
+    class R1,R2,R3 rotor
+    class K,L io
+    class P plug
+```
+
+- Ротор повертається після **кожної** літери, тож «зсув» щоразу інший.
+- Літера ніколи не шифрується сама в себе.
+- Ті самі налаштування шифрують і розшифровують.
+
+## Одноразовий блокнот: XOR
+
+```{python}
+#| echo: false
+#| output: asis
+print(xor_markdown("0110", "1011"))
+```
+
+Той самий ключ ще раз — і повідомлення повертається: $(m \oplus k) \oplus k = m$.
+
+Ідеальна таємність, якщо ключ випадковий, не коротший за повідомлення й використаний **лише раз**.
+
+## Один ключ чи два?
+
+::: {.cards}
+::: {.card .blue}
+[Симетричні шифри]{.title}
+**Один** спільний ключ, як сейф.
+
+- Швидкі: AES
+- Проблема: як безпечно передати ключ?
+:::
+::: {.card .purple}
+[Асиметричні шифри]{.title}
+**Два** ключі: відкритий («замок») і закритий («ключ»).
+
+- Повільніші
+- Розв'язують передачу ключа
+:::
+:::
+
+## Діффі–Геллман: змішуємо фарби
+
+::: {.mix}
+
+|                       | Аліса             |          | Боб               |
+| --------------------: | :---------------: | :------: | :---------------: |
+| відкритий колір       | []{.dot .yellow}  |          | []{.dot .yellow}  |
+| таємний колір         | []{.dot .red}     |          | []{.dot .blue}    |
+| суміш, яку надсилають | []{.dot .orange}  | [⇄]{.go} | []{.dot .green}   |
+| спільний секрет       | []{.dot .brown}   | [=]{.go} | []{.dot .brown}   |
+
+:::
+
+::: {.small .center}
+Підслуховувач бачить жовтий, помаранчевий і зелений, але не може «розмішати» суміш назад.
+У математиці: $g^a \bmod p$.
+:::
+
+## RSA: відкритий і закритий ключі
+
+::: {.columns}
+::: {.column width="48%"}
+
+```{python}
+#| echo: false
+#| fig-alt: "Діаграма розсіювання значень x^e mod n: точки виглядають випадково перемішаними."
+fig = rsa_figure(3233, 17)
+```
+
+:::
+::: {.column width="52%"}
+::: {.cards .column}
+::: {.card .blue}
+**Відкритий ключ** $(n, e) = (3233, 17)$ — «замок».
+:::
+::: {.card .red}
+**Закритий ключ** $d = 2753$ — «ключ».
+:::
+:::
+
+$$
+c = m^e \bmod n \qquad m = c^d \bmod n
+$$
+
+$65 \to 2790 \to 65$
+
+Безпека: розкласти $n = pq$ на множники дуже важко.
+:::
+:::
+
+## Навіщо відкриті ключі
+
+::: {.cards}
+::: {.card .blue}
+[Обмін ключем]{.title}
+RSA чи Діффі–Геллман домовляються про короткий ключ, а дані шифрує швидкий **AES**. Так працює HTTPS.
+:::
+::: {.card .green}
+[Підпис]{.title}
+Підписуємо **закритим** ключем, перевіряє будь-хто **відкритим**.
+:::
+::: {.card .orange}
+[Сертифікати]{.title}
+Центр сертифікації підписує: «цей відкритий ключ належить цьому сайту».
+:::
+:::
+
+## Цифровий підпис
+
+```{mermaid}
+%%| fig-alt: "Аліса хешує дані й підписує хеш закритим ключем; Боб хешує отримані дані, розкриває підпис відкритим ключем Аліси та порівнює хеші."
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#e8f0fe", "actorBorder": "#4167a8", "actorTextColor": "#1c355c", "actorLineColor": "#b9c4d8", "signalColor": "#4167a8", "signalTextColor": "#1c355c", "noteBkgColor": "#ffffff", "noteBorderColor": "#7a8aa3", "noteTextColor": "#1c2433"}, "sequence": {"mirrorActors": false, "messageMargin": 30}}}%%
+sequenceDiagram
+    actor A as Аліса
+    actor B as Боб
+    rect rgba(54, 124, 75, 0.18)
+        Note over A: 1. Обчислює хеш даних
+        Note over A: 2. Підписує хеш своїм закритим ключем
+    end
+    A->>B: дані + підпис
+    rect rgba(65, 103, 168, 0.18)
+        Note over B: 3. Обчислює хеш отриманих даних
+        Note over B: 4. Розкриває підпис відкритим ключем Аліси
+    end
+    Note over A,B: Хеші збігаються: автор той самий, дані не змінили
+```
+
+## Ланцюжок довіри
+
+```{mermaid}
+%%| fig-alt: "Кореневий центр сертифікації підписує проміжний центр, той підписує сертифікат сайту; браузер довіряє кореневому центру й перевіряє підписи вгору по ланцюжку."
+flowchart TB
+    R["Кореневий центр сертифікації<br/>(його ключ уже є в браузері)"] -->|підписує| I["Проміжний центр сертифікації"]
+    I -->|підписує| S["Сертифікат сайту:<br/>цей відкритий ключ належить bank.example"]
+    BR(["Браузер"]) -.->|довіряє| R
+    S -.->|браузер перевіряє підписи вгору по ланцюжку| BR
+    classDef trusted fill:#e6f4ea,stroke:#367c4b,color:#173e25
+    classDef authority fill:#e8f0fe,stroke:#4167a8,color:#1c355c
+    classDef site fill:#fff4e0,stroke:#b87a1f,color:#5c3a07
+    class R trusted
+    class I authority
+    class S,BR site
+```
+
+# Підсумок {background-color="#174e67" .light}
+
+## Що ми взяли з собою
+
+| Задача | Інструмент | Що дає |
+| ------ | ---------- | ------ |
+| Виміряти | ентропія, біти | межу стиснення |
+| Стиснути | Гаффман, DCT/FFT | менше бітів |
+| Захистити від завад | Хемінг, Ріда–Соломона | виправлення помилок |
+| Сховати | симетричні й асиметричні шифри | таємність |
+| Довіряти | хеш, підпис, сертифікат | автентичність і цілісність |
+
+## Пісочниці та відео
+
+::: {.columns}
+::: {.column width="50%"}
+**Зошити**
+
+- [Ентропія команд](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/command_entropy.py/wasm)
+- [FFT зображення](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/fft_image_compression.py/wasm)
+- [Кодування Гаффмана](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/huffman_coding.py/wasm)
+- [Код Хемінга](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/hamming_code.py/wasm)
+- [Код Ріда–Соломона](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/reed_solomon.py/wasm)
+- [Шифр Цезаря та Енігма](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/caesar_cipher.py/wasm)
+- [Атака на шифр Вернама](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/many_time_pad.py/wasm)
+- [Пісочниця RSA](https://molab.marimo.io/github/SGo-Go/cs00/blob/main/assets/lecture03/notebooks/rsa_playground.py/wasm)
+:::
+::: {.column width="50%"}
+**Відео**
+
+- 3Blue1Brown: [Wordle й ентропія](https://www.youtube.com/watch?v=v68zYyaEmEA)
+- 3Blue1Brown: [коди Хемінга](https://www.youtube.com/watch?v=X8jsijhllIA)
+- Reducible: [Гаффман](https://www.youtube.com/watch?v=B3y0RsVCyrw), [JPEG](https://www.youtube.com/watch?v=0me3guauqOU), [PNG](https://www.youtube.com/watch?v=EFUYNoFRHQI), [FFT](https://www.youtube.com/watch?v=h7apO7q16V0)
+- Veritasium: [Енігма](https://www.youtube.com/watch?v=JsBZOcqZerk), [RSA і квантові комп'ютери](https://www.youtube.com/watch?v=-UrdExQW0cs)
+:::
+:::

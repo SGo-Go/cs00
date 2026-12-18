@@ -1,0 +1,354 @@
+/* Styles for the lecture 3 slides: cards, bit boxes, steps, Caesar chips, and the paint-mixing table. */
+
+.reveal {
+    color: #233238;
+    font-family: "Aptos", "DejaVu Sans", sans-serif;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+    color: #174e67;
+    font-family: "Aptos Display", "DejaVu Sans", sans-serif;
+    text-transform: none;
+}
+
+.reveal h2 {
+    border-bottom: 3px solid #e6a23c;
+    padding-bottom: 0.18em;
+}
+
+.reveal strong {
+    color: #a64b34;
+}
+
+.reveal .slide-number {
+    color: #174e67;
+}
+
+.reveal .small {
+    font-size: 0.68em;
+}
+
+.reveal .center {
+    text-align: center;
+}
+
+.reveal .muted {
+    color: #5d6d75;
+}
+
+.reveal table {
+    font-size: 0.72em;
+}
+
+.reveal img {
+    max-height: 480px;
+    object-fit: contain;
+}
+
+.reveal svg[id^="mermaid"] {
+    max-height: 500px;
+}
+
+/* Section dividers */
+.reveal section.light h1,
+.reveal section.light p,
+.reveal section.light strong {
+    color: #fff;
+    border: 0;
+}
+
+.reveal section.light p {
+    font-size: 0.9em;
+    opacity: 0.85;
+}
+
+/* Cards */
+.reveal .cards {
+    display: flex;
+    gap: 20px;
+    margin-top: 0.5em;
+}
+
+.reveal .cards.column {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reveal .card {
+    flex: 1;
+    padding: 0.5em 0.8em 0.6em;
+    border-radius: 14px;
+    background: #f4f7f9;
+    border-top: 8px solid #174e67;
+    font-size: 0.7em;
+    line-height: 1.3;
+}
+
+.reveal .card .title {
+    display: block;
+    margin-bottom: 0.3em;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #174e67;
+}
+
+.reveal .card ul {
+    margin: 0.3em 0 0 1em;
+}
+
+.reveal .card.blue {
+    border-top-color: #1565c0;
+}
+
+.reveal .card.green {
+    border-top-color: #2e7d32;
+}
+
+.reveal .card.orange {
+    border-top-color: #ef6c00;
+}
+
+.reveal .card.red {
+    border-top-color: #c62828;
+}
+
+.reveal .card.purple {
+    border-top-color: #6a1b9a;
+}
+
+.reveal .big {
+    font-size: 1.9em;
+    font-weight: 700;
+    color: #174e67;
+    line-height: 1.1;
+}
+
+.reveal .card .big {
+    display: block;
+    margin-top: 0.2em;
+}
+
+/* Three-step pipeline */
+.reveal .steps {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 0.6em;
+}
+
+.reveal .step {
+    flex: 1;
+    padding: 0.6em 0.8em;
+    border-radius: 14px;
+    background: #f4f7f9;
+    font-size: 0.78em;
+    line-height: 1.3;
+    border-top: 8px solid #174e67;
+}
+
+.reveal .step.blue {
+    border-top-color: #1565c0;
+}
+
+.reveal .step.orange {
+    border-top-color: #ef6c00;
+}
+
+.reveal .step.green {
+    border-top-color: #2e7d32;
+}
+
+.reveal .step .num {
+    display: block;
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #174e67;
+}
+
+.reveal .steps>p {
+    align-self: center;
+    margin: 0;
+    font-size: 2em;
+    color: #e6a23c;
+}
+
+/* Bit boxes */
+.reveal .bits p {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0.3em 0;
+}
+
+.reveal .bit {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    text-align: center;
+    border-radius: 10px;
+    border: 3px solid #174e67;
+    background: #fff;
+    font: 700 30px monospace;
+    color: #174e67;
+}
+
+.reveal .bit.sm {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 22px;
+    border-width: 2px;
+}
+
+.reveal .bit.blue {
+    border-color: #1565c0;
+    color: #1565c0;
+}
+
+.reveal .bit.orange {
+    border-color: #ef6c00;
+    color: #ef6c00;
+}
+
+.reveal .bit.purple {
+    border-color: #6a1b9a;
+    color: #6a1b9a;
+}
+
+.reveal .bit.fail {
+    background: #c62828;
+    border-color: #c62828;
+    color: #fff;
+}
+
+.reveal .bit.ok {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #fff;
+}
+
+.reveal .bit.hit {
+    background: #fde8e6;
+    border-color: #c62828;
+    color: #c62828;
+}
+
+.reveal .sym {
+    display: inline-block;
+    width: 40px;
+    text-align: center;
+    font-size: 1.4em;
+    color: #5d6d75;
+}
+
+.reveal .xrow p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0.2em 0;
+}
+
+.reveal .xrow .lab {
+    width: 360px;
+    padding-right: 14px;
+    text-align: right;
+    font-size: 0.75em;
+    color: #5d6d75;
+}
+
+/* Caesar chips: --h is the hue set from the letter's place in the alphabet */
+.reveal .chips {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 0.3em;
+}
+
+.reveal .chips .col {
+    text-align: center;
+}
+
+.reveal .chips .col p {
+    margin: 0;
+}
+
+.reveal .chip {
+    display: block;
+    width: 62px;
+    height: 62px;
+    line-height: 62px;
+    border-radius: 10px;
+    margin: 6px auto;
+    background: hsl(var(--h) 65% 42%);
+    color: #fff;
+    font: 700 30px monospace;
+}
+
+.reveal .shift {
+    display: block;
+    color: #a64b34;
+    font: 600 0.8em monospace;
+}
+
+/* Diffie-Hellman paint mixing */
+.reveal .mix table {
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+.reveal .mix th {
+    color: #174e67;
+    padding: 0.1em 0.8em;
+}
+
+.reveal .mix td {
+    padding: 0.15em 1.2em;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.reveal .mix td:first-child {
+    text-align: right;
+    color: #5d6d75;
+}
+
+.reveal .mix .dot {
+    display: inline-block;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: 3px solid rgb(0 0 0 / 12%);
+}
+
+.reveal .mix .dot.yellow {
+    background: #f2c94c;
+}
+
+.reveal .mix .dot.red {
+    background: #d64545;
+}
+
+.reveal .mix .dot.blue {
+    background: #3b6fd4;
+}
+
+.reveal .mix .dot.orange {
+    background: #ec8a3a;
+}
+
+.reveal .mix .dot.green {
+    background: #62a85a;
+}
+
+.reveal .mix .dot.brown {
+    background: #8a5a3c;
+}
+
+.reveal .mix .go {
+    display: inline-block;
+    font-size: 1.8em;
+    color: #5d6d75;
+}
