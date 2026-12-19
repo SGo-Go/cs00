@@ -35,27 +35,73 @@ title: "Завдання 3. Інформація"
 - Інформація та ентропія
 
   - [The Most Misunderstood Concept in Physics](https://www.youtube.com/watch?v=DxL2HoqLbyA) [@veritasium-most-misunderstood-concept-in-physics].
-  - [Compression is Intelligence](https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8) [@3blue1brown-2026-compression-is-intelligence].
+  - [How to invent entropy](https://www.youtube.com/watch?v=l6DKRf-fAAM) [@3blue1brown-2026-compression-is-intelligence-1].
+  - [How Much Information?](https://www.youtube.com/watch?v=zUDqI9PJpc8) [@veritasium-2014-how-much-information].
   - [Solving Wordle using information theory](https://www.youtube.com/watch?v=v68zYyaEmEA) [@3blue1brown-2022-wordle-information-theory].
 
-- Стиснення
+- Стиснення без втрат
 
-  - [Compression is Intelligence](https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8) [@3blue1brown-2026-compression-is-intelligence].
+  - [Cross-entropy: Compression ratios as loss functions](https://www.youtube.com/watch?v=GlYgs6v2YfU) [@3blue1brown-2026-compression-is-intelligence-2].
+  - [This algorithm changed how I think about compression](https://www.youtube.com/watch?v=qbsb9DpdZ6s) (арифметичне кодування) [@3blue1brown-2026-compression-is-intelligence-3].
   - [Huffman Codes: An Information Theory Perspective](https://www.youtube.com/watch?v=B3y0RsVCyrw) [@reducible-huffman-codes-information-theory].
+  - [How PNG Works](https://www.youtube.com/watch?v=EFUYNoFRHQI) [@reducible-how-png-works].
+
+- Стиснення з втратами
+
+  - [The Unreasonable Effectiveness of JPEG](https://www.youtube.com/watch?v=0me3guauqOU) [@reducible-unreasonable-effectiveness-of-jpeg].
+
+- Перетворення Фур'є та FFT
+
+  - [But what is the Fourier Transform? A visual introduction.](https://www.youtube.com/watch?v=spUNpyF58BY) [@3blue1brown-fourier-transform-visual-introduction].
+  - [But what is a Fourier series? From heat flow to drawing with circles](https://www.youtube.com/watch?v=r6sGWTCMz2k) [@3blue1brown-fourier-series-heat-flow-circles].
+  - [The Discrete Fourier Transform: Most Important Algorithm Ever?](https://www.youtube.com/watch?v=yYEMxqreA10) [@reducible-discrete-fourier-transform-most-important-algorithm].
+  - [The Fast Fourier Transform (FFT): Most Ingenious Algorithm Ever?](https://www.youtube.com/watch?v=h7apO7q16V0) [@reducible-fast-fourier-transform-most-ingenious-algorithm].
+  - [The Most Underrated Algorithm](https://www.youtube.com/watch?v=nmgFG7PUHfo) [@veritasium-most-underrated-algorithm].
+  - [Epicycles, complex Fourier series and Homer Simpson's orbit](https://www.youtube.com/watch?v=qS4H6PEcCCA) [@mathologer-2018-epicycles-complex-fourier-series].
 
 - Захист від помилок
 
   - [But what are Hamming codes? The origin of error correction](https://www.youtube.com/watch?v=X8jsijhllIA) [@3blue1brown-hamming-codes-error-correction].
   - [Hamming codes part 2: The one-line implementation](https://www.youtube.com/watch?v=b3NxrZOu_CE) [@3blue1brown-hamming-codes-part-2].
+  - [Spheres and Code Words](https://www.youtube.com/watch?v=T46FTuHnbvY) [@numberphile-2018-spheres-and-code-words].
+  - [Error Correcting Curves](https://www.youtube.com/watch?v=CcZf_7Fb4Us) (многочлени, ідея коду Ріда–Соломона) [@numberphile-2023-error-correcting-curves].
 
-- Перетворення Фур'є
+- Енігма
 
-  - [But what is the Fourier Transform? A visual introduction.](https://www.youtube.com/watch?v=spUNpyF58BY) [@3blue1brown-fourier-transform-visual-introduction].
-  - [But what is a Fourier series? From heat flow to drawing with circles](https://www.youtube.com/watch?v=r6sGWTCMz2k) [@3blue1brown-fourier-series-heat-flow-circles].
-  - [The Fast Fourier Transform (FFT): Most Ingenious Algorithm Ever?](https://www.youtube.com/watch?v=h7apO7q16V0) [@reducible-fast-fourier-transform-most-ingenious-algorithm].
-  - [The Most Underrated Algorithm](https://www.youtube.com/watch?v=nmgFG7PUHfo) [@veritasium-most-underrated-algorithm].
+  - [The Insane Real Engineering of the Nazi Enigma Machine](https://www.youtube.com/watch?v=JsBZOcqZerk) [@veritasium-2026-enigma-machine].
+  - [158,962,555,217,826,360,000 (Enigma Machine)](https://www.youtube.com/watch?v=G2_Q9FoD-oQ) [@numberphile-2013-enigma-machine].
+  - [Flaw in the Enigma Code](https://www.youtube.com/watch?v=V4V2bpZlqx8) [@numberphile-2013-flaw-in-the-enigma-code].
 
 - Криптографія
 
   - [How secure is 256 bit security?](https://www.youtube.com/watch?v=S9JGmA5_unY) [@3blue1brown-256-bit-security].
+  - [Encryption and HUGE Numbers](https://www.youtube.com/watch?v=M7kEpw1tn50) (ідея RSA) [@numberphile-2012-encryption-and-huge-numbers].
+  - [RSA-129](https://www.youtube.com/watch?v=YQw124CtvO0) [@numberphile-2017-rsa-129].
+  - [How did the NSA hack our emails?](https://www.youtube.com/watch?v=ulg_AHBOIQU) [@numberphile-2013-nsa-hack-our-emails].
   - [What makes quantum computers SO powerful?](https://www.youtube.com/watch?v=-UrdExQW0cs) (RSA і алгоритм Шора) [@veritasium-2023-quantum-computers-break-internet].
+  - [But what is quantum computing? (Grover's Algorithm)](https://www.youtube.com/watch?v=RQWpF2Gb-gU) [@3blue1brown-2025-quantum-computing-grover].
+  - [But how does bitcoin actually work?](https://www.youtube.com/watch?v=bBC-nXj3Ng4) (хеші та цифрові підписи) [@3blue1brown-how-does-bitcoin-work].
+  - [The Internet Was Weeks Away From Disaster And No One Knew](https://www.youtube.com/watch?v=aoag03mSuXQ) [@veritasium-2026-xz-backdoor].
+
+#### Рекомендовані плейлисти
+
+- [Compression is Intelligence](https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8)
+
+### Рекомендоване читання
+
+- Інформація та ентропія
+
+  - Історія поняття інформації: [@gleick-2011-information] (російський переклад: [@gleick-2013-information-ru]).
+  - Теорія зв'язку з мінімумом математики: [@pierce-1980-information-theory] (російський переклад: [@pierce-1967-symbols-signals-noise-ru]).
+  - Ймовірність та інформація: [@yaglom-yaglom-2006-probability-information-ru].
+
+- Перетворення Фур'є
+
+  - Розділ 2.6 про FFT: [@dasgupta-papadimitriou-vazirani-2008] (російський переклад: [@dasgupta-papadimitriou-vazirani-2023-ru]).
+
+- Шифри та криптографія
+
+  - Історія шифрів і зламу кодів, зокрема Енігма та відкриті ключі: [@singh-1999-code-book] (російський переклад: [@singh-2007-code-book-ru]).
+  - Історія шифрування від папірусу до комп'ютера: [@zhelnikov-1996-cryptography-ru].
+  - Сучасна криптографія на практиці: [@wong-2021-real-world-cryptography].
+  - Математичні основи, зокрема RSA та еліптичні криві: [@hoffstein-pipher-silverman-2014-mathematical-cryptography].

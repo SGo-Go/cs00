@@ -251,17 +251,88 @@ references:
     abstract: "A discovery-oriented visual introduction to Hamming codes and error correction."
     URL: "https://www.youtube.com/watch?v=X8jsijhllIA"
 
-  - id: 3blue1brown-2026-compression-is-intelligence
+  - id: 3blue1brown-2026-compression-is-intelligence-1
     type: webpage
-    title: "Compression is Intelligence"
+    title: "How to invent entropy | Compression is Intelligence, part 1"
     author:
       - family: Sanderson
         given: Grant
     publisher: 3Blue1Brown
     issued: 2026
     genre: YouTube Video
-    abstract: "A visual introduction to entropy and the compressibility of language."
-    URL: "https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8"
+    abstract: "How to study the compressibility of language."
+    URL: "https://www.youtube.com/watch?v=l6DKRf-fAAM"
+
+  - id: 3blue1brown-2026-compression-is-intelligence-2
+    type: webpage
+    title: "Cross-entropy: Compression ratios as loss functions | Compression is Intelligence, part 2"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    issued: 2026
+    genre: YouTube Video
+    abstract: "Where the loss function for training LLMs comes from."
+    URL: "https://www.youtube.com/watch?v=GlYgs6v2YfU"
+
+  - id: 3blue1brown-2026-compression-is-intelligence-3
+    type: webpage
+    title: "This algorithm changed how I think about compression | Compression is Intelligence, part 3"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    issued: 2026
+    genre: YouTube Video
+    abstract: "Arithmetic codes and what they reflect about compression and intelligence."
+    URL: "https://www.youtube.com/watch?v=qbsb9DpdZ6s"
+
+  - id: 3blue1brown-2025-quantum-computing-grover
+    type: webpage
+    title: "But what is quantum computing? (Grover's Algorithm)"
+    author:
+      - family: Sanderson
+        given: Grant
+    publisher: 3Blue1Brown
+    issued: 2025
+    genre: YouTube Video
+    abstract: "Qubits, state vectors and Grover's algorithm for search."
+    URL: "https://www.youtube.com/watch?v=RQWpF2Gb-gU"
+
+  - id: mathologer-2018-epicycles-complex-fourier-series
+    type: webpage
+    title: "Epicycles, complex Fourier series and Homer Simpson's orbit"
+    author:
+      - family: Polster
+        given: Burkard
+    publisher: Mathologer
+    issued: 2018
+    genre: YouTube Video
+    URL: "https://www.youtube.com/watch?v=qS4H6PEcCCA"
+
+  - id: veritasium-2014-how-much-information
+    type: webpage
+    title: "How Much Information?"
+    author:
+      - family: Muller
+        given: Derek
+    publisher: Veritasium
+    issued: 2014
+    genre: YouTube Video
+    abstract: "How much information there is in Spanish versus English, or in you versus the world."
+    URL: "https://www.youtube.com/watch?v=zUDqI9PJpc8"
+
+  - id: veritasium-2026-xz-backdoor
+    type: webpage
+    title: "The Internet Was Weeks Away From Disaster And No One Knew"
+    author:
+      - family: Muller
+        given: Derek
+    publisher: Veritasium
+    issued: 2026
+    genre: YouTube Video
+    abstract: "How a single hack infected the world's most important operating system."
+    URL: "https://www.youtube.com/watch?v=aoag03mSuXQ"
 
   - id: reducible-huffman-codes-information-theory
     type: webpage
@@ -375,6 +446,83 @@ references:
     genre: YouTube Video
     abstract: "How the Enigma machine works and how Bletchley Park's codebreakers cracked it."
     URL: "https://www.youtube.com/watch?v=JsBZOcqZerk"
+
+  - id: numberphile-2013-enigma-machine
+    type: webpage
+    title: "158,962,555,217,826,360,000 (Enigma Machine)"
+    author:
+      - literal: Numberphile
+    publisher: Numberphile
+    issued: 2013
+    genre: YouTube Video
+    abstract: "James Grime demonstrates the Enigma machine and counts its possible configurations."
+    URL: "https://www.youtube.com/watch?v=G2_Q9FoD-oQ"
+
+  - id: numberphile-2013-flaw-in-the-enigma-code
+    type: webpage
+    title: "Flaw in the Enigma Code"
+    author:
+      - literal: Numberphile
+    publisher: Numberphile
+    issued: 2013
+    genre: YouTube Video
+    abstract: "James Grime explains the flaw that helped the Allies break Enigma, with the Bombe and Alan Turing."
+    URL: "https://www.youtube.com/watch?v=V4V2bpZlqx8"
+
+  - id: numberphile-2012-encryption-and-huge-numbers
+    type: webpage
+    title: "Encryption and HUGE Numbers"
+    author:
+      - literal: Numberphile
+    publisher: Numberphile
+    issued: 2012
+    genre: YouTube Video
+    abstract: "James Grime explains RSA public-key encryption based on prime factors."
+    URL: "https://www.youtube.com/watch?v=M7kEpw1tn50"
+
+  - id: numberphile-2017-rsa-129
+    type: webpage
+    title: "RSA-129"
+    author:
+      - literal: Numberphile
+    publisher: Numberphile
+    issued: 2017
+    genre: YouTube Video
+    abstract: "Ron Rivest, co-inventor of RSA, on the RSA-129 challenge that was solved much faster than predicted."
+    URL: "https://www.youtube.com/watch?v=YQw124CtvO0"
+
+  - id: numberphile-2013-nsa-hack-our-emails
+    type: webpage
+    title: "How did the NSA hack our emails?"
+    author:
+      - literal: Numberphile
+    publisher: Numberphile
+    issued: 2013
+    genre: YouTube Video
+    abstract: "Edward Frenkel on the mathematics behind the NSA surveillance controversy."
+    URL: "https://www.youtube.com/watch?v=ulg_AHBOIQU"
+
+  - id: numberphile-2018-spheres-and-code-words
+    type: webpage
+    title: "Spheres and Code Words"
+    author:
+      - literal: Numberphile
+    publisher: Numberphile
+    issued: 2018
+    genre: YouTube Video
+    abstract: "James Grime on code words and sphere packing in error-correcting codes."
+    URL: "https://www.youtube.com/watch?v=T46FTuHnbvY"
+
+  - id: numberphile-2023-error-correcting-curves
+    type: webpage
+    title: "Error Correcting Curves"
+    author:
+      - literal: Numberphile
+    publisher: Numberphile
+    issued: 2023
+    genre: YouTube Video
+    abstract: "Isabel Vogt on error correction, curves and polynomials."
+    URL: "https://www.youtube.com/watch?v=CcZf_7Fb4Us"
 
   - id: veritasium-most-misunderstood-concept-in-physics
     type: webpage
