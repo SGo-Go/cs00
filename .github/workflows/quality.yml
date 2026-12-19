@@ -1,0 +1,32 @@
+# Copyright (C) 2026 SGo-Go. All rights reserved.
+
+name: QC gate
+run-name: Quality check on ${{ github.ref_name }}
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      # Tests import Manim, which builds native dependencies.
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcairo2-dev libpango1.0-dev pkg-config
+      - name: Install Python dependencies
+        run: uv sync --group qc --group docs --group visuals
+      - name: Run tests
+        run: uv run --no-sync pytest
