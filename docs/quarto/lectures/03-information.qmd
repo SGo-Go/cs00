@@ -193,7 +193,13 @@ $$
 
 ::: {.callout-tip title="Відео: ентропія та стискання мови"}
 
-У [серії відео «Compression is Intelligence»](https://www.youtube.com/playlist?list=PLQjjvQ4fxJo8) 3Blue1Brown наочно пояснює, як закономірності мови пов'язані з ентропією та можливістю її стискати [@3blue1brown-2026-compression-is-intelligence].
+У серії відео «Compression is Intelligence» 3Blue1Brown наочно пояснює, як закономірності мови пов'язані з ентропією та можливістю її стискати:
+
+- [як вигадати ентропію](https://www.youtube.com/watch?v=l6DKRf-fAAM) [@3blue1brown-2026-compression-is-intelligence-1];
+- [перехресна ентропія як функція втрат](https://www.youtube.com/watch?v=GlYgs6v2YfU) [@3blue1brown-2026-compression-is-intelligence-2];
+- [арифметичне кодування](https://www.youtube.com/watch?v=qbsb9DpdZ6s) [@3blue1brown-2026-compression-is-intelligence-3].
+
+У [відео «How Much Information?»](https://www.youtube.com/watch?v=zUDqI9PJpc8) Veritasium порівнює, скільки інформації несуть мови та світ загалом [@veritasium-2014-how-much-information].
 
 :::
 
@@ -265,6 +271,7 @@ $$
 - 3Blue1Brown: [перетворення Фур'є](https://www.youtube.com/watch?v=spUNpyF58BY) [@3blue1brown-fourier-transform-visual-introduction] і [ряди Фур'є](https://www.youtube.com/watch?v=r6sGWTCMz2k) [@3blue1brown-fourier-series-heat-flow-circles].
 - Reducible: [дискретне перетворення Фур'є](https://www.youtube.com/watch?v=yYEMxqreA10) [@reducible-discrete-fourier-transform-most-important-algorithm] і [як працює FFT](https://www.youtube.com/watch?v=h7apO7q16V0) [@reducible-fast-fourier-transform-most-ingenious-algorithm].
 - Veritasium: [історія FFT](https://www.youtube.com/watch?v=nmgFG7PUHfo) [@veritasium-most-underrated-algorithm].
+- Mathologer: [епіцикли та комплексні ряди Фур'є](https://www.youtube.com/watch?v=qS4H6PEcCCA) [@mathologer-2018-epicycles-complex-fourier-series].
 
 :::
 
@@ -391,6 +398,13 @@ $$
 
 :::
 
+::: {.callout-tip title="Відео: коди Хемінга"}
+
+У [відео](https://www.youtube.com/watch?v=X8jsijhllIA) 3Blue1Brown крок за кроком відкриває коди Хемінга, які не лише виявляють, а й виправляють помилку [@3blue1brown-hamming-codes-error-correction].
+У [продовженні](https://www.youtube.com/watch?v=b3NxrZOu_CE) показано, як перевірки парності обчислюють через XOR [@3blue1brown-hamming-codes-part-2].
+
+:::
+
 ### Код Ріда–Соломона: многочлени замість бітів
 
 Код Хемінга працює з окремими бітами, а код Ріда–Соломона — із символами (наприклад, байтами) і многочленами.
@@ -406,6 +420,13 @@ $$
 
 :::
 
+::: {.callout-tip title="Відео: коди Ріда–Соломона"}
+
+Numberphile розповідає про [кодові слова та кулі](https://www.youtube.com/watch?v=T46FTuHnbvY) у кодах із виправленням помилок [@numberphile-2018-spheres-and-code-words].
+У відео [«Error Correcting Curves»](https://www.youtube.com/watch?v=CcZf_7Fb4Us) показано, як многочлени та криві допомагають виправляти помилки — ідея, на якій тримається код Ріда–Соломона [@numberphile-2023-error-correcting-curves].
+
+:::
+
 ### Межі й застосування
 
 Код Хемінга виправляє одну помилку на кодове слово, а дві помилки може сплутати з однією.
@@ -418,13 +439,6 @@ $$
 - **QR-коди, CD і DVD** використовують коди Ріда–Соломона, тож читаються навіть із подряпиною.
 - **Супутники й космічні зонди** передають дані крізь шум із багатьох мільйонів кілометрів.
 - **Wi-Fi, мобільний зв'язок і SSD** захищають дані сучасними кодами.
-
-::: {.callout-tip title="Відео: коди Хемінга"}
-
-У [відео](https://www.youtube.com/watch?v=X8jsijhllIA) 3Blue1Brown крок за кроком відкриває коди Хемінга, які не лише виявляють, а й виправляють помилку [@3blue1brown-hamming-codes-error-correction].
-У [продовженні](https://www.youtube.com/watch?v=b3NxrZOu_CE) показано, як перевірки парності обчислюють через XOR [@3blue1brown-hamming-codes-part-2].
-
-:::
 
 ## Шифрування
 
@@ -487,6 +501,8 @@ $$
 
 У [відео](https://www.youtube.com/watch?v=JsBZOcqZerk) Veritasium показує, як влаштована Енігма, і розповідає, як криптографи Блетчлі-парку зламали «незламний» шифр [@veritasium-2026-enigma-machine].
 
+На Numberphile показує машину й [підраховує її можливі налаштування](https://www.youtube.com/watch?v=G2_Q9FoD-oQ) [@numberphile-2013-enigma-machine], а потім пояснює [вразливість шифру](https://www.youtube.com/watch?v=V4V2bpZlqx8), яка дозволила його зламати [@numberphile-2013-flaw-in-the-enigma-code].
+
 :::
 
 ### Симетричні шифри
@@ -535,6 +551,7 @@ $$
 ::: {.callout-tip title="Відео: скільки комбінацій у 256-бітного ключа"}
 
 У [відео](https://www.youtube.com/watch?v=S9JGmA5_unY) 3Blue1Brown наочно показує, наскільки великий простір 256-бітних ключів [@3blue1brown-256-bit-security].
+У [відео про квантові обчислення](https://www.youtube.com/watch?v=RQWpF2Gb-gU) він розбирає алгоритм Гровера: квантовий комп'ютер пришвидшує перебір ключів, але не робить його легким [@3blue1brown-2025-quantum-computing-grover].
 
 :::
 
@@ -687,6 +704,10 @@ flowchart TB
 
 У [відео](https://www.youtube.com/watch?v=-UrdExQW0cs) Veritasium пояснює, чому шифр RSA складно зламати звичайним комп'ютером і чим йому загрожують квантові обчислення [@veritasium-2023-quantum-computers-break-internet].
 
+Numberphile пояснює [ідею RSA на простих множниках](https://www.youtube.com/watch?v=M7kEpw1tn50) [@numberphile-2012-encryption-and-huge-numbers].
+Рон Рівест, співавтор RSA, розповідає про [виклик RSA-129](https://www.youtube.com/watch?v=YQw124CtvO0), який розв'язали значно швидше, ніж прогнозували [@numberphile-2017-rsa-129].
+У відео [«How did the NSA hack our emails?»](https://www.youtube.com/watch?v=ulg_AHBOIQU) Едвард Френкель розбирає математику навколо скандалу з прослуховуванням АНБ [@numberphile-2013-nsa-hack-our-emails].
+
 :::
 
 ::: {.callout-note title="Історія відкриття відкритих ключів"}
@@ -728,6 +749,8 @@ sequenceDiagram
 ::: {.callout-tip title="Відео: хеші та цифрові підписи"}
 
 У [відео](https://www.youtube.com/watch?v=bBC-nXj3Ng4) 3Blue1Brown на прикладі біткоїна пояснює хеш-функції, відкриті ключі та цифрові підписи [@3blue1brown-how-does-bitcoin-work].
+
+У [відео Veritasium](https://www.youtube.com/watch?v=aoag03mSuXQ) розповідається, як одна прихована зміна в програмі мало не дала зловмисникам доступ до серверів усього світу, і чому важливо довіряти не лише шифрам, а й коду [@veritasium-2026-xz-backdoor].
 
 :::
 

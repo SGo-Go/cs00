@@ -11,6 +11,7 @@ install:
 	sudo apt-get update
 	sudo apt-get install -y --no-install-recommends libcairo2-dev libpango1.0-dev pkg-config unzip
 	uv sync --group docs --group visuals --group qc
+	cd docs/quarto && quarto add r-wasm/quarto-live@v0.2.0 --no-prompt
 
 render: render-videos
 	cd docs/quarto && quarto render
