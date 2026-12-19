@@ -3,7 +3,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["marimo>=0.25.2"]
 # ///
-"""Play with the Hamming (7, 4) code: three parity circles find and fix a single flipped bit."""
+"""Play with Hamming codes on a grid: XOR and parity checks give the address of a flipped bit."""
 
 import marimo
 
@@ -11,162 +11,248 @@ __generated_with = "0.26.1"
 app = marimo.App(width="full")
 
 with app.setup(hide_code=True):
+    from functools import reduce
     from html import escape
+    from itertools import accumulate
+    from operator import xor
 
     import marimo as mo
 
-    DATA_POSITIONS = (3, 5, 6, 7)
-    GROUPS = {1: (1, 3, 5, 7), 2: (2, 3, 6, 7), 4: (4, 5, 6, 7)}
-    COLORS = {1: "#1565c0", 2: "#6a1b9a", 4: "#ef6c00"}
+    COLORS = {1: "#1565c0", 2: "#6a1b9a", 4: "#ef6c00", 8: "#00838f"}
     GOOD = "#2e7d32"
+    WARN = "#ef6c00"
     BAD = "#c62828"
     INK = "#1c2433"
-    RADIUS = 85
-    CENTERS = {1: (130, 120), 2: (230, 120), 4: (180, 205)}
-    LABEL_SPOTS = {1: (46, 40), 2: (314, 40), 4: (300, 290)}
-    SPOTS = {1: (95, 90), 2: (265, 90), 3: (180, 85), 4: (180, 260), 5: (133, 174), 6: (227, 174), 7: (180, 148)}
+    GREY = "#7a8aa3"
+    DEFAULT_DATA = (1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0)
 
 
 @app.function(hide_code=True)
-def encode(data: list[int]) -> list[int]:
-    """Place four data bits on positions 3, 5, 6, 7 and choose parity bits 1, 2, 4 so that every circle is even."""
-    word = [0] * 7
-    for position, bit in zip(DATA_POSITIONS, data, strict=True):
-        word[position - 1] = bit
-    for parity, group in GROUPS.items():
-        word[parity - 1] = sum(word[position - 1] for position in group) % 2
+def slot(name: str) -> str:
+    """Return the placeholder that marimo replaces with the UI element of that name."""
+    return "{" + name + "}"
+
+
+@app.function(hide_code=True)
+def parity_positions(size: int) -> list[int]:
+    """Parity bits sit on the powers of two."""
+    return [position for position in (1, 2, 4, 8) if position < size]
+
+
+@app.function(hide_code=True)
+def data_positions(size: int) -> list[int]:
+    """Return the cells that hold data bits: all but the parity cells and cell 0."""
+    return [position for position in range(1, size) if position not in parity_positions(size)]
+
+
+@app.function(hide_code=True)
+def ones_xor(word: list[int]) -> int:
+    """XOR the numbers of all cells that hold a one: 0 for a valid word, else the address of the error."""
+    return reduce(xor, (position for position, bit in enumerate(word) if bit), 0)
+
+
+@app.function(hide_code=True)
+def encode(data: list[int], size: int) -> list[int]:
+    """Place the data, choose parity bits so that the XOR of the ones is 0, then make the total parity even."""
+    word = [0] * size
+    for position, bit in zip(data_positions(size), data, strict=True):
+        word[position] = bit
+    address = ones_xor(word)
+    for parity in parity_positions(size):
+        word[parity] = int((address & parity) != 0)
+    word[0] = sum(word) % 2
     return word
 
 
 @app.function(hide_code=True)
-def failed_checks(word: list[int]) -> dict[int, bool]:
-    """Return which parity circles contain an odd number of ones."""
-    return {parity: sum(word[position - 1] for position in group) % 2 == 1 for parity, group in GROUPS.items()}
+def group_checks(word: list[int]) -> dict[int, bool]:
+    """Return which group checks fail: group p holds the cells whose number has the binary digit p."""
+    return {
+        parity: sum(bit for position, bit in enumerate(word) if position & parity) % 2 == 1
+        for parity in parity_positions(len(word))
+    }
 
 
 @app.function(hide_code=True)
-def error_position(word: list[int]) -> int:
-    """Read the failed checks as a binary number: it is the position of the flipped bit, or 0."""
-    return sum(parity for parity, failed in failed_checks(word).items() if failed)
+def diagnose(word: list[int]) -> str:
+    """Read the address and the total parity: none, single, overall (error in cell 0), or double."""
+    odd = sum(word) % 2 == 1
+    if ones_xor(word) == 0:
+        return "overall" if odd else "none"
+    return "single" if odd else "double"
 
 
 @app.function(hide_code=True)
 def flip(word: list[int], positions: set[int]) -> list[int]:
-    """Flip the bits on the given positions (counted from 1)."""
-    return [bit ^ int(index + 1 in positions) for index, bit in enumerate(word)]
+    """Flip the bits in the given cells."""
+    return [bit ^ int(index in positions) for index, bit in enumerate(word)]
 
 
 @app.function(hide_code=True)
-def correct(word: list[int]) -> list[int]:
-    """Flip back the bit that the checks point to."""
-    position = error_position(word)
-    return flip(word, {position}) if position else list(word)
+def repair(word: list[int]) -> list[int]:
+    """Flip back the cell that the address points to, or cell 0 when only the total parity is wrong."""
+    kind = diagnose(word)
+    if kind == "single":
+        return flip(word, {ones_xor(word)})
+    return flip(word, {0}) if kind == "overall" else list(word)
 
 
 @app.function(hide_code=True)
-def data_text(word: list[int]) -> str:
-    """Return the four data bits as text."""
-    return "".join(str(word[position - 1]) for position in DATA_POSITIONS)
+def data_bits(word: list[int]) -> list[int]:
+    """Read the data bits of a word."""
+    return [word[position] for position in data_positions(len(word))]
 
 
 @app.function(hide_code=True)
-def venn_svg(word: list[int], flipped: set[int], failed: dict[int, bool] | None = None) -> str:
-    """Draw the three parity circles with the seven bits; failed checks get a red dashed outline."""
-    parts = []
-    for parity, (cx, cy) in CENTERS.items():
-        broken = failed is not None and failed[parity]
-        stroke = BAD if broken else COLORS[parity]
-        dash = ' stroke-dasharray="7 5"' if broken else ""
-        parts.append(
-            f'<circle cx="{cx}" cy="{cy}" r="{RADIUS}" fill="{COLORS[parity]}" fill-opacity="0.16" '
-            f'stroke="{stroke}" stroke-width="{4 if broken else 2.5}"{dash}/>'
-        )
-    for parity, (x, y) in LABEL_SPOTS.items():
-        mark = "" if failed is None else (" ✗" if failed[parity] else " ✓")
-        color = COLORS[parity] if failed is None else (BAD if failed[parity] else GOOD)
-        parts.append(
-            f'<text x="{x}" y="{y}" text-anchor="middle" font-size="18" font-weight="700" fill="{color}">'
-            f"p{parity}{mark}</text>"
-        )
-    for position, (x, y) in SPOTS.items():
-        hit = position in flipped
-        fill = "#fde8e6" if hit else "#ffffff"
-        edge = BAD if hit else (COLORS[position] if position in GROUPS else "#7a8aa3")
-        width = 3.5 if hit else 2
-        if position in GROUPS:
-            shape = (
-                f'<rect x="{x - 16}" y="{y - 16}" width="32" height="32" rx="6" '
-                f'fill="{fill}" stroke="{edge}" stroke-width="{width}"/>'
-            )
-        else:
-            shape = f'<circle cx="{x}" cy="{y}" r="17" fill="{fill}" stroke="{edge}" stroke-width="{width}"/>'
-        parts.append(
-            f'{shape}<text x="{x}" y="{y + 6}" text-anchor="middle" font-size="18" font-weight="700" '
-            f'fill="{INK}">{word[position - 1]}</text>'
-            f'<text x="{x}" y="{y - 21}" text-anchor="middle" font-size="10" fill="#6b7686">{position}</text>'
-        )
+def role_color(position: int) -> str:
+    """Color of a cell: its group color for p1, p2, p4, p8; dark for p0; grey for data."""
+    return COLORS.get(position, INK if position == 0 else GREY)
+
+
+@app.function(hide_code=True)
+def role_name(position: int) -> str:
+    """Name of a cell's role: p0, p1, p2, p4, p8, or d for data."""
+    if position == 0:
+        return "p0"
+    return f"p{position}" if position in COLORS else "d"
+
+
+@app.function(hide_code=True)
+def cell_html(position: int, content: str, size: int, group: int | None = None, hit: bool = False) -> str:
+    """Draw one grid cell: its number in decimal and binary, its content, and its role."""
+    marked = group or 0
+    tint = "#ffffff"
+    if hit:
+        tint = "#fde8e6"
+    elif marked and position & marked:
+        tint = f"{COLORS[marked]}2e"
+    places = (size - 1).bit_length()
+    binary = "".join(
+        f'<b style="color:{COLORS[marked]};font-size:15px">{digit}</b>'
+        if marked == 1 << (places - 1 - index)
+        else digit
+        for index, digit in enumerate(format(position, f"0{places}b"))
+    )
+    color = BAD if hit else role_color(position)
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="0 0 360 320" role="img" '
-        'aria-label="Три кола перевірок парності із сімома бітами" font-family="sans-serif" '
-        f'style="max-width:100%">{"".join(parts)}</svg>'
+        f'<div style="box-sizing:border-box;padding:5px 0;text-align:center;border-radius:10px;'
+        f'border:3px solid {color};background:{tint}">'
+        f'<div style="font:11px monospace;color:#6b7686">{position} · {binary}</div>'
+        f'<div style="font:700 26px monospace;color:{INK};height:38px;line-height:38px">{content}</div>'
+        f'<div style="font:700 12px sans-serif;color:{role_color(position)}">{role_name(position)}</div></div>'
     )
 
 
 @app.function(hide_code=True)
-def bits_row(word: list[int], flipped: set[int]) -> str:
-    """Show the seven bits as boxes: squares for parity bits, grey for data bits, red for flipped bits."""
-    cells = []
-    for position in range(1, 8):
-        color = COLORS.get(position, "#7a8aa3")
-        hit = position in flipped
-        role = f"p{position}" if position in GROUPS else "d"
-        box = (
-            f"margin-top:2px;width:38px;height:44px;line-height:44px;border-radius:8px;"
-            f"border:{3 if hit else 2}px solid {BAD if hit else color};"
-            f"background:{'#fde8e6' if hit else '#ffffff'};color:{INK};font:700 20px monospace"
-        )
-        cells.append(
-            f'<div style="text-align:center;font:12px sans-serif;color:#6b7686">{position}'
-            f'<div style="{box}">{word[position - 1]}</div><div style="color:{color}">{role}</div></div>'
-        )
-    return f'<div style="display:flex;gap:6px">{"".join(cells)}</div>'
+def grid_html(cells: list[str]) -> str:
+    """Lay the cells out four per row."""
+    return f'<div style="display:grid;grid-template-columns:repeat(4,86px);gap:8px">{"".join(cells)}</div>'
+
+
+@app.function(hide_code=True)
+def word_grid(word: list[int], group: int | None = None, hit: set[int] | None = None) -> mo.Html:
+    """Show a word as a grid; cells in `hit` get a red frame and cells in `group` a colored background."""
+    marks = hit or set()
+    cells = [cell_html(position, str(bit), len(word), group, position in marks) for position, bit in enumerate(word)]
+    return mo.Html(grid_html(cells))
+
+
+@app.function(hide_code=True)
+def checkbox_grid(size: int, positions: list[int], ticked: set[int]) -> mo.ui.batch:
+    """Show a grid with a checkbox in each listed cell; the value is read with ticked_bits."""
+    boxes = {f"b{position}": mo.ui.checkbox(value=position in ticked) for position in positions}
+    cells = [
+        cell_html(position, slot(f"b{position}") if position in positions else "·", size) for position in range(size)
+    ]
+    return mo.Html(grid_html(cells)).batch(**boxes)
+
+
+@app.function(hide_code=True)
+def ticked_bits(grid: mo.ui.batch, positions: list[int]) -> list[int]:
+    """Read the checkboxes of a checkbox_grid as bits."""
+    return [int(grid.value[f"b{position}"]) for position in positions]
+
+
+@app.function(hide_code=True)
+def switch_row(defaults: tuple[int, ...]) -> mo.ui.batch:
+    """Show a row of numbered switches."""
+    boxes = {f"s{index}": mo.ui.switch(value=bool(bit), label=str(index + 1)) for index, bit in enumerate(defaults)}
+    row = "".join(f"<div>{slot(name)}</div>" for name in boxes)
+    return mo.Html(f'<div style="display:flex;gap:16px">{row}</div>').batch(**boxes)
+
+
+@app.function(hide_code=True)
+def bit_box(content: str, color: str = GREY, hit: bool = False, label: str = "") -> str:
+    """Draw one bit as a box with a small label above it."""
+    return (
+        f'<div style="text-align:center;font:11px sans-serif;color:#6b7686">{label or "&nbsp;"}'
+        f'<div style="width:44px;height:48px;line-height:48px;border-radius:8px;'
+        f"border:{3 if hit else 2}px solid {BAD if hit else color};background:{'#fde8e6' if hit else '#ffffff'};"
+        f'color:{INK};font:700 20px monospace">{content}</div></div>'
+    )
+
+
+@app.function(hide_code=True)
+def flex_row(items: list[str] | str) -> mo.Html:
+    """Put boxes in a row; a ready string is used as it is."""
+    inner = items if isinstance(items, str) else "".join(items)
+    return mo.Html(f'<div style="display:flex;align-items:flex-end;gap:0">{inner}</div>')
+
+
+@app.function(hide_code=True)
+def xor_chain(bits: list[int]) -> mo.Html:
+    """Show the bits and, below them, the XOR of all bits up to that place."""
+    running = list(accumulate(bits, xor))
+    plus = '<div style="width:28px;height:48px;line-height:48px;text-align:center;font:700 20px monospace">⊕</div>'
+    blank = '<div style="width:28px"></div>'
+    top = plus.join(bit_box(str(bit), label=str(index + 1)) for index, bit in enumerate(bits))
+    bottom = blank.join(
+        bit_box(str(bit), COLORS[1] if index < len(bits) - 1 else GOOD) for index, bit in enumerate(running)
+    )
+    return mo.vstack([flex_row(top), flex_row(bottom)], gap=0.3)
 
 
 @app.function(hide_code=True)
 def checks_table(word: list[int]) -> str:
-    """List the three parity checks with their positions, bits, and verdicts."""
-    cell = "padding:6px 12px"
+    """List every group check and the total check with their cells, number of ones, and verdicts."""
+    size = len(word)
+    checks = [
+        (f"p{parity}", COLORS[parity], [i for i in range(size) if i & parity]) for parity in parity_positions(size)
+    ]
+    checks.append(("p0", INK, list(range(size))))
+    cell = "padding:5px 10px"
     rows = []
-    for parity, group in GROUPS.items():
-        bits = [word[position - 1] for position in group]
-        ones = sum(bits)
+    for name, color, cells in checks:
+        ones = sum(word[i] for i in cells)
         failed = ones % 2 == 1
+        shown = "усі" if name == "p0" else ", ".join(map(str, cells))
+        verdict = (
+            f'<td style="{cell};color:{BAD if failed else GOOD};font-weight:700">{"✗ → 1" if failed else "✓ → 0"}</td>'
+        )
         rows.append(
-            f'<tr><td style="{cell};color:{COLORS[parity]};font:700 16px monospace">p{parity}</td>'
-            f'<td style="{cell};font:14px monospace">{", ".join(map(str, group))}</td>'
-            f'<td style="{cell};font:14px monospace">{" ".join(map(str, bits))}</td>'
-            f'<td style="{cell}">{ones}: {"непарно" if failed else "парно"}</td>'
-            f'<td style="{cell};color:{BAD if failed else GOOD};font-weight:700">'
-            f"{'✗ → 1' if failed else '✓ → 0'}</td></tr>"
+            f'<tr><td style="{cell};color:{color};font:700 16px monospace">{name}</td>'
+            f'<td style="{cell};font:13px monospace">{shown}</td>'
+            f'<td style="{cell}">{ones}: {"непарно" if failed else "парно"}</td>{verdict}</tr>'
         )
     head = "".join(
         f'<th style="{cell};text-align:left;opacity:.7;font-weight:600">{title}</th>'
-        for title in ("Перевірка", "Позиції", "Біти", "Одиниць", "Результат")
+        for title in ("Перевірка", "Клітинки", "Одиниць", "Результат")
     )
     return f'<table style="border-collapse:collapse"><tr>{head}</tr>{"".join(rows)}</table>'
 
 
 @app.function(hide_code=True)
-def syndrome_html(failed: dict[int, bool]) -> str:
-    """Show the check results p4 p2 p1 as binary digits and the position they point to."""
+def syndrome_html(word: list[int]) -> str:
+    """Show the group checks, the oldest on the left, as binary digits and the cell they point to."""
+    failed = group_checks(word)
     digits = "".join(
         f'<div style="text-align:center"><div style="width:46px;height:54px;line-height:54px;border-radius:10px;'
         f'background:{BAD if failed[parity] else GOOD};color:#fff;font:700 26px monospace">{int(failed[parity])}</div>'
         f'<div style="color:{COLORS[parity]};font:700 13px monospace;margin-top:3px">p{parity}</div></div>'
-        for parity in (4, 2, 1)
+        for parity in sorted(failed, reverse=True)
     )
-    position = sum(parity for parity, broken in failed.items() if broken)
-    verdict = f"= {position:03b}₂ = позиція <b>{position}</b>" if position else "= 000₂ = помилки немає"
+    address = ones_xor(word)
+    verdict = f"= {address:0{len(failed)}b}₂ = клітинка <b>{address}</b>" if address else "= 0: адреси немає"
     return (
         f'<div style="display:flex;gap:8px;align-items:center">{digits}'
         f'<span style="font-size:20px">{verdict}</span></div>'
@@ -174,9 +260,9 @@ def syndrome_html(failed: dict[int, bool]) -> str:
 
 
 @app.function(hide_code=True)
-def badge(ok: bool, good: str, bad: str) -> mo.Html:
-    """Show a green check or a red cross with a message."""
-    color, mark, text = (GOOD, "✓", good) if ok else (BAD, "✗", bad)
+def badge(kind: str, text: str) -> mo.Html:
+    """Show a message in green (ok), orange (warn), or red (bad)."""
+    color, mark = {"ok": (GOOD, "✓"), "warn": (WARN, "!"), "bad": (BAD, "✗")}[kind]
     return mo.Html(
         f'<div style="display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:12px;'
         f'background:{color}1f;border:2px solid {color}"><span style="font-size:34px;color:{color}">{mark}</span>'
@@ -184,94 +270,75 @@ def badge(ok: bool, good: str, bad: str) -> mo.Html:
     )
 
 
-@app.function(hide_code=True)
-def cost_bars() -> str:
-    """Compare how many bits each scheme sends for four data bits."""
-    schemes = (
-        ("Без захисту", 4, "#7a8aa3", "помилки не видно"),
-        ("Біт парності", 5, COLORS[1], "помилку видно, але не знайти"),
-        ("Код повторення ×3", 12, COLORS[4], "по одній помилці в кожній трійці"),
-        ("Код Хемінга (7, 4)", 7, GOOD, "одна помилка на все слово"),
-    )
-    rows = "".join(
-        f'<tr><td style="padding:4px 10px;white-space:nowrap">{name}</td>'
-        f'<td style="width:45%"><div style="height:18px;width:{100 * bits / 12:.0f}%;border-radius:9px;'
-        f'background:{color}"></div></td>'
-        f'<td style="padding:4px 10px;font-size:13px">{bits} бітів: {note}</td></tr>'
-        for name, bits, color, note in schemes
-    )
-    return f'<table style="width:100%;border-collapse:collapse">{rows}</table>'
-
-
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    # Код Хемінга: пісочниця
+    # Код Хемінга: від XOR до таблиці адрес
 
-    Код Хемінга (7, 4) додає до 4 бітів даних 3 біти парності й може **знайти та виправити** одну помилку.
-    Кожна перевірка парності — це коло, а кожен біт лежить у своїй комбінації кіл.
-    Якщо один біт зіпсовано, «зламаються» саме ті кола, до яких він належить, і ця комбінація стає його адресою.
-
-    Три перевірки мають $2^3 = 8$ результатів: «усе гаразд» і сім адрес позицій.
-    Тому трьох бітів парності якраз вистачає для семи позицій.
-
-    Квадрат — біт парності, круг — біт даних, число над ним — позиція.
+    Код Хемінга не лише помічає помилку, а й **вказує її адресу**.
+    Зошит іде за відео 3Blue1Brown.
+    Спершу XOR і біт парності, потім таблиця з номерами клітинок, перевірки за групами та клітинка 0 для двох помилок.
     """)
 
 
 @app.cell(hide_code=True)
 def _():
-    bit_3 = mo.ui.switch(value=True, label="d₃")
-    bit_5 = mo.ui.switch(value=False, label="d₅")
-    bit_6 = mo.ui.switch(value=True, label="d₆")
-    bit_7 = mo.ui.switch(value=True, label="d₇")
+    xor_form = switch_row((1, 0, 1, 1, 0, 0))
     mo.vstack(
         [
-            mo.md("## 1. Оберіть 4 біти даних"),
-            mo.hstack([bit_3, bit_5, bit_6, bit_7], justify="start", gap=2),
+            mo.md(r"""
+            ## 1. XOR і парність
+
+            **XOR** ($\oplus$) дає `1`, коли біти різні, і `0`, коли однакові:
+
+            | $a$ | $b$ | $a \oplus b$ |
+            | - | - | - |
+            | 0 | 0 | 0 |
+            | 0 | 1 | 1 |
+            | 1 | 0 | 1 |
+            | 1 | 1 | 0 |
+
+            Звідси $a \oplus a = 0$ і $a \oplus 0 = a$: двічі застосований XOR скасовується.
+            XOR кількох бітів дорівнює `1`, якщо серед них непарне число одиниць, і `0`, якщо парне.
+            Це і є **парність**.
+
+            Перемикайте біти.
+            Верхній ряд — біти, нижній — XOR усіх бітів до цього місця, зліва направо.
+            """),
+            xor_form,
         ]
     )
-    return bit_3, bit_5, bit_6, bit_7
+    return (xor_form,)
 
 
 @app.cell(hide_code=True)
-def _(bit_3, bit_5, bit_6, bit_7):
-    data = [int(bit_3.value), int(bit_5.value), int(bit_6.value), int(bit_7.value)]
-    sent = encode(data)
+def _(xor_form):
+    xor_bits = [int(value) for value in xor_form.value.values()]
+    parity_bit = reduce(xor, xor_bits)
     mo.vstack(
         [
+            xor_chain(xor_bits),
             mo.md(
-                "## 2. Кодування: додаємо три біти парності\n\n"
-                "Біт парності добирають так, щоб у його колі було парне число одиниць."
-            ),
-            mo.hstack(
-                [
-                    mo.Html(venn_svg(sent, set())),
-                    mo.vstack(
-                        [
-                            mo.md(f"Дані `{data_text(sent)}` стали кодовим словом `{''.join(map(str, sent))}`:"),
-                            mo.Html(bits_row(sent, set())),
-                        ]
-                    ),
-                ],
-                justify="start",
-                align="center",
-                gap=3,
-                wrap=True,
+                f"Одиниць: **{sum(xor_bits)}**, тож XOR усіх бітів дорівнює **{parity_bit}**.  \n"
+                f"Додамо його сьомим бітом, і в слові завжди буде парне число одиниць."
             ),
         ]
     )
-    return (sent,)
+    return parity_bit, xor_bits
 
 
 @app.cell(hide_code=True)
 def _():
-    spots = {"немає": 0, **{f"позиція {position}": position for position in range(1, 8)}}
-    first_error = mo.ui.dropdown(options=spots, value="позиція 5", label="Зіпсувати біт")
-    second_error = mo.ui.dropdown(options=spots, value="немає", label="і ще один біт")
+    _spots = {"немає": 0, **{f"біт {index}": index for index in range(1, 8)}}
+    first_error = mo.ui.dropdown(options=_spots, value="біт 3", label="Канал псує")
+    second_error = mo.ui.dropdown(options=_spots, value="немає", label="і ще")
     mo.vstack(
         [
-            mo.md("## 3. Канал псує біти\n\nЗіпсуйте один біт, а потім для досліду ще й другий."),
+            mo.md(
+                "## 2. Біт парності: помилку видно, але де?\n\n"
+                "Одержувач знову рахує XOR усіх семи бітів.\n"
+                "Зіпсуйте один біт, а потім для досліду ще й другий."
+            ),
             mo.hstack([first_error, second_error], justify="start", gap=2),
         ]
     )
@@ -279,37 +346,190 @@ def _():
 
 
 @app.cell(hide_code=True)
-def _(first_error, second_error, sent):
-    flipped = {position for position in (first_error.value, second_error.value) if position}
-    received = flip(sent, flipped)
-    failed = failed_checks(received)
-    found = error_position(received)
-    repaired = correct(received)
-    restored = data_text(repaired) == data_text(sent)
-    if not flipped:
-        verdict = badge(True, "Помилок немає: усі три перевірки пройшли", "")
-    elif restored:
-        verdict = badge(
-            True, f"Помилку на позиції {found} знайдено й виправлено: дані {data_text(sent)} відновлено", ""
+def _(first_error, parity_bit, second_error, xor_bits):
+    _sent = [*xor_bits, parity_bit]
+    _hit = {value - 1 for value in (first_error.value, second_error.value) if value}
+    _got = flip(_sent, _hit)
+    _total = reduce(xor, _got)
+    if not _hit:
+        _verdict = badge("ok", "Усе гаразд: XOR усіх семи бітів дорівнює 0")
+    elif _total:
+        _verdict = badge(
+            "warn", "XOR = 1: парність порушена, тож помилку видно, але вона може бути в будь-якому з семи бітів"
         )
     else:
-        verdict = badge(
-            False, "", f"Помилок дві, а код розрахований на одну: він «виправив» позицію {found}, і дані зіпсовано"
-        )
+        _verdict = badge("bad", "Дві помилки скасували одна одну: XOR = 0, і помилки не видно")
     mo.vstack(
         [
-            mo.md("## 4. Одержувач перевіряє парність\n\nКоло з непарним числом одиниць червоне й позначене ✗."),
+            mo.md("Надіслано:"),
+            flex_row(
+                [bit_box(str(bit), COLORS[1] if i == 6 else GREY, label=str(i + 1)) for i, bit in enumerate(_sent)]
+            ),
+            mo.md("Прийшло:"),
+            flex_row(
+                [
+                    bit_box(str(bit), COLORS[1] if i == 6 else GREY, i in _hit, label=str(i + 1))
+                    for i, bit in enumerate(_got)
+                ]
+            ),
+            _verdict,
+            mo.md("Один біт парності каже лише «так» чи «ні», але не *де* помилка."),
+        ]
+    )
+
+
+@app.cell(hide_code=True)
+def _():
+    size = mo.ui.radio(
+        options={"2 × 4: 8 клітинок": 8, "4 × 4: 16 клітинок": 16},
+        value="4 × 4: 16 клітинок",
+        inline=True,
+        label="Розмір таблиці:",
+    )
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 3. Таблиця адрес: кілька перевірок замість однієї
+
+            Розкладемо біти по таблиці й пронумеруємо клітинки зліва направо, зверху вниз.
+            Під кожним номером записано його двійкову форму: старші цифри — це рядок, молодші — стовпець.
+
+            Замість однієї перевірки зробимо кілька, кожну для своєї половини клітинок.
+            Перевірка **p1** охоплює клітинки, у номері яких остання цифра дорівнює 1.
+            Перевірка **p2** охоплює клітинки, у номері яких друга з кінця цифра дорівнює 1, і так далі.
+            Так p1 і p2 дивляться на стовпці, а p4 і p8 — на рядки.
+
+            Кожна перевірка відповідає на одне питання: «чи є помилка в цій половині?».
+            Це **двійковий пошук**, а відповіді складаються в двійкову адресу клітинки.
+            """),
+            size,
+        ]
+    )
+    return (size,)
+
+
+@app.cell(hide_code=True)
+def _(size):
+    n = size.value
+    return (n,)
+
+
+@app.cell(hide_code=True)
+def _(n):
+    group_choice = mo.ui.radio(
+        options={f"p{parity}": parity for parity in parity_positions(n)}, value="p1", inline=True, label="Біт парності:"
+    )
+    group_choice
+    return (group_choice,)
+
+
+@app.cell(hide_code=True)
+def _(group_choice, n):
+    _group = group_choice.value
+    _place = {1: "остання", 2: "друга з кінця", 4: "третя з кінця", 8: "четверта з кінця"}[_group]
+    _cells = [cell_html(position, "●" if position & _group else "", n, _group) for position in range(n)]
+    mo.hstack(
+        [
+            mo.Html(grid_html(_cells)),
+            mo.md(
+                f"**p{_group}** охоплює клітинки, у номері яких {_place} цифра дорівнює 1.  \n"
+                f"Це рівно {n // 2} із {n} клітинок.  \n"
+                f"Сама клітинка {_group} має в номері лише одну одиницю, тож лежить тільки в цій групі."
+            ),
+        ],
+        justify="start",
+        align="center",
+        gap=3,
+        wrap=True,
+    )
+
+
+@app.cell(hide_code=True)
+def _(n):
+    data_grid = checkbox_grid(
+        n,
+        data_positions(n),
+        {position for position, bit in zip(data_positions(n), DEFAULT_DATA, strict=False) if bit},
+    )
+    mo.vstack(
+        [
+            mo.md(r"""
+            ## 4. Кодування: куди ставити біти парності
+
+            Біти парності ставимо на позиції 1, 2, 4, 8 — степені двійки.
+            Номер такої клітинки має рівно одну одиницю, тож вона входить лише в одну групу.
+            Тому кожен біт парності добирають незалежно від інших.
+            Клітинка 0 не входить у жодну групу, бо її номер без одиниць: її збережемо для загальної парності.
+            Решту клітинок займають дані.
+
+            Поставте галочки на бітах даних:
+            """),
+            data_grid,
+        ]
+    )
+    return (data_grid,)
+
+
+@app.cell(hide_code=True)
+def _(data_grid, n):
+    sent = encode(ticked_bits(data_grid, data_positions(n)), n)
+    _ones = " ⊕ ".join(str(position) for position, bit in enumerate(sent) if bit) or "—"
+    mo.vstack(
+        [
+            mo.md(
+                "Кожен біт парності вибрано так, щоб у його групі було парне число одиниць, "
+                "а p0 доповнює до парного всі клітинки разом:"
+            ),
+            mo.hstack(
+                [word_grid(sent), mo.Html(checks_table(sent))], justify="start", align="center", gap=3, wrap=True
+            ),
+            mo.md(
+                "Те саме можна сказати одним рядком: "
+                "у кодовому слові XOR номерів усіх клітинок з одиницями дорівнює нулю.  \n"
+                f"Тут: `{_ones}` = **{ones_xor(sent)}**."
+            ),
+        ]
+    )
+    return (sent,)
+
+
+@app.cell(hide_code=True)
+def _(n):
+    noise_grid = checkbox_grid(n, list(range(n)), {5})
+    mo.vstack(
+        [
+            mo.md(
+                "## 5. Канал псує біти\n\n"
+                "Поставте галочки на клітинках, які зіпсує канал: спершу одну, а потім для досліду дві чи три."
+            ),
+            noise_grid,
+        ]
+    )
+    return (noise_grid,)
+
+
+@app.cell(hide_code=True)
+def _(n, noise_grid, sent):
+    flipped = {position for position in range(n) if noise_grid.value[f"b{position}"]}
+    received = flip(sent, flipped)
+    _ones = " ⊕ ".join(str(position) for position, bit in enumerate(received) if bit) or "—"
+    mo.vstack(
+        [
+            mo.md(
+                "## 6. Одержувач перевіряє парність\n\n"
+                "Червона рамка — клітинки, зіпсовані в каналі; одержувач цього не бачить."
+            ),
             mo.hstack(
                 [
-                    mo.vstack([mo.Html(venn_svg(received, flipped, failed)), mo.Html(bits_row(received, flipped))]),
+                    word_grid(received, hit=flipped),
                     mo.vstack(
                         [
                             mo.Html(checks_table(received)),
+                            mo.md("Результати перевірок p (старша зліва) — двійкова **адреса**:"),
+                            mo.Html(syndrome_html(received)),
                             mo.md(
-                                "Результати перевірок $p_4 p_2 p_1$, записані як двійкове число, "
-                                "— це **адреса помилки**:"
+                                f"Те саме дає XOR номерів клітинок з одиницями: `{_ones}` = **{ones_xor(received)}**."
                             ),
-                            mo.Html(syndrome_html(failed)),
                         ],
                         gap=1.5,
                     ),
@@ -319,19 +539,61 @@ def _(first_error, second_error, sent):
                 gap=3,
                 wrap=True,
             ),
-            mo.md("## 5. Виправлення\n\nОдержувач інвертує біт за адресою й читає дані з позицій 3, 5, 6, 7:"),
-            mo.Html(bits_row(repaired, set())),
-            verdict,
         ]
     )
+    return (received,)
 
 
 @app.cell(hide_code=True)
 def _():
+    mo.md(r"""
+    ### Навіщо клітинка 0
+
+    Адреса вказує на клітинку, але не каже, скільки помилок було.
+    Дві помилки теж дають адресу, тільки хибну.
+    Тут допомагає загальна парність p0: одна помилка завжди перевертає її, а дві повертають на місце.
+
+    | Адреса (групи) | Загальна парність p0 | Висновок |
+    | - | - | - |
+    | 0 | парна | помилок немає |
+    | ≠ 0 | непарна | одна помилка в клітинці за адресою: виправляємо |
+    | 0 | непарна | помилка в самій клітинці 0: виправляємо її |
+    | ≠ 0 | парна | **дві помилки**: виявили, але виправити не можна |
+
+    Тож код виправляє одну помилку й виявляє дві.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(received, sent):
+    kind = diagnose(received)
+    repaired = repair(received)
+    _restored = data_bits(repaired) == data_bits(sent)
+    _address = ones_xor(received)
+    if kind == "double":
+        _verdict = badge(
+            "warn",
+            "Виявлено дві помилки: адреса є, але загальна парність парна. "
+            "Виправити не можна, дані треба передати знову",
+        )
+    elif not _restored:
+        _verdict = badge("bad", "Помилок забагато: код виправив не те або нічого не помітив, і дані зіпсовано")
+    elif kind == "none":
+        _verdict = badge("ok", "Помилок немає: усі перевірки пройшли")
+    elif kind == "overall":
+        _verdict = badge(
+            "ok", "Помилка була в самій клітинці 0: групи в порядку, а загальна парність порушена. Дані не постраждали"
+        )
+    else:
+        _verdict = badge("ok", f"Помилку в клітинці {_address} знайдено й виправлено: дані відновлено")
     mo.vstack(
         [
-            mo.md("## Скільки це коштує\n\nБіти, потрібні для передавання чотирьох бітів даних:"),
-            mo.Html(cost_bars()),
+            mo.md(
+                "## 7. Виправлення\n\n"
+                "Одержувач перевертає клітинку за адресою й читає дані з клітинок, що не є бітами парності:"
+            ),
+            word_grid(repaired),
+            _verdict,
         ]
     )
 
@@ -339,13 +601,29 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
+    ## Скільки це коштує
+
+    $r$ бітів парності дають $2^r$ адрес, тому вистачає на таблицю з $2^r$ клітинок.
+    Мінус клітинка 0 і $r$ клітинок парності: решта — дані.
+
+    | Таблиця | Клітинок | Бітів парності $r$ | Даних |
+    | - | - | - | - |
+    | 2 × 4 | 8 | 3 | 4 |
+    | 4 × 4 | 16 | 4 | 11 |
+    | 8 × 8 | 64 | 6 | 57 |
+    | 16 × 16 | 256 | 8 | 247 |
+
+    Накладні витрати швидко падають: у таблиці 8 × 8 лише 7 бітів із 64 не несуть даних.
+    Код повторення ×3 для тих самих 57 бітів потребував би 171.
+
     ## Спробуйте самі
 
-    1. Зіпсуйте по черзі кожну з позицій 1–7: чи завжди адреса збігається з номером позиції?
-    2. Зіпсуйте біт парності (позицію 1, 2 або 4): чи знаходить код таку помилку?
-    3. Зіпсуйте дві позиції: що відповідає код і чому він помиляється?
-    4. Змінюйте дані й перевіряйте, що в кожному колі кодового слова парне число одиниць.
-    5. Чому для 4 бітів даних потрібні саме 3 біти парності, а не 2?
+    1. Зіпсуйте по черзі кожну клітинку: чи завжди адреса збігається з її номером?
+    2. Зіпсуйте біт парності (1, 2, 4 або 8): чи знаходить код таку помилку?
+    3. Зіпсуйте клітинку 0: що показують групи, а що загальна парність?
+    4. Зіпсуйте дві клітинки: що відповідає код і чому виправити не вдається?
+    5. Зіпсуйте три клітинки: чому код тепер помиляється?
+    6. Перемкніть таблицю на 2 × 4 і порівняйте з кодом (7, 4) із лекції: це перші вісім клітинок.
     """)
 
 

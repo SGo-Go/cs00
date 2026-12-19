@@ -398,6 +398,13 @@ $$
 
 :::
 
+::: {.callout-tip title="Відео: коди Хемінга"}
+
+У [відео](https://www.youtube.com/watch?v=X8jsijhllIA) 3Blue1Brown крок за кроком відкриває коди Хемінга, які не лише виявляють, а й виправляють помилку [@3blue1brown-hamming-codes-error-correction].
+У [продовженні](https://www.youtube.com/watch?v=b3NxrZOu_CE) показано, як перевірки парності обчислюють через XOR [@3blue1brown-hamming-codes-part-2].
+
+:::
+
 ### Код Ріда–Соломона: многочлени замість бітів
 
 Код Хемінга працює з окремими бітами, а код Ріда–Соломона — із символами (наприклад, байтами) і многочленами.
@@ -413,6 +420,13 @@ $$
 
 :::
 
+::: {.callout-tip title="Відео: коди Ріда–Соломона"}
+
+Numberphile розповідає про [кодові слова та кулі](https://www.youtube.com/watch?v=T46FTuHnbvY) у кодах із виправленням помилок [@numberphile-2018-spheres-and-code-words].
+У відео [«Error Correcting Curves»](https://www.youtube.com/watch?v=CcZf_7Fb4Us) показано, як многочлени та криві допомагають виправляти помилки — ідея, на якій тримається код Ріда–Соломона [@numberphile-2023-error-correcting-curves].
+
+:::
+
 ### Межі й застосування
 
 Код Хемінга виправляє одну помилку на кодове слово, а дві помилки може сплутати з однією.
@@ -425,16 +439,6 @@ $$
 - **QR-коди, CD і DVD** використовують коди Ріда–Соломона, тож читаються навіть із подряпиною.
 - **Супутники й космічні зонди** передають дані крізь шум із багатьох мільйонів кілометрів.
 - **Wi-Fi, мобільний зв'язок і SSD** захищають дані сучасними кодами.
-
-::: {.callout-tip title="Відео: коди Хемінга"}
-
-У [відео](https://www.youtube.com/watch?v=X8jsijhllIA) 3Blue1Brown крок за кроком відкриває коди Хемінга, які не лише виявляють, а й виправляють помилку [@3blue1brown-hamming-codes-error-correction].
-У [продовженні](https://www.youtube.com/watch?v=b3NxrZOu_CE) показано, як перевірки парності обчислюють через XOR [@3blue1brown-hamming-codes-part-2].
-
-Numberphile розповідає про [кодові слова та кулі](https://www.youtube.com/watch?v=T46FTuHnbvY) у кодах із виправленням помилок [@numberphile-2018-spheres-and-code-words].
-У відео [«Error Correcting Curves»](https://www.youtube.com/watch?v=CcZf_7Fb4Us) показано, як многочлени та криві допомагають виправляти помилки — ідея, на якій тримається код Ріда–Соломона [@numberphile-2023-error-correcting-curves].
-
-:::
 
 ## Шифрування
 
